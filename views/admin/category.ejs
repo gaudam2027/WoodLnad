@@ -1,39 +1,486 @@
 <%- include('../partials/admin/header', { title: 'Admin Panel - Categories' }) %>
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
 <style>
+  /* ====================
+     BASE ADMIN STYLES - Matching Design System
+     ==================== */
+  
+  .bg-admin-gradient {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  }
+  
+  .bg-card-gradient {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  }
+
+  .bg-header-gradient {
+    background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #4b5563 100%);
+  }
+
+  .bg-primary-gradient {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  }
+
+  .bg-secondary-gradient {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  }
+
+  .bg-success-gradient {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  }
+
+  .bg-danger-gradient {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  }
+
+  .bg-warning-gradient {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  }
+
+  .bg-info-gradient {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  }
+
+  /* ====================
+     SWAL CUSTOMIZATION
+     ==================== */
+  
   .swal2-popup {
-    border-radius: .7rem !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
   }
+  
   .swal2-title {
-    font-size: 20px !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #1e293b 0%, #374151 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
-  .category-card {
+
+  /* ====================
+     MODERN CARD STYLES
+     ==================== */
+  
+  .modern-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  
+  .modern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.18);
+  }
+
+  .modern-card-header {
+    background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #4b5563 100%);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.3);
+  }
+
+  .modern-card-body {
+    padding: 1.5rem;
+  }
+
+  /* ====================
+     STATISTICS CARDS
+     ==================== */
+  
+  .stat-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #1e2d3dbd;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .stat-card:hover::before {
+    opacity: 1;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.15);
+  }
+
+  .stat-icon-wrapper {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: all 0.3s ease;
   }
-  .category-card:hover {
+
+  .stat-card:hover .stat-icon-wrapper {
+    transform: rotate(10deg) scale(1.1);
+  }
+
+  /* ====================
+     CATEGORY TABLE STYLES
+     ==================== */
+  
+  .category-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .category-table thead {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  }
+
+  .category-table thead th {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .category-table tbody tr {
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .category-table tbody tr:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    transform: translateX(4px);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .category-table tbody td {
+    padding: 1.25rem 1.5rem;
+    color: #1e293b;
+    font-size: 0.875rem;
+  }
+
+  /* ====================
+     CATEGORY AVATAR
+     ==================== */
+  
+  .category-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .category-table tbody tr:hover .category-avatar {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  }
+
+  /* ====================
+     ENHANCED BADGES
+     ==================== */
+  
+  .modern-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .badge-active {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #047857;
+    border-color: #86efac;
+  }
+
+  .badge-inactive {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #dc2626;
+    border-color: #fca5a5;
+  }
+
+  .badge-offer-active {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #047857;
+    border-color: #86efac;
+  }
+
+  .badge-offer-inactive {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #dc2626;
+    border-color: #fca5a5;
+  }
+
+  .modern-badge:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
-  .status-badge {
-    transition: all 0.2s ease;
+
+  /* ====================
+     ACTION BUTTONS - MOBILE OPTIMIZED
+     ==================== */
+  
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    min-height: 44px;
+    white-space: nowrap;
   }
-  .status-badge:hover {
-    transform: scale(1.05);
+
+  .btn-action::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
   }
-  .action-btn {
-    transition: all 0.2s ease;
+
+  .btn-action:hover::before {
+    width: 300px;
+    height: 300px;
   }
-  .action-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  .btn-action:active {
+    transform: scale(0.96);
   }
-  .offer-details-column {
-    min-width: 200px;
-    max-width: 300px;
+
+  .btn-primary {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(55, 65, 81, 0.3);
   }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(55, 65, 81, 0.4);
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #065f46 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.4);
+  }
+
+  .btn-edit {
+    color: #3b82f6;
+    background: transparent;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-edit:hover {
+    color: #2563eb;
+    background: rgba(59, 130, 246, 0.1);
+  }
+
+  .btn-activate {
+    color: #10b981;
+    background: transparent;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-activate:hover {
+    color: #059669;
+    background: rgba(16, 185, 129, 0.1);
+  }
+
+  .btn-deactivate {
+    color: #f59e0b;
+    background: transparent;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-deactivate:hover {
+    color: #d97706;
+    background: rgba(245, 158, 11, 0.1);
+  }
+
+  /* ====================
+     MODERN SEARCH BAR
+     ==================== */
+  
+  .modern-search-wrapper {
+    position: relative;
+  }
+
+  .modern-search-input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 3rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    color: #1e293b;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    min-height: 48px;
+  }
+
+  .modern-search-input:focus {
+    outline: none;
+    border-color: #374151;
+    box-shadow: 0 8px 20px -5px rgba(55, 65, 81, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  /* ====================
+     MODAL STYLES
+     ==================== */
+  
+  .modal-overlay {
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .modal-content {
+    animation: slideUp 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .modal-input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: #1e293b;
+    transition: all 0.3s ease;
+  }
+
+  .modal-input:focus {
+    outline: none;
+    border-color: #374151;
+    box-shadow: 0 0 0 3px rgba(55, 65, 81, 0.1);
+  }
+
+  /* ====================
+     PAGINATION
+     ==================== */
+  
+  .pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #374151;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .pagination-btn:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-color: #374151;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .pagination-btn.active {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #ffffff;
+    border-color: #374151;
+    box-shadow: 0 8px 20px -5px rgba(55, 65, 81, 0.3);
+  }
+
+  /* ====================
+     LOADING SPINNER
+     ==================== */
+  
   .loading-spinner {
     display: inline-block;
     width: 16px;
@@ -43,276 +490,651 @@
     border-top-color: #3b82f6;
     animation: spin 1s ease-in-out infinite;
   }
+
   @keyframes spin {
     to { transform: rotate(360deg); }
   }
+
+  /* ====================
+     FLOATING ACTION BUTTON
+     ==================== */
+  
+  .fab {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    color: white;
+    box-shadow: 0 8px 20px -5px rgba(16, 185, 129, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 40;
+  }
+
+  .fab:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.5);
+  }
+
+  /* ====================
+     ANIMATIONS
+     ==================== */
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ====================
+     RESPONSIVE DESIGN - MOBILE FIRST
+     ==================== */
+  
+  /* Mobile (320px - 480px) */
+  @media (max-width: 480px) {
+    .stat-card {
+      padding: 1rem;
+    }
+
+    .stat-icon-wrapper {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .stat-icon-wrapper i {
+      font-size: 1.25rem;
+    }
+
+    .modern-card-header {
+      padding: 0.875rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .modern-card-body {
+      padding: 1rem;
+    }
+
+    .btn-action {
+      padding: 0.625rem 1rem;
+      font-size: 0.75rem;
+      min-height: 44px;
+      gap: 0.375rem;
+    }
+
+    .btn-action i {
+      font-size: 0.875rem;
+    }
+
+    .modern-badge {
+      padding: 0.375rem 0.625rem;
+      font-size: 0.625rem;
+      gap: 0.25rem;
+    }
+
+    .modern-search-input {
+      font-size: 0.813rem;
+      padding: 0.75rem 0.875rem 0.75rem 2.5rem;
+    }
+
+    .search-icon {
+      left: 0.875rem;
+      font-size: 0.875rem;
+    }
+
+    .pagination-btn {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      padding: 0 0.75rem;
+      font-size: 0.813rem;
+    }
+
+    .fab {
+      width: 3rem;
+      height: 3rem;
+      bottom: 1rem;
+      right: 1rem;
+    }
+  }
+
+  /* Tablet (481px - 768px) */
+  @media (min-width: 481px) and (max-width: 768px) {
+    .stat-card {
+      padding: 1.25rem;
+    }
+
+    .stat-icon-wrapper {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    .modern-card-header {
+      padding: 1rem 1.25rem;
+    }
+
+    .modern-card-body {
+      padding: 1.25rem;
+    }
+
+    .btn-action {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.813rem;
+      min-height: 44px;
+    }
+
+    .modern-badge {
+      padding: 0.4375rem 0.75rem;
+      font-size: 0.6875rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .modern-card-header h2 {
+      font-size: 0.938rem;
+    }
+
+    .page-header-icon {
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+    }
+
+    .page-header-icon i {
+      font-size: 1.25rem !important;
+    }
+
+    .page-title {
+      font-size: 1.5rem !important;
+    }
+
+    .page-subtitle {
+      font-size: 0.813rem !important;
+    }
+
+    .fab {
+      display: flex;
+    }
+  }
+  
+  @media (min-width: 769px) {
+    .fab {
+      display: none;
+    }
+  }
+
+  /* Desktop (1024px+) */
+  @media (min-width: 1024px) {
+    .stat-card:hover {
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .btn-action {
+      padding: 0.75rem 1.5rem;
+    }
+  }
+
+  /* ====================
+     EMPTY STATE
+     ==================== */
+  
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .empty-state-icon {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto 1.25rem;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .empty-state-icon i {
+    font-size: 2rem;
+    color: #9ca3af;
+  }
+
+  @media (min-width: 768px) {
+    .empty-state {
+      padding: 4rem 2rem;
+    }
+
+    .empty-state-icon {
+      width: 5rem;
+      height: 5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .empty-state-icon i {
+      font-size: 2.5rem;
+    }
+  }
+
+  /* ====================
+     SCROLLBAR STYLING
+     ==================== */
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  }
+
+  @media (max-width: 768px) {
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+  }
+
+  /* ====================
+     TOUCH IMPROVEMENTS FOR MOBILE
+     ==================== */
+  
+  @media (max-width: 768px) {
+    a, button, input, select, textarea {
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-action, .modern-badge, .pagination-btn {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    * {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* ====================
+     OFFER DETAILS
+     ==================== */
+  
+  .offer-details {
+    font-size: 0.813rem;
+    line-height: 1.6;
+  }
+
+  .offer-details .offer-label {
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .offer-details .offer-value {
+    color: #6b7280;
+  }
+
+  @media (max-width: 768px) {
+    .offer-details {
+      font-size: 0.75rem;
+    }
+  }
 </style>
 
-<div class="pt-24 h-[calc(100vh-6rem)] overflow-y-scroll scrollbar-hide px-4 sm:px-6 bg-gray-100 w-full">
+<div class="pt-24 min-h-screen bg-admin-gradient px-4 md:px-6 lg:px-8 pb-12 custom-scrollbar">
   <div class="max-w-7xl mx-auto">
-    <!-- Page Header -->
-    <div class="mb-8">
-      <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Category Management</h1>
-      <p class="text-gray-600 text-sm sm:text-base">Manage your product categories and offers</p>
-    </div>
-
-    <!-- Statistics Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Total Categories</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800"><%= cat.length %></p>
-          </div>
-          <div class="bg-blue-50 p-3 rounded-lg">
-            <i class="fas fa-layer-group text-xl sm:text-2xl text-blue-500"></i>
-          </div>
+    
+    <!-- Enhanced Page Header -->
+    <div class="mb-8 md:mb-10 fade-in-up">
+      <div class="flex items-center gap-2 md:gap-3 mb-2 md:mb-3">
+        <div class="page-header-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-header-gradient flex items-center justify-center shadow-lg">
+          <i class="fas fa-layer-group text-xl md:text-2xl text-white"></i>
         </div>
-      </div>
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Active Categories</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800"><%= cat.filter(c => c.isListed).length %></p>
-          </div>
-          <div class="bg-green-50 p-3 rounded-lg">
-            <i class="fas fa-check-circle text-xl sm:text-2xl text-green-500"></i>
-          </div>
-        </div>
-      </div>
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">With Offers</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800"><%= Object.keys(offersByCategory).length %></p>
-          </div>
-          <div class="bg-purple-50 p-3 rounded-lg">
-            <i class="fas fa-tags text-xl sm:text-2xl text-purple-500"></i>
-          </div>
-        </div>
-      </div>
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Inactive</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800"><%= cat.filter(c => !c.isListed).length %></p>
-          </div>
-          <div class="bg-red-50 p-3 rounded-lg">
-            <i class="fas fa-pause-circle text-xl sm:text-2xl text-red-500"></i>
-          </div>
+        <div>
+          <h1 class="page-title text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800">Category Management</h1>
+          <p class="page-subtitle text-gray-600 text-xs md:text-sm lg:text-base mt-1">Manage your product categories and promotional offers</p>
         </div>
       </div>
     </div>
 
-    <!-- Search Section -->
-    <div class="mb-8">
-      <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
-        <div class="flex items-center gap-3 mb-4">
-          <i class="fas fa-search text-indigo-500"></i>
-          <h3 class="text-lg font-semibold text-gray-800">Search Categories</h3>
+    <!-- Enhanced Statistics Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6 mb-8 md:mb-10 fade-in-up" style="animation-delay: 0.1s;">
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1 min-w-0">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide truncate">Total</p>
+            <p class="text-2xl md:text-3xl font-bold  bg-clip-text text-transparent truncate"><%= cat.length %></p>
+            <p class="text-xs text-gray-500 mt-1 truncate hidden sm:block">
+              <i class="fas fa-layer-group text-blue-500"></i> Categories
+            </p>
+          </div>
+          <div class="stat-icon-wrapper bg-info-gradient flex-shrink-0">
+            <i class="fas fa-layer-group text-xl md:text-2xl text-blue-600"></i>
+          </div>
         </div>
-        <form method="GET" action="/admin/category" class="flex flex-col md:flex-row items-stretch md:items-center gap-4">
-          <div class="flex-1 relative">
+      </div>
+      
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1 min-w-0">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide truncate">Active</p>
+            <p class="text-2xl md:text-3xl font-bold  bg-clip-text text-transparent truncate"><%= cat.filter(c => c.isListed).length %></p>
+            <p class="text-xs text-gray-500 mt-1 truncate hidden sm:block">
+              <i class="fas fa-check-circle text-green-500"></i> Listed
+            </p>
+          </div>
+          <div class="stat-icon-wrapper bg-success-gradient flex-shrink-0">
+            <i class="fas fa-check-circle text-xl md:text-2xl text-green-600"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1 min-w-0">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide truncate">Offers</p>
+            <p class="text-2xl md:text-3xl font-bold  bg-clip-text text-transparent truncate"><%= Object.keys(offersByCategory).length %></p>
+            <p class="text-xs text-gray-500 mt-1 truncate hidden sm:block">
+              <i class="fas fa-tags text-purple-500"></i> With deals
+            </p>
+          </div>
+          <div class="stat-icon-wrapper flex-shrink-0" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);">
+            <i class="fas fa-tags text-xl md:text-2xl text-purple-600"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1 min-w-0">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide truncate">Inactive</p>
+            <p class="text-2xl md:text-3xl font-bold  bg-clip-text text-transparent truncate"><%= cat.filter(c => !c.isListed).length %></p>
+            <p class="text-xs text-gray-500 mt-1 truncate hidden sm:block">
+              <i class="fas fa-pause-circle text-red-500"></i> Paused
+            </p>
+          </div>
+          <div class="stat-icon-wrapper bg-danger-gradient flex-shrink-0">
+            <i class="fas fa-pause-circle text-xl md:text-2xl text-red-600"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Search Section -->
+    <div class="modern-card mb-8 md:mb-10 fade-in-up" style="animation-delay: 0.2s;">
+      <div class="modern-card-header">
+        <h2 class="text-base md:text-lg font-bold text-white flex items-center gap-2 md:gap-3">
+          <i class="fas fa-search text-sm md:text-base"></i>
+          <span>Search & Actions</span>
+        </h2>
+      </div>
+      <div class="modern-card-body">
+        <form method="GET" action="/admin/category" class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 md:gap-4">
+          <div class="flex-1 modern-search-wrapper">
+            <i class="fas fa-search search-icon"></i>
             <input type="text" name="search" placeholder="Search categories..."
               value="<%= searchQuery %>"
-              class="w-full px-4 py-3 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-800" />
-            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+              class="modern-search-input" />
           </div>
-          <button type="submit"
-            class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition-colors duration-200 font-medium">
-            <i class="fas fa-search mr-2"></i>Search
-          </button>
-          <% if (searchQuery) { %>
-            <a href="/admin/category" 
-              class="bg-gray-100 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors duration-200 font-medium">
-              <i class="fas fa-times mr-2"></i>Clear
-            </a>
-          <% } %>
-          <button type="button" onclick="showAddCategoryModal()" 
-            class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium">
-            <i class="fas fa-plus mr-2"></i>Add Category
-          </button>
+          <div class="flex flex-col sm:flex-row gap-2 md:gap-3">
+            <button type="submit" class="btn-action btn-primary">
+              <i class="fas fa-search"></i>
+              <span>Search</span>
+            </button>
+            <% if (searchQuery) { %>
+              <a href="/admin/category" class="btn-action" style="background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); color: white; box-shadow: 0 4px 12px -2px rgba(107, 114, 128, 0.3);">
+                <i class="fas fa-times"></i>
+                <span>Clear</span>
+              </a>
+            <% } %>
+            <button type="button" onclick="showAddCategoryModal()" class="btn-action btn-success">
+              <i class="fas fa-plus"></i>
+              <span class="hidden sm:inline">Add Category</span>
+              <span class="sm:hidden">Add</span>
+            </button>
+          </div>
         </form>
       </div>
     </div>
 
-    <!-- Category Table -->
-    <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
-      <div class="px-6 py-4 border-b border-gray-200">
-        <h2 class="text-lg font-semibold text-gray-800">Categories</h2>
-        <p class="text-sm text-gray-600">Manage your product categories</p>
+    <!-- Enhanced Category Table -->
+    <div class="modern-card fade-in-up" style="animation-delay: 0.3s;">
+      <div class="modern-card-header">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base md:text-lg font-bold text-white flex items-center gap-2 md:gap-3">
+              <i class="fas fa-list text-sm md:text-base"></i>
+              <span>Category Directory</span>
+            </h2>
+            <p class="text-xs md:text-sm text-gray-300 mt-1">Manage your product categories</p>
+          </div>
+          <span class="text-xs md:text-sm text-gray-300">
+            <i class="fas fa-database mr-1"></i>
+            <%= cat.length %>
+          </span>
+        </div>
       </div>
       
-      <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
-            <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Offer Details</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-            </tr>
-          </thead>
-          <tbody class="bg-white divide-y divide-gray-200">
-            <% if (cat.length > 0) { %>
-              <% cat.forEach((category, index) => { %>
-                <% const categoryId = category._id.toString(); %>
-                <% const activeOffers = offersByCategory[categoryId] ? offersByCategory[categoryId] : []; %>
-                <% const activeOffer = activeOffers.length > 0 ? activeOffers[0] : null; %>
-                <tr class="category-card hover:bg-gray-50">
-                  <td class="px-6 py-4">
-                    <div class="flex items-center">
-                      <div class="flex-shrink-0 h-10 w-10">
-                        <div class="h-10 w-10 bg-indigo-100 rounded-lg flex items-center justify-center">
-                          <span class="text-indigo-600 font-semibold text-sm"><%= category.name.charAt(0).toUpperCase() %></span>
-                        </div>
-                      </div>
-                      <div class="ml-4">
-                        <div class="text-sm font-medium text-gray-900"><%= category.name %></div>
-                        <div class="text-sm text-gray-500"><%= category.description %></div>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="px-6 py-4 offer-details-column">
-                    <% if (activeOffer) { %>
-                      <div class="text-sm text-slate-800">
-                        <div><span class="font-semibold">Offer:</span> <%= activeOffer.offerName %></div>
-                        <div>
-                          <span class="font-semibold">Status:</span>
-                          <span class="inline-block px-3 py-1 text-xs font-medium rounded-full 
-                            <%= activeOffer.isListed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' %>">
-                            <%= activeOffer.isListed ? 'Listed' : 'Unlisted' %>
-                          </span>
-                        </div>
-                        <div>
-                          <span class="font-semibold">Date:</span>
-                          <span class="text-xs text-gray-600">
-                            <%= new Date(activeOffer.startDate).toLocaleDateString() %> - 
-                            <%= new Date(activeOffer.endDate).toLocaleDateString() %>
-                          </span>
-                        </div>
-                      </div>
-                    <% } else { %>
-                      <span class="text-sm text-gray-500 italic">No Active Offer</span>
-                    <% } %>
-                  </td>
-                  <td class="px-6 py-4">
-                    <% if (category.isListed) { %>
-                      <span class="status-cell inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        <i class="fas fa-check-circle mr-1"></i>Active
-                      </span>
-                    <% } else { %>
-                      <span class="status-cell inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                        <i class="fas fa-pause-circle mr-1"></i>Inactive
-                      </span>
-                    <% } %>
-                  </td>
-                  <td class="px-6 py-4 text-sm font-medium">
-                    <div class="flex space-x-2">
-                      <button onclick='showEditForm("<%= category._id %>", "<%= category.name %>", "<%= category.description %>")'
-                        class="text-indigo-600 hover:text-indigo-900 action-btn">
-                        <i class="fas fa-edit mr-1"></i>Edit
-                      </button>
-                      <% if (category.isListed) { %>
-                        <button onclick="toggleCategoryStatus('<%= category._id %>', false, this)"
-                          class="text-amber-600 hover:text-amber-900 action-btn">
-                          <i class="fas fa-pause mr-1"></i>Deactivate
-                        </button>
-                      <% } else { %>
-                        <button onclick="toggleCategoryStatus('<%= category._id %>', true, this)"
-                          class="text-green-600 hover:text-green-900 action-btn">
-                          <i class="fas fa-play mr-1"></i>Activate
-                        </button>
-                      <% } %>
-                    </div>
-                  </td>
-                </tr>
-              <% }) %>
+<div class="overflow-x-auto custom-scrollbar">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-4 py-3 text-left font-semibold text-gray-600 uppercase tracking-wider whitespace-nowrap">Category</th>
+        <th class="px-4 py-3 text-left font-semibold text-gray-600 uppercase tracking-wider whitespace-nowrap hidden sm:table-cell">Offer Details</th>
+        <th class="px-4 py-3 text-left font-semibold text-gray-600 uppercase tracking-wider whitespace-nowrap">Status</th>
+        <th class="px-4 py-3 text-left font-semibold text-gray-600 uppercase tracking-wider whitespace-nowrap">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody class="bg-white divide-y divide-gray-200">
+      <% if (cat.length > 0) { %>
+        <% cat.forEach((category) => { 
+          const categoryId = category._id.toString();
+          const activeOffers = offersByCategory[categoryId] ? offersByCategory[categoryId] : [];
+          const activeOffer = activeOffers.length > 0 ? activeOffers[0] : null;
+        %>
+
+        <tr class="hover:bg-gray-50 transition-colors duration-200">
+          <!-- Category -->
+          <td class="px-4 py-4">
+            <div class="flex items-center">
+              <div class="flex-shrink-0 h-10 w-10">
+                <div class="h-10 w-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                  <span class="text-indigo-600 font-semibold text-sm">
+                    <%= category.name.charAt(0).toUpperCase() %>
+                  </span>
+                </div>
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-semibold text-gray-900"><%= category.name %></div>
+                <!-- Hide description on screens below 640px -->
+              <div class="text-xs text-gray-500">
+                <%= category.description %>
+              </div>
+              </div>
+            </div>
+          </td>
+
+          <!-- Offer Details (hidden on small screens) -->
+          <td class="px-4 py-4 hidden sm:table-cell">
+            <% if (activeOffer) { %>
+              <div class="text-gray-800">
+                <div><span class="font-semibold">Offer:</span> <%= activeOffer.offerName %></div>
+                <div class="mt-1">
+                  <span class="font-semibold">Status:</span>
+                  <span class="inline-block px-2 py-0.5 text-xs rounded-full
+                    <%= activeOffer.isListed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' %>">
+                    <%= activeOffer.isListed ? 'Listed' : 'Unlisted' %>
+                  </span>
+                </div>
+                <div class="mt-1 text-xs text-gray-600">
+                  <span class="font-semibold">Date:</span>
+                  <%= new Date(activeOffer.startDate).toLocaleDateString() %> - 
+                  <%= new Date(activeOffer.endDate).toLocaleDateString() %>
+                </div>
+              </div>
             <% } else { %>
-              <tr>
-                <td class="px-6 py-12 text-center" colspan="4">
-                  <div class="text-gray-500">
-                    <i class="fas fa-folder-open text-4xl mb-4"></i>
-                    <h3 class="text-lg font-medium mb-2">No Categories Found</h3>
-                    <p class="text-sm">Get started by creating your first category</p>
-                    <button onclick="showAddCategoryModal()" 
-                      class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors duration-200">
-                      <i class="fas fa-plus mr-2"></i>Add Category
-                    </button>
-                  </div>
-                </td>
-              </tr>
+              <span class="text-gray-500 italic text-sm">No Active Offer</span>
             <% } %>
-          </tbody>
-        </table>
-      </div>
+          </td>
+
+          <!-- Status -->
+          <td class="px-4 py-4">
+            <% if (category.isListed) { %>
+              <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                <i class="fas fa-check-circle mr-1"></i>Active
+              </span>
+            <% } else { %>
+              <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">
+                <i class="fas fa-pause-circle mr-1"></i>Inactive
+              </span>
+            <% } %>
+          </td>
+
+          <!-- Actions -->
+          <td class="px-4 py-4 text-xs">
+            <div class="flex flex-wrap gap-2">
+              <button onclick='showEditForm("<%= category._id %>", "<%= category.name %>", "<%= category.description %>")'
+                class="text-indigo-600 hover:text-indigo-900 flex items-center gap-1">
+                <i class="fas fa-edit"></i>Edit
+              </button>
+              <% if (category.isListed) { %>
+                <button onclick="toggleCategoryStatus('<%= category._id %>', false, this)"
+                  class="text-amber-600 hover:text-amber-900 flex items-center gap-1">
+                  <i class="fas fa-pause"></i>Deactivate
+                </button>
+              <% } else { %>
+                <button onclick="toggleCategoryStatus('<%= category._id %>', true, this)"
+                  class="text-green-600 hover:text-green-900 flex items-center gap-1">
+                  <i class="fas fa-play"></i>Activate
+                </button>
+              <% } %>
+            </div>
+          </td>
+        </tr>
+
+        <% }) %>
+      <% } else { %>
+        <tr>
+          <td colspan="4" class="text-center py-12">
+            <div class="text-gray-500">
+              <i class="fas fa-folder-open text-4xl mb-4"></i>
+              <h3 class="text-lg font-medium mb-2">No Categories Found</h3>
+              <p class="text-sm">Get started by creating your first category</p>
+              <button onclick="showAddCategoryModal()" 
+                class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-all duration-200">
+                <i class="fas fa-plus mr-2"></i>Add Category
+              </button>
+            </div>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
     </div>
 
-    <!-- Pagination -->
+    <!-- Enhanced Pagination -->
     <% if (totalPages > 1) { %>
-      <div class="flex justify-center mt-8">
-        <nav class="flex items-center space-x-2">
+      <div class="flex justify-center mt-8 md:mt-10 fade-in-up" style="animation-delay: 0.4s;">
+        <nav class="flex items-center gap-2 flex-wrap justify-center">
           <% if (currentPage > 1) { %>
             <a href="?page=<%= currentPage - 1 %>&search=<%= searchQuery %>" 
-               class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+               class="pagination-btn">
               <i class="fas fa-chevron-left"></i>
             </a>
           <% } %>
           <% for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) { %>
             <a href="?page=<%= i %>&search=<%= searchQuery %>"
-               class="px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 shadow-sm
-                 <%= i === currentPage 
-                   ? 'bg-indigo-600 text-white shadow-lg' 
-                   : 'text-gray-700 bg-white border border-gray-300 hover:bg-gray-50' %>">
+               class="pagination-btn <%= i === currentPage ? 'active' : '' %>">
               <%= i %>
             </a>
           <% } %>
           <% if (currentPage < totalPages) { %>
             <a href="?page=<%= currentPage + 1 %>&search=<%= searchQuery %>" 
-               class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+               class="pagination-btn">
               <i class="fas fa-chevron-right"></i>
             </a>
           <% } %>
         </nav>
       </div>
     <% } %>
+
   </div>
 </div>
 
 <!-- Add Category Modal -->
-<div id="addCategoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-  <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 mx-4">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-lg font-semibold text-gray-800">Add New Category</h2>
-      <button onclick="hideAddCategoryModal()" class="text-gray-400 hover:text-gray-600">
-        <i class="fas fa-times"></i>
-      </button>
+<div id="addCategoryModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 modal-content">
+    <div class="modern-card-header rounded-t-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base md:text-lg font-bold text-white">Add New Category</h2>
+        <button onclick="hideAddCategoryModal()" class="text-gray-300 hover:text-white transition-colors">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
     </div>
     
-    <form id="addCategoryForm" onsubmit="handleAddCategorySubmit(event)" class="space-y-4">
+    <form id="addCategoryForm" onsubmit="handleAddCategorySubmit(event)" class="p-6 space-y-4" novalidate>
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-2">Category Name</label>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Category Name</label>
         <input type="text" id="addCategoryName" name="name" 
-          class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+          class="modal-input" 
           placeholder="Enter category name..." required />
         <p id="add-name-error" class="text-red-600 text-sm mt-1 hidden"></p>
       </div>
       
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
         <textarea id="addCategoryDescription" name="description" 
-          class="w-full border border-gray-300 rounded-lg p-3 h-24 resize-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
+          class="modal-input h-24 resize-none" 
           placeholder="Describe your category..." required></textarea>
         <p id="add-description-error" class="text-red-600 text-sm mt-1 hidden"></p>
       </div>
       
       <div class="flex justify-end gap-3 pt-4">
         <button type="button" onclick="hideAddCategoryModal()" 
-          class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors duration-200">
+          class="btn-action" style="background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); color: #374151; box-shadow: none;">
           Cancel
         </button>
-        <button type="submit" 
-          class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200">
+        <button type="submit" class="btn-action btn-success">
           Add Category
         </button>
       </div>
@@ -321,52 +1143,49 @@
 </div>
 
 <!-- Edit Category Modal -->
-<div id="editCategoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-  <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 mx-4">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-lg font-semibold text-gray-800">Edit Category</h2>
-      <button onclick="hideEditForm()" class="text-gray-400 hover:text-gray-600">
-        <i class="fas fa-times"></i>
-      </button>
+<div id="editCategoryModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 modal-content">
+    <div class="modern-card-header rounded-t-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base md:text-lg font-bold text-white">Edit Category</h2>
+        <button onclick="hideEditForm()" class="text-gray-300 hover:text-white transition-colors">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
     </div>
     
-    <form id="editCategoryForm" onsubmit="handleEditFormSubmit(event)" class="space-y-4">
+    <form id="editCategoryForm" onsubmit="handleEditFormSubmit(event)" class="p-6 space-y-4">
       <input type="hidden" name="id" id="editCategoryId" />
       
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-2">Category Name</label>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Category Name</label>
         <input type="text" name="name" id="editCategoryName" 
-          class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
-          required />
+          class="modal-input" required />
         <p id="edit-name-error" class="text-red-600 text-sm mt-1 hidden"></p>
       </div>
       
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
         <textarea name="description" id="editCategoryDescription" 
-          class="w-full border border-gray-300 rounded-lg p-3 h-24 resize-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" 
-          required></textarea>
+          class="modal-input h-24 resize-none" required></textarea>
         <p id="edit-description-error" class="text-red-600 text-sm mt-1 hidden"></p>
       </div>
       
       <div class="flex justify-end gap-3 pt-4">
         <button type="button" onclick="hideEditForm()" 
-          class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors duration-200">
+          class="btn-action" style="background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); color: #374151; box-shadow: none;">
           Cancel
         </button>
-        <button type="submit" 
-          class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200">
+        <button type="submit" class="btn-action btn-primary">
           Update Category
         </button>
       </div>
     </form>
   </div>
 </div>
-</div>
 
-<!-- Floating Action Button -->
-<button onclick="showAddCategoryModal()" 
-  class="fixed bottom-6 right-6 bg-green-600 text-white p-4 rounded-full shadow-md hover:bg-green-700 transition-all duration-300 md:hidden">
+<!-- Floating Action Button (Mobile Only) -->
+<button onclick="showAddCategoryModal()" class="fab">
   <i class="fas fa-plus text-xl"></i>
 </button>
 
@@ -445,10 +1264,16 @@
         if (data.success) {
           Swal.fire({
             title: "Success!",
-            text: "Category added successfully",
+            html: "Category <strong>" + name + "</strong> added successfully!",
             icon: "success",
             confirmButtonColor: '#10b981',
-            confirmButtonText: 'Great!'
+            confirmButtonText: '<i class="fas fa-check mr-2"></i>Great!',
+            customClass: {
+              popup: 'rounded-2xl shadow-2xl',
+              title: 'text-gray-800 font-bold',
+              confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+            },
+            buttonsStyling: false
           }).then(() => {
             hideAddCategoryModal();
             location.reload();
@@ -458,7 +1283,13 @@
             title: "Error",
             text: data.message || "Failed to add category",
             icon: "error",
-            confirmButtonColor: '#ef4444'
+            confirmButtonColor: '#ef4444',
+            confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+            customClass: {
+              popup: 'rounded-2xl shadow-2xl',
+              confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+            },
+            buttonsStyling: false
           });
         }
       })
@@ -467,7 +1298,13 @@
           title: "Error",
           text: "An error occurred while adding the category",
           icon: "error",
-          confirmButtonColor: '#ef4444'
+          confirmButtonColor: '#ef4444',
+          confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+          customClass: {
+            popup: 'rounded-2xl shadow-2xl',
+            confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+          },
+          buttonsStyling: false
         });
         console.error(error);
       })
@@ -526,10 +1363,16 @@
         if (data.success) {
           Swal.fire({
             title: "Updated!",
-            text: "Category updated successfully",
+            html: "Category <strong>" + name + "</strong> updated successfully!",
             icon: "success",
             confirmButtonColor: '#3b82f6',
-            confirmButtonText: 'Great!'
+            confirmButtonText: '<i class="fas fa-check mr-2"></i>Great!',
+            customClass: {
+              popup: 'rounded-2xl shadow-2xl',
+              title: 'text-gray-800 font-bold',
+              confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+            },
+            buttonsStyling: false
           }).then(() => {
             hideEditForm();
             location.reload();
@@ -539,7 +1382,13 @@
             title: "Error",
             text: data.message || "Failed to update category",
             icon: "error",
-            confirmButtonColor: '#ef4444'
+            confirmButtonColor: '#ef4444',
+            confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+            customClass: {
+              popup: 'rounded-2xl shadow-2xl',
+              confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+            },
+            buttonsStyling: false
           });
         }
       })
@@ -548,7 +1397,13 @@
           title: "Error",
           text: "An error occurred while updating the category",
           icon: "error",
-          confirmButtonColor: '#ef4444'
+          confirmButtonColor: '#ef4444',
+          confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+          customClass: {
+            popup: 'rounded-2xl shadow-2xl',
+            confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+          },
+          buttonsStyling: false
         });
         console.error(error);
       })
@@ -570,17 +1425,24 @@
     
     Swal.fire({
       title: `${actionText.charAt(0).toUpperCase() + actionText.slice(1)} Category?`,
-      html: `<div class="text-lg text-gray-600">Are you sure you want to <strong class="text-gray-800">${actionText}</strong> this category?</div>`,
+      html: `<div class="text-base text-gray-600">Are you sure you want to <strong class="text-gray-800">${actionText}</strong> this category?</div>`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: actionColor,
       cancelButtonColor: '#6b7280',
       confirmButtonText: `Yes, ${actionText}!`,
-      cancelButtonText: 'Cancel'
+      cancelButtonText: 'Cancel',
+      customClass: {
+        popup: 'rounded-2xl shadow-2xl',
+        title: 'text-gray-800 font-bold',
+        confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200',
+        cancelButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+      },
+      buttonsStyling: false
     }).then((result) => {
       if (result.isConfirmed) {
         const originalText = button.innerHTML;
-        button.innerHTML = '<div class="loading-spinner mr-2"></div>Processing...';
+        button.innerHTML = '<div class="loading-spinner"></div>';
         button.disabled = true;
 
         fetch('/admin/category-list', {
@@ -595,9 +1457,16 @@
             if (data.success) {
               Swal.fire({
                 title: 'Success!',
-                text: `Category ${shouldList ? 'activated' : 'deactivated'} successfully`,
+                html: `Category <strong>${shouldList ? 'activated' : 'deactivated'}</strong> successfully!`,
                 icon: 'success',
                 confirmButtonColor: actionColor,
+                confirmButtonText: '<i class="fas fa-check mr-2"></i>Great!',
+                customClass: {
+                  popup: 'rounded-2xl shadow-2xl',
+                  title: 'text-gray-800 font-bold',
+                  confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+                },
+                buttonsStyling: false,
                 timer: 2000,
                 timerProgressBar: true
               }).then(() => {
@@ -605,18 +1474,16 @@
                 const statusCell = row.querySelector(".status-cell");
                 
                 if (data.newStatus) {
-                  statusCell.innerHTML = `<span class="status-cell inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                    <i class="fas fa-check-circle mr-1"></i>Active
-                  </span>`;
-                  button.innerHTML = '<i class="fas fa-pause mr-1"></i>Deactivate';
-                  button.className = "text-amber-600 hover:text-amber-900 action-btn";
+                  statusCell.className = "status-cell modern-badge badge-active";
+                  statusCell.innerHTML = '<i class="fas fa-check-circle"></i>Active';
+                  button.className = "btn-deactivate";
+                  button.innerHTML = '<i class="fas fa-pause"></i>Deactivate';
                   button.setAttribute("onclick", `toggleCategoryStatus('${id}', false, this)`);
                 } else {
-                  statusCell.innerHTML = `<span class="status-cell inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                    <i class="fas fa-pause-circle mr-1"></i>Inactive
-                  </span>`;
-                  button.innerHTML = '<i class="fas fa-play mr-1"></i>Activate';
-                  button.className = "text-green-600 hover:text-green-900 action-btn";
+                  statusCell.className = "status-cell modern-badge badge-inactive";
+                  statusCell.innerHTML = '<i class="fas fa-pause-circle"></i>Inactive';
+                  button.className = "btn-activate";
+                  button.innerHTML = '<i class="fas fa-play"></i>Activate';
                   button.setAttribute("onclick", `toggleCategoryStatus('${id}', true, this)`);
                 }
                 button.disabled = false;
@@ -626,7 +1493,13 @@
                 title: "Error",
                 text: data.message || "Failed to update status",
                 icon: "error",
-                confirmButtonColor: '#ef4444'
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+                customClass: {
+                  popup: 'rounded-2xl shadow-2xl',
+                  confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+                },
+                buttonsStyling: false
               });
               button.innerHTML = originalText;
               button.disabled = false;
@@ -638,7 +1511,13 @@
               title: "Error",
               text: "Something went wrong",
               icon: "error",
-              confirmButtonColor: '#ef4444'
+              confirmButtonColor: '#ef4444',
+              confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+              customClass: {
+                popup: 'rounded-2xl shadow-2xl',
+                confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+              },
+              buttonsStyling: false
             });
             button.innerHTML = originalText;
             button.disabled = false;
@@ -647,6 +1526,7 @@
     });
   }
 
+  // Modal close on backdrop click
   document.getElementById("editCategoryModal").addEventListener("click", function (e) {
     if (e.target.id === "editCategoryModal") {
       hideEditForm();
@@ -659,24 +1539,12 @@
     }
   });
 
+  // ESC key to close modals
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       hideEditForm();
       hideAddCategoryModal();
     }
-  });
-
-  let lastScrollTop = 0;
-  const floatingBtn = document.querySelector('.floating-action');
-  
-  window.addEventListener('scroll', function() {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    if (scrollTop > lastScrollTop && scrollTop > 100) {
-      floatingBtn.style.transform = 'translateY(100px)';
-    } else {
-      floatingBtn.style.transform = 'translateY(0)';
-    }
-    lastScrollTop = scrollTop;
   });
 </script>
 

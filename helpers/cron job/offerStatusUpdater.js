@@ -24,7 +24,7 @@ async function updateOfferStatus(){
     //Expired Offers
     Offer.updateMany(
       {endDate: {$lt: today}},
-      {$set: {status:'upcoming'}}
+      {$set: {status:'expired'}}
     )
   ]);
 }

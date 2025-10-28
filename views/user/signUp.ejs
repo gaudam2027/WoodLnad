@@ -168,7 +168,7 @@
             </div>
 
             <!-- Sign Up Form -->
-            <form id="signupform">
+            <form id="signupform" novalidate>
                 
                 <!-- Input Grid: Responsive Layout -->
                 <div class="mobile-grid grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
@@ -180,7 +180,7 @@
                             <span class="hidden sm:inline">Full </span>Name
                         </label>
                         <input id="name" type="text" name="name" required 
-                            placeholder="John Doe"
+                            placeholder="User Name"
                             class="mobile-input w-full px-2 sm:px-3 py-1.5 sm:py-2 bg-white bg-opacity-90 border-2 border-gray-300 rounded-lg focus:border-gray-600 focus:outline-none focus:bg-opacity-100 transition-all duration-200 group-hover:bg-opacity-100 text-xs sm:text-sm">
                         <div id="error1" class="mobile-error text-xs text-red-300 mt-1 h-3 sm:h-4 font-medium"></div>
                     </div>
@@ -191,7 +191,7 @@
                             <i class="fas fa-envelope mr-1 text-gray-300 text-xs"></i>Email
                         </label>
                         <input id="email" type="email" name="email" required 
-                            placeholder="john@email.com"
+                            placeholder="User@email.com"
                             class="mobile-input w-full px-2 sm:px-3 py-1.5 sm:py-2 bg-white bg-opacity-90 border-2 border-gray-300 rounded-lg focus:border-gray-600 focus:outline-none focus:bg-opacity-100 transition-all duration-200 group-hover:bg-opacity-100 text-xs sm:text-sm">
                         <div id="error2" class="mobile-error text-xs text-red-300 mt-1 h-3 sm:h-4 font-medium"></div>
                     </div>
@@ -437,8 +437,10 @@
         function validateConfirmPassword() {
             const password = elements.password.value;
             const confirmPassword = elements.confirmPassword.value;
-            
-            if (password !== confirmPassword) {
+            if(!confirmPassword){
+                showError('error5','Min 8 chars');
+                return false;
+            }else if (password !== confirmPassword) {
                 showError('error5', 'No match');
                 return false;
             }
@@ -483,9 +485,12 @@
         // Form submission
         elements.form.addEventListener('submit', function(e) {
             e.preventDefault();
-
-            const isValid = validateName() && validateEmail() && validatePhone() && 
-                           validatePassword() && validateConfirmPassword() && elements.terms.checked;
+            let validateArray = [validateName,validateEmail,validatePhone,validatePassword,validateConfirmPassword]
+            let isValid = true;
+            for(let i of validateArray){
+                let s = i()
+                if(!s)isValid = false
+            }
 
             if (!isValid) {
                 if (!elements.terms.checked) {

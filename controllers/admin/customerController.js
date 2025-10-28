@@ -3,7 +3,7 @@ const { getIO } = require('../../config/socket'); //for getting socket IO
 
 const customerInfo = async (req, res) => {
   try {
-    console.log('Fetching users');
+    const admin = await User.findById(req.session?.admin)
 
     let search = "";
     if (req.query.search) {
@@ -42,6 +42,7 @@ const customerInfo = async (req, res) => {
 
     // Pass data to the EJS view
     res.render("customers", {
+      admin,
       allUserData,
       users: userData,          
       searchQuery: search,

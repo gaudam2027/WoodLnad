@@ -1,14 +1,16 @@
 const Product = require('../../model/productSchema')
 const Category = require('../../model/categorySchema')
+const Offer = require('../../model/offerSchema')
+const User = require('../../model/userSchema')
 const {offerValidator} = require('../../helpers/validators/offerValidator')
 const {isOfferActiveToday} = require('../../helpers/checkTodaydate')  //To check current date for start date in add and edit offer
 const validateNewCategoryOffer = require('../../helpers/offer-helpers/validateNewCategoryOffer')
 const {applyBestOffersToAllProducts} = require('../../helpers/offer-helpers/offerPrice')
-const Offer = require('../../model/offerSchema')
 
 
 const getOffers = async (req, res) => {
   try {
+    const admin = await User.findById(req.session?.admin)
     const offers = await Offer.find({}).sort({createdAt:-1}).lean();
     const products = await Product.find({}, { _id: 1, productName: 1 }).lean();
     const categories = await Category.find({}, { _id: 1, name: 1 }).lean();
@@ -77,6 +79,7 @@ const getOffers = async (req, res) => {
     
 
     res.render('offerManagement', {
+      admin,
       offers: offersWithNames,
       products,
       categories,

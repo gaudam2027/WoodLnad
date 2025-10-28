@@ -87,6 +87,11 @@
     border-color: #3b82f6;
     box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
   }
+  @media (max-width: 480px) {
+  .card {
+    max-width: 24rem;
+  }
+}
 </style>
 
 <div class="min-h-screen bg-gray-50 py-8">
@@ -246,11 +251,13 @@
       </div>
 
       <!-- Right: Order Summary -->
-      <div class="card h-fit sticky top-4">
+      <div
+        class="card h-fit md:sticky md:top-4 md:w-[350px] w-full mt-8 md:mt-0 bg-white shadow-sm rounded-xl p-5 transition-all duration-300">
         <div class="flex items-center justify-between mb-6">
           <h2 class="text-xl font-semibold text-gray-800">Order Summary</h2>
           <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
         </div>
 
@@ -299,80 +306,75 @@
 
         <!-- Coupons Section -->
         <% if (coupons && coupons.length > 0) { %>
-          <div class="mt-6">
-            <!-- Simplified coupon section with compact design -->
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-sm font-semibold text-gray-800">Available Coupons</h3>
-              <span class="text-xs text-gray-500">Click to apply</span>
-            </div>
-            
-            <div class="coupon-horizontal-scroll">
-              <div class="flex gap-3" style="width: max-content;">
-                <% coupons.forEach(coupon => { %>
-                  <!-- Compact coupon card with normal styling -->
-                  <div class="coupon-card rounded-lg p-3 border relative" 
-                       onclick="selectCoupon('<%= coupon._id %>', '<%= coupon.name %>', this)"
-                       data-coupon-id="<%= coupon._id %>"
-                       data-coupon-name="<%= coupon.name %>">
-                    
-                    <!-- Simple selected indicator -->
-                    <div class="absolute top-2 right-2 w-4 h-4 bg-blue-500 rounded-full items-center justify-center hidden selected-indicator">
-                      <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                      </svg>
-                    </div>
-                    
-                    <!-- Simplified coupon content layout -->
-                    <div class="flex items-center justify-between">
-                      <div class="flex-1">
-                        <h4 class="font-semibold text-gray-800 text-sm mb-1"><%= coupon.name %></h4>
-                        <p class="text-xs text-gray-600 mb-2">
-                          <%= coupon.description || `Save ${coupon.discountType === 'percentage' ? coupon.discount + '%' : '₹' + coupon.offerPrice.toLocaleString('en-IN')} on your order` %>
-                        </p>
-                        <div class="text-xs text-gray-500">
-                          <% if (coupon.minimumPrice) { %>
-                            Min: ₹<%= coupon.minimumPrice.toLocaleString('en-IN') %>
-                          <% } else { %>
-                            No minimum
-                          <% } %>
-                        </div>
-                      </div>
-                      
-                      <!-- Simple discount display -->
-                      <div class="text-right ml-3">
-                        <div class="text-lg font-bold text-gray-800">
-                          <%= coupon.discountType === 'percentage' ? coupon.discount + '%' : '₹' + coupon.offerPrice.toLocaleString('en-IN') %>
-                        </div>
-                        <div class="text-xs text-gray-500">OFF</div>
-                      </div>
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-gray-800">Available Coupons</h3>
+            <span class="text-xs text-gray-500">Click to apply</span>
+          </div>
+
+          <div class="coupon-horizontal-scroll overflow-x-auto">
+            <div class="flex gap-3 w-max">
+              <% coupons.forEach(coupon => { %>
+              <div class="coupon-card rounded-lg p-3 border relative cursor-pointer hover:border-blue-500 transition"
+                onclick="selectCoupon('<%= coupon._id %>', '<%= coupon.name %>', this)"
+                data-coupon-id="<%= coupon._id %>" data-coupon-name="<%= coupon.name %>">
+
+                <div
+                  class="absolute top-2 right-2 w-4 h-4 bg-blue-500 rounded-full items-center justify-center hidden selected-indicator">
+                  <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd" />
+                  </svg>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <div class="flex-1">
+                    <h4 class="font-semibold text-gray-800 text-sm mb-1"><%= coupon.name %></h4>
+                    <p class="text-xs text-gray-600 mb-2">
+                      <%= coupon.description || `Save ${coupon.discountType === 'percentage' ? coupon.discount + '%' : '₹' + coupon.offerPrice.toLocaleString('en-IN')} on your order` %>
+                    </p>
+                    <div class="text-xs text-gray-500">
+                      <% if (coupon.minimumPrice) { %>
+                      Min: ₹<%= coupon.minimumPrice.toLocaleString('en-IN') %>
+                      <% } else { %>
+                      No minimum
+                      <% } %>
                     </div>
                   </div>
-                <% }) %>
+
+                  <div class="text-right ml-3">
+                    <div class="text-lg font-bold text-gray-800">
+                      <%= coupon.discountType === 'percentage' ? coupon.discount + '%' : '₹' + coupon.offerPrice.toLocaleString('en-IN') %>
+                    </div>
+                    <div class="text-xs text-gray-500">OFF</div>
+                  </div>
+                </div>
               </div>
+              <% }) %>
             </div>
-            
-            <!-- Hidden input to store selected coupon ID -->
-            <input type="hidden" id="selectedCouponId" name="selectedCouponId" value="">
-            <input type="hidden" id="selectedCouponName" name="selectedCouponName" value="">
           </div>
+
+          <input type="hidden" id="selectedCouponId" name="selectedCouponId" value="">
+          <input type="hidden" id="selectedCouponName" name="selectedCouponName" value="">
+        </div>
         <% } %>
 
         <!-- Place Order Button -->
         <button id="placeOrderBtn" type="submit" form="checkout-form"
-                class="w-full mt-6 py-3 px-4 text-base font-semibold rounded-lg shadow-sm transition 
-                       bg-purple-100 text-blue-900 hover:bg-purple-200 
-                       <%= userAddress?.address.length > 0 ? '' : 'opacity-50 cursor-not-allowed' %>">
+          class="w-full mt-6 py-3 px-4 text-base font-semibold rounded-lg shadow-sm transition bg-purple-100 text-blue-900 hover:bg-purple-200 <%= userAddress?.address.length > 0 ? '' : 'opacity-50 cursor-not-allowed' %>">
           <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           Place Order
         </button>
 
         <% if (userAddress?.address.length === 0) { %>
-          <p class="text-center text-sm text-gray-500 mt-2">Please add an address to place your order</p>
+        <p class="text-center text-sm text-gray-500 mt-2">Please add an address to place your order</p>
         <% } %>
       </div>
+
     </div>
   </div>
 </div>
@@ -747,6 +749,7 @@
     })
     .then(res => res.json())
     .then(data => {
+      console.log(data)
       if (!data.success) {
         Swal.fire({
           icon: 'error',

@@ -7,15 +7,430 @@
   <link rel="stylesheet" href="/css/output.css">
   <link rel="stylesheet" href="/css/home.css">
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    /* Mobile Sidebar Styles */
+    .mobile-sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+      background: rgba(40, 64, 85, 0.374);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .mobile-sidebar.active {
+      transform: translateX(0);
+    }
+    
+    .sidebar-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    
+    .sidebar-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .header-profile-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .header-profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    
+    .nav-item-icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 12px;
+    }
+    
+    .submenu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-in-out;
+    }
+    
+    .submenu.active {
+      max-height: 200px;
+    }
+    
+    .arrow-icon {
+      transition: transform 0.3s ease;
+    }
+    
+    .arrow-icon.rotated {
+      transform: rotate(180deg);
+    }
+
+    /* Search Input Styles */
+    .search-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      position: absolute;
+      right: 0;
+      width: 0;
+      padding: 8px 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 20px;
+      background: white;
+      font-size: 14px;
+      outline: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease-in-out;
+      z-index: 10;
+    }
+
+    .search-input.active {
+      width: 200px;
+      opacity: 1;
+      visibility: visible;
+      padding-right: 40px;
+    }
+
+    .search-input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .search-btn {
+      position: relative;
+      z-index: 20;
+      padding: 8px;
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .search-btn:hover {
+      color: #374151;
+    }
+
+    .search-btn.active {
+      color: #667eea;
+    }
+
+    /* Enhanced Sidebar Text Colors for Better Glassmorphism */
+    .sidebar-welcome-title {
+      color: #f8fafc !important;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar-user-name {
+      color: #e2e8f0 !important;
+      font-weight: 600;
+    }
+
+    .sidebar-user-greeting {
+      color: #cbd5e1 !important;
+      font-weight: 400;
+    }
+
+    .sidebar-nav-primary {
+      color: #f1f5f9 !important;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-nav-primary:hover {
+      color: #ffffff !important;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+      transform: translateX(2px);
+      background-color: rgb(146 161 192 / 44%) !important;
+    }
+
+    .sidebar-section-header {
+      color: #94a3b8 !important;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-nav-secondary {
+      color: #e2e8f0 !important;
+      font-weight: 400;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-nav-secondary:hover {
+      color: #f8fafc !important;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+      transform: translateX(2px);
+      background-color: rgb(146 161 192 / 44%) !important;
+    }
+
+    .sidebar-submenu-item {
+      color: #cbd5e1 !important;
+      font-weight: 400;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-submenu-item:hover {
+      color: #f1f5f9 !important;
+      transform: translateX(1px);
+      background-color: rgb(146 161 192 / 44%) !important;
+    }
+
+    .sidebar-logout {
+      color: #fca5a5 !important;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-logout:hover {
+      color: #f87171 !important;
+      text-shadow: 0 0 8px rgba(248, 113, 113, 0.4);
+      background-color: rgb(146 161 192 / 44%) !important;
+    }
+
+    /* Responsive Sign In Button */
+    .sign-in-btn {
+      transition: all 0.3s ease;
+    }
+
+    .sign-in-btn.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.8);
+    }
+    
+    @media (max-width: 650px) {
+      .desktop-nav-items {
+        display: none !important;
+      }
+      
+      .mobile-only-hidden {
+        display: none !important;
+      }
+      
+      .logo-text {
+        font-size: 1.25rem !important;
+      }
+
+      .search-input.active {
+        width: 150px;
+      }
+
+      .sign-in-btn {
+        padding: 8px 12px !important;
+        font-size: 0.875rem !important;
+      }
+
+      .sign-in-btn span {
+        display: none;
+      }
+
+      .sign-in-btn i {
+        margin: 0 !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .search-input.active {
+        width: 120px;
+        font-size: 12px;
+      }
+
+      .sign-in-btn {
+        padding: 6px 8px !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  
+
+<!-- Sidebar Overlay -->
+<div id="sidebarOverlay" class="sidebar-overlay fixed inset-0 z-40"></div>
+
+<!-- Mobile Sidebar -->
+<div id="mobileSidebar" class="mobile-sidebar fixed left-0 top-0 h-full w-80 shadow-2xl z-50 overflow-y-auto">
+  <div class="p-6">
+    <!-- User Profile Section -->
+    <% if(user) { %>
+    <div class="flex items-center mb-8 pb-4 border-b border-gray-200">
+      <div class="profile-avatar">
+        <% if(user.profileImage) { %>
+          <img src="<%= user.profileImage %>" alt="<%= user.name %>">
+        <% } else { %>
+          <%= user.name.charAt(0).toUpperCase() %>
+        <% } %>
+      </div>
+      <div class="ml-3">
+        <p class="sidebar-user-name"><%= user.name %></p>
+        <p class="sidebar-user-greeting">Welcome back!</p>
+      </div>
+    </div>
+    <% } else { %>
+    <div class="mb-8 pb-4 border-b border-gray-800">
+      <div class="flex items-center justify-center">
+        <h3 class="sidebar-welcome-title">Welcome to WoodLand</h3>
+      </div>
+    </div>
+    <% } %>
+
+    <!-- Navigation Menu -->
+    <nav class="space-y-2">
+      <!-- Main Navigation -->
+      <div class="space-y-1">
+        <a href="/" class="flex items-center px-4 py-3 rounded-lg sidebar-nav-primary transition-colors">
+          <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          Home
+        </a>
+        
+        <a href="/shop" class="flex items-center px-4 py-3 rounded-lg sidebar-nav-primary transition-colors">
+          <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          Shop
+        </a>
+        
+        <a href="/aboutus" class="flex items-center px-4 py-3 rounded-lg sidebar-nav-primary transition-colors">
+          <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          About Us
+        </a>
+        
+        <a href="/contactUs" class="flex items-center px-4 py-3 rounded-lg sidebar-nav-primary transition-colors">
+          <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          Contact Us
+        </a>
+
+        <!-- Shopping Section - Only show if user is logged in -->
+        <% if(user) { %>
+        <div class="pt-4">
+          <h4 class="px-4 sidebar-section-header mb-2">Shopping</h4>
+          
+          <a href="/cart" class="flex items-center px-4 py-3 rounded-lg sidebar-nav-secondary transition-colors">
+            <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5L21 21H9m0 0v-8a4 4 0 118 0v8m-4-4h.01"/>
+            </svg>
+            Cart
+          </a>
+          
+          <a href="/wishlist" class="flex items-center px-4 py-3 rounded-lg sidebar-nav-secondary transition-colors">
+            <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            Wishlist
+          </a>
+        </div>
+        <% } %>
+
+        <% if(user) { %>
+        <!-- Account Section -->
+        <div class="pt-4">
+          <h4 class="px-4 sidebar-section-header mb-2">Account</h4>
+          
+          <!-- Profile Dropdown -->
+          <div class="space-y-1">
+            <button id="profileDropdownBtn" class="w-full flex items-center justify-between px-4 py-3 rounded-lg sidebar-nav-secondary transition-colors">
+              <div class="flex items-center">
+                <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                Profile
+              </div>
+              <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            
+            <div id="profileSubmenu" class="submenu ml-4 space-y-1">
+              <a href="/profile" class="flex items-center px-4 py-2 rounded-lg sidebar-submenu-item transition-colors">
+                My Profile
+              </a>
+              <a href="/order" class="flex items-center px-4 py-2 rounded-lg sidebar-submenu-item transition-colors">
+                My Orders
+              </a>
+              <a href="/address" class="flex items-center px-4 py-2 rounded-lg sidebar-submenu-item transition-colors">
+                Addresses
+              </a>
+            </div>
+          </div>
+          
+          <a href="/wallet" class="flex items-center px-4 py-3 rounded-lg sidebar-nav-secondary transition-colors">
+            <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            Wallet
+          </a>
+          
+          <a href="/logout" class="flex items-center px-4 py-3 rounded-lg sidebar-logout transition-colors">
+            <svg class="nav-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+            Logout
+          </a>
+        </div>
+        <% } %>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- Main Navigation Bar -->
 <nav class="bg-white shadow-md py-4 px-6">
   <div class="flex justify-between items-center">
     
     <!-- Left: Hamburger + Logo -->
     <div class="flex items-center space-x-4">
-      <!-- Hamburger Button -->
+      <!-- Hamburger Button (Mobile Only) -->
       <button id="menuBtn" class="lg:hidden text-gray-600 focus:outline-none">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -26,50 +441,67 @@
       <!-- Logo -->
       <div class="text-2xl font-bold text-gray-800 flex items-center" style="font-family: 'Raleway', sans-serif;">
         <img src="/images/logo.png" class="h-8 w-auto" alt="logo" />
-        <div class="pl-2">WOODLAND</div>
+        <div class="logo-text pl-2">WOODLAND</div>
       </div>
     </div>
 
     <!-- Middle: Desktop Nav -->
-    <div class="hidden lg:flex space-x-6">
+    <div class="desktop-nav-items hidden lg:flex space-x-6">
       <a href="/" class="text-gray-600 hover:text-gray-900">Home</a>
       <a href="/shop" class="text-gray-600 hover:text-gray-900">Shop</a>
       <a href="/aboutus" class="text-gray-600 hover:text-gray-900">About</a>
-      <a href="contactUs" class="text-gray-600 hover:text-gray-900">Contact</a>
+      <a href="/contactUs" class="text-gray-600 hover:text-gray-900">Contact</a>
     </div>
 
     <!-- Right: Icons -->
     <div class="flex space-x-4 items-center">
+      <!-- Sign In Button - Always in header when no user -->
       <% if (!user) { %>
-        <!-- Sign In visible on screens smaller than xl -->
-        <a href="/signIn" class="text-gray-600 hover:text-gray-900">
-          Sign In
+        <a href="/signIn" id="signInBtn"
+           class="sign-in-btn group inline-flex items-center gap-2 border border-gray-700 text-gray-700 px-4 py-2 rounded-lg font-medium 
+                  hover:bg-gray-700 hover:text-white transition-all duration-300">
+          <i class="fas fa-sign-in-alt transition-colors duration-300 group-hover:text-white"></i>
+          <span>Sign In</span>
         </a>
       <% } %>
-      <!-- Search -->
-      <a href="#" class="text-gray-600 hover:text-gray-900">
-        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      </a>
+      
+      <!-- Search Container -->
+      <div class="search-container">
+        <input type="search" id="globalSearchInput" class="search-input" placeholder="Search products..." aria-label="Search">
+        <button id="globalSearchBtn" class="search-btn" aria-label="Search">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </div>
 
-      <!-- Cart -->
-      <a href="/cart" class="text-gray-600 hover:text-gray-900">
+      <!-- Cart (Desktop Only) -->
+      <a href="/cart" class="mobile-only-hidden text-gray-600 hover:text-gray-900">
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
         </svg>
       </a>
 
-      <%if(user){%><p><%=user.name%></p><%}%>
-      <!-- Profile Icon -->
-      <div class="relative" id="profileDropdown">
+      <!-- User Name (Desktop Only) -->
+      <%if(user){%>
+        <p class="mobile-only-hidden text-gray-600"><%=user.name%></p>
+      <%}%>
+      
+      <!-- Profile Icon (Desktop Only) -->
+      <div class="mobile-only-hidden relative" id="profileDropdown">
         <button id="profileBtn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
+          <% if(user && user.profileImage) { %>
+            <div class="header-profile-avatar">
+              <img src="<%= user.profileImage %>" alt="<%= user.name %>">
+            </div>
+          <% } else { %>
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          <% } %>
         </button>
 
         <% if(user){ %>
@@ -82,27 +514,121 @@
       </div>
     </div>
   </div>
-
-  <!-- Mobile Menu (only nav links) -->
-  <div id="mobileMenu" class="lg:hidden hidden mt-4 space-y-2">
-    <a href="/" class="block text-gray-600 hover:text-gray-900">Home</a>
-    <a href="/shop" class="block text-gray-600 hover:text-gray-900">Shop</a>
-    <a href="#" class="block text-gray-600 hover:text-gray-900">About</a>
-    <a href="#" class="block text-gray-600 hover:text-gray-900">Contact</a>
-  </div>
 </nav>
 
-<!-- Script -->
+<!-- Scripts -->
 <script>
+  // Elements
   const menuBtn = document.getElementById("menuBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
+  const mobileSidebar = document.getElementById("mobileSidebar");
+  const sidebarOverlay = document.getElementById("sidebarOverlay");
   const profileBtn = document.getElementById("profileBtn");
   const dropdownMenu = document.getElementById("dropdownMenu");
+  const profileDropdownBtn = document.getElementById("profileDropdownBtn");
+  const profileSubmenu = document.getElementById("profileSubmenu");
+  const globalSearchBtn = document.getElementById("globalSearchBtn");
+  const globalSearchInput = document.getElementById("globalSearchInput");
+  const signInBtn = document.getElementById("signInBtn");
 
-  menuBtn?.addEventListener("click", () => {
-    mobileMenu.classList.toggle("hidden");
+  const path = window.location.pathname;
+  if (path === '/shop' || path === '/filter') {
+    globalSearchInput.style.display = 'none';
+    globalSearchBtn.style.display = 'none';
+  }
+  // Search functionality
+  globalSearchBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isActive = globalSearchInput.classList.contains("active");
+    
+    if (isActive) {
+      // If search is active and has value, perform search
+      if (globalSearchInput.value.trim()) {
+        performSearch(globalSearchInput.value.trim());
+      } else {
+        // Close search if no value
+        closeSearch();
+      }
+    } else {
+      // Open search
+      openSearch();
+    }
   });
 
+  // Search input handlers
+  globalSearchInput?.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (globalSearchInput.value.trim()) {
+        performSearch(globalSearchInput.value.trim());
+      }
+    }
+  });
+
+  globalSearchInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeSearch();
+    }
+  });
+
+  // Click outside to close search
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-container")) {
+      closeSearch();
+    }
+  });
+
+  function openSearch() {
+    globalSearchInput.classList.add("active");
+    globalSearchBtn.classList.add("active");
+    if (signInBtn) {
+      signInBtn.classList.add("hidden");
+    }
+    // Focus the input after animation
+    setTimeout(() => {
+      globalSearchInput.focus();
+    }, 100);
+  }
+
+  function closeSearch() {
+    globalSearchInput.classList.remove("active");
+    globalSearchBtn.classList.remove("active");
+    if (signInBtn) {
+      signInBtn.classList.remove("hidden");
+    }
+    globalSearchInput.value = "";
+  }
+
+  function performSearch(query) {
+    // Add your search logic here
+    console.log("Searching for:", query);
+    // For now, redirect to shop page with search parameter
+    window.location.href = `/shop?search=${encodeURIComponent(query)}`;
+  }
+
+  // Mobile Sidebar Toggle
+  menuBtn?.addEventListener("click", () => {
+    mobileSidebar.classList.toggle("active");
+    sidebarOverlay.classList.toggle("active");
+    document.body.style.overflow = mobileSidebar.classList.contains("active") ? "hidden" : "auto";
+  });
+
+  // Close sidebar when clicking overlay
+  sidebarOverlay?.addEventListener("click", () => {
+    mobileSidebar.classList.remove("active");
+    sidebarOverlay.classList.remove("active");
+    document.body.style.overflow = "auto";
+  });
+
+  // Close sidebar on window resize (desktop)
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024) {
+      mobileSidebar.classList.remove("active");
+      sidebarOverlay.classList.remove("active");
+      document.body.style.overflow = "auto";
+    }
+  });
+
+  // Desktop Profile Dropdown
   profileBtn?.addEventListener("click", (e) => {
     e.stopPropagation();
     dropdownMenu?.classList.toggle("hidden");
@@ -110,14 +636,28 @@
     dropdownMenu?.classList.toggle("scale-95");
   });
 
+  // Mobile Profile Dropdown
+  profileDropdownBtn?.addEventListener("click", () => {
+    profileSubmenu.classList.toggle("active");
+    const arrow = profileDropdownBtn.querySelector(".arrow-icon");
+    arrow.classList.toggle("rotated");
+  });
+
+  // Close desktop dropdown when clicking outside
   document.addEventListener("click", (e) => {
     if (!document.getElementById("profileDropdown")?.contains(e.target)) {
       dropdownMenu?.classList.add("hidden", "opacity-0", "scale-95");
     }
   });
+
+  // Close mobile sidebar when clicking on nav links
+  const sidebarNavLinks = mobileSidebar?.querySelectorAll("a");
+  sidebarNavLinks?.forEach(link => {
+    link.addEventListener("click", () => {
+      mobileSidebar.classList.remove("active");
+      sidebarOverlay.classList.remove("active");
+      document.body.style.overflow = "auto";
+    });
+  });
 </script>
 
-
-  
-
-  

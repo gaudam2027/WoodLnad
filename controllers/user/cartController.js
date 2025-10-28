@@ -50,6 +50,8 @@ const managecart = async (req, res) => {
 
     }
 
+    const hasOutOfStock = processedCartItems.some(item => item.isOutOfStock);
+
     const inStockItems = processedCartItems.filter((item) => {
       const variant = item.variant;
       return variant && variant.quantity >= item.quantity && !item.isOutOfStock;
@@ -76,6 +78,7 @@ const managecart = async (req, res) => {
       inStockDeliveryCharge,
       inStockDiscount,
       inStockFinalAmount,
+      hasOutOfStock
     });
 
   } catch (error) {
@@ -276,9 +279,7 @@ const deleteCartItem = async(req,res)=>{
     try {      
     const itemId = req.params.id;
     const user = req.session.userId || req.session.user?._id
-    console.log('yritm',itemId)
-    console.log('id',user)
-
+    console.log(itemId)
     // Remove item from user's cart in DB
     const deletedItem = await Cart.updateOne(
       { userId:user },

@@ -37,85 +37,52 @@
     background-color: #e53e3e;
   }
 
-  /* Fixed Mobile Menu Button */
-  #mobileMenuToggle {
-    position: fixed;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 1001;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  }
+  /* REMOVED: Fixed Mobile Menu Button - This is no longer needed */
 
-  /* Show only on mobile screens */
+  /* Hide header mobile navigation elements completely on mobile */
   @media (max-width: 767px) {
-    #mobileMenuToggle {
-      display: flex !important;
+    /* Target common header slide menu selectors */
+    .header .slide-menu,
+    .header .mobile-menu-slider,
+    .header .hamburger-toggle,
+    .header .mobile-nav-slider,
+    .header .slide-container,
+    .header .mobile-slider,
+    .header-mobile-nav,
+    .header-slider,
+    .mobile-slide-menu,
+    .hamburger-menu,
+    .header-nav-mobile,
+    nav .mobile-menu,
+    nav .slide-toggle,
+    nav .hamburger,
+    .mobile-navigation,
+    .slide-nav,
+    .nav-slider {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    
+    /* Ensure main header stays visible but slide elements are hidden */
+    .header-brand,
+    .header-logo,
+    nav .brand,
+    nav .logo {
+      display: block !important;
+      visibility: visible !important;
+    }
+
+    /* Remove any mobile menu toggle buttons from header */
+    .header .menu-toggle,
+    .header .nav-toggle,
+    nav .menu-btn,
+    nav .toggle-btn {
+      display: none !important;
     }
   }
 
-  #mobileMenuToggle:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: rgba(0, 0, 0, 0.2);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
-    transform: translateY(-50%) scale(1.05);
-  }
 
-  #mobileMenuToggle i {
-    color: #374151;
-    font-size: 1.8rem;
-    transition: all 0.3s ease;
-  }
-
-  /* Fixed Sidebar Overlay */
-  .sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-  }
-
-  .sidebar-overlay.show {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .mobile-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 320px;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out;
-    z-index: 1001;
-    border-radius: 0 20px 20px 0;
-    overflow-y: auto;
-  }
-
-  .mobile-sidebar.open {
-    transform: translateX(0);
-  }
 
   /* Profile container and other styles */
   .profile-container {
@@ -295,16 +262,6 @@
       height: 100px;
     }
 
-    #mobileMenuToggle {
-      left: 15px;
-      width: 50px;
-      height: 50px;
-    }
-
-    #mobileMenuToggle i {
-      font-size: 1.5rem;
-    }
-
     .referral-buttons {
       flex-direction: column;
     }
@@ -312,47 +269,57 @@
     .referral-grid {
       grid-template-columns: 1fr;
     }
-
-    .mobile-sidebar {
-      width: 280px;
-    }
   }
 
-  @media (max-width: 480px) {
-    #mobileMenuToggle {
-      left: 10px;
-      width: 45px;
-      height: 45px;
+  /* Mobile-specific layout adjustments since sidebar is removed */
+  @media (max-width: 1023px) {
+    .desktop-sidebar {
+      display: none !important;
     }
-
-    #mobileMenuToggle i {
-      font-size: 1.2rem;
+    
+    .main-content {
+      width: 100% !important;
+      max-width: 100% !important;
     }
-
-    .mobile-sidebar {
-      width: 260px;
+    
+    /* Show mobile header for navigation */
+    .mobile-header {
+      display: block !important;
+      text-align: center;
+      padding: 1rem 0 2rem 0;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .mobile-nav-link {
+      padding: 0.5rem 1rem;
+      background: rgba(55, 65, 81, 0.1);
+      border-radius: 0.5rem;
+      color: #374151;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+    }
+    
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: #374151;
+      color: white;
+      transform: translateY(-1px);
     }
   }
 </style>
 
 <div class="profile-container">
   <div class="container mx-auto px-4 py-6">
-    
-    <!-- Fixed Mobile Menu Toggle -->
-    <button id="mobileMenuToggle">
-      <i class="fas fa-chevron-right"></i>
-    </button>
-
-    <!-- Mobile Header -->
-    <div class="block sm:hidden text-center mb-8">
-      <h1 class="text-2xl font-bold text-gray-800 mb-2" style="font-family: 'Raleway', sans-serif;">My Profile</h1>
-      <p class="text-gray-600">Manage your account and preferences</p>
-    </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
       
       <!-- Desktop Sidebar -->
-      <div class="hidden lg:block">
+      <div class="desktop-sidebar hidden lg:block">
         <div class="glass-card p-6 rounded-2xl sticky top-6">
           <div class="text-center mb-6">
             <!-- Fixed profile image path with error handling -->
@@ -389,54 +356,10 @@
         </div>
       </div>
 
-      <!-- Fixed Mobile Sidebar Overlay -->
-      <div id="sidebarOverlay" class="sidebar-overlay">
-        <div id="mobileSidebar" class="mobile-sidebar">
-          <div class="flex items-center justify-between mb-6 p-6">
-            <h2 class="text-xl font-bold text-gray-800" style="font-family: 'Raleway', sans-serif;">Menu</h2>
-            <button id="closeSidebar" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <i class="fas fa-times text-gray-600 text-xl"></i>
-            </button>
-          </div>
-
-          <div class="text-center mb-6 px-6">
-            <!-- Fixed profile image path with error handling -->
-            <img src="<%= user.profileImage ? user.profileImage : '/images/default-avatar.png' %>" 
-                 alt="Profile" 
-                 class="profile-img mx-auto mb-4"
-                 onerror="this.src='/images/default-avatar.png'; console.warn('Profile image failed to load, using default');">
-            <h3 class="text-lg font-bold text-gray-800 mb-1"><%= user.name %></h3>
-            <p class="text-sm text-gray-600">Member since <%= new Date(user.createdOn).getFullYear() %></p>
-          </div>
-          
-          <nav class="space-y-3 px-6">
-            <a href="/profile" class="menu-item active flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-user mr-3"></i>Profile
-            </a>
-            <a href="/order" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-shopping-bag mr-3"></i>My Orders
-            </a>
-            <a href="/address" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-map-marker-alt mr-3"></i>Addresses
-            </a>
-            <a href="/wishlist" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-heart mr-3"></i>Wishlist
-            </a>
-            <a href="/wallet" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-wallet mr-3"></i>Wallet
-            </a>
-          </nav>
-          
-          <div class="px-6 mt-8">
-            <button onclick="logout()" class="w-full bg-gray-800 text-white py-3 px-4 rounded-xl hover:bg-gray-700 transition font-medium flex items-center justify-center">
-              <i class="fas fa-sign-out-alt mr-2"></i>Logout
-            </button>
-          </div>
-        </div>
-      </div>
+      <!-- REMOVED: Mobile Sidebar Overlay and all related elements -->
 
       <!-- Main Content -->
-      <div class="lg:col-span-3 space-y-6">
+      <div class="main-content lg:col-span-3 space-y-6">
         
         <!-- Profile Information Card -->
         <div class="glass-card p-6 md:p-8 rounded-2xl">
@@ -594,6 +517,7 @@
           </div>
           <% } %>
         </div>
+
       </div>
     </div>
   </div>
@@ -691,76 +615,7 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-// Fixed mobile sidebar functionality - Working solution
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const mobileSidebar = document.getElementById('mobileSidebar');
-  const closeSidebar = document.getElementById('closeSidebar');
 
-  console.log('Mobile elements:', { mobileMenuToggle, sidebarOverlay, mobileSidebar, closeSidebar });
-
-  if (!mobileMenuToggle || !sidebarOverlay || !mobileSidebar || !closeSidebar) {
-    console.warn('Some mobile sidebar elements are missing');
-    return;
-  }
-
-  // Open sidebar function
-  function openSidebar() {
-    console.log('Opening sidebar');
-    sidebarOverlay.classList.add('show');
-    setTimeout(() => {
-      mobileSidebar.classList.add('open');
-    }, 50);
-  }
-
-  // Close sidebar function
-  function closeSidebarFunc() {
-    console.log('Closing sidebar');
-    mobileSidebar.classList.remove('open');
-    setTimeout(() => {
-      sidebarOverlay.classList.remove('show');
-    }, 300);
-  }
-
-  // Event listeners
-  mobileMenuToggle.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    openSidebar();
-  });
-
-  closeSidebar.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    closeSidebarFunc();
-  });
-
-  // Close on overlay click
-  sidebarOverlay.addEventListener('click', function(e) {
-    if (e.target === sidebarOverlay) {
-      closeSidebarFunc();
-    }
-  });
-
-  // Prevent body scroll when sidebar is open
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        if (sidebarOverlay.classList.contains('show')) {
-          document.body.style.overflow = 'hidden';
-        } else {
-          document.body.style.overflow = '';
-        }
-      }
-    });
-  });
-
-  observer.observe(sidebarOverlay, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-});
 
 // Global logout function
 function logout() {

@@ -7,7 +7,7 @@ const productController = require('../controllers/admin/productController')
 const couponController = require('../controllers/admin/couponController')
 const orderController = require('../controllers/admin/orderController')
 const offerController = require('../controllers/admin/offerController')
-const {uploads} = require('../middleware/multerConfig');
+const {uploads,profileUpload} = require('../middleware/multerConfig');
 const {userAuth,adminAuth} = require('../middleware/auth')
 const salesReport = require('../controllers/admin/salesReportController')
 
@@ -21,8 +21,6 @@ router.get('/signin',adminController.loadSignin)
 router.post('/signin',adminController.signin)
 router.get('/logout',adminController.logout)
 
-//Forgot Password Management
-router.post('/forgot-password',adminController.loadForgotPassword)
 
 //customer management
 router.get('/users',adminAuth,customerController.customerInfo);
@@ -70,5 +68,8 @@ router.get('/salesReport',adminAuth, salesReport.loadSalesReport);
 router.get('/api/sales-report',adminAuth, salesReport.generateSalesReport);
 router.get('/api/sales-report/export',adminAuth, salesReport.exportSalesReport);
 
+//Profile
+router.get('/profile',adminAuth, adminController.loadProfilePage);
+router.post('/profile/upload-image',adminAuth, profileUpload.single('profileImage'),adminController.updateProfileImage );
 
 module.exports = router;

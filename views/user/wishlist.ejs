@@ -22,6 +22,7 @@
     transform: translateY(-20px);
     transition: all 0.3s ease;
     color: white;
+    pointer-events: none;
   }
 
   #toaster.show {
@@ -37,85 +38,52 @@
     background-color: #e53e3e;
   }
 
-  /* Fixed Mobile Menu Button */
-  #mobileMenuToggle {
-    position: fixed;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 1001;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  }
+  /* REMOVED: Fixed Mobile Menu Button - No longer needed */
 
-  /* Show only on mobile screens */
+  /* Hide header mobile navigation elements completely on mobile */
   @media (max-width: 767px) {
-    #mobileMenuToggle {
-      display: flex !important;
+    /* Target common header slide menu selectors */
+    .header .slide-menu,
+    .header .mobile-menu-slider,
+    .header .hamburger-toggle,
+    .header .mobile-nav-slider,
+    .header .slide-container,
+    .header .mobile-slider,
+    .header-mobile-nav,
+    .header-slider,
+    .mobile-slide-menu,
+    .hamburger-menu,
+    .header-nav-mobile,
+    nav .mobile-menu,
+    nav .slide-toggle,
+    nav .hamburger,
+    .mobile-navigation,
+    .slide-nav,
+    .nav-slider {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    
+    /* Ensure main header stays visible but slide elements are hidden */
+    .header-brand,
+    .header-logo,
+    nav .brand,
+    nav .logo {
+      display: block !important;
+      visibility: visible !important;
+    }
+
+    /* Remove any mobile menu toggle buttons from header */
+    .header .menu-toggle,
+    .header .nav-toggle,
+    nav .menu-btn,
+    nav .toggle-btn {
+      display: none !important;
     }
   }
 
-  #mobileMenuToggle:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: rgba(0, 0, 0, 0.2);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
-    transform: translateY(-50%) scale(1.05);
-  }
-
-  #mobileMenuToggle i {
-    color: #374151;
-    font-size: 1.8rem;
-    transition: all 0.3s ease;
-  }
-
-  /* Fixed Sidebar Overlay */
-  .sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-  }
-
-  .sidebar-overlay.show {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .mobile-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 320px;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out;
-    z-index: 1001;
-    border-radius: 0 20px 20px 0;
-    overflow-y: auto;
-  }
-
-  .mobile-sidebar.open {
-    transform: translateX(0);
-  }
+  /* REMOVED: All mobile sidebar related styles */
 
   /* Profile container and other styles */
   .profile-container {
@@ -158,25 +126,69 @@
   }
 
   /* Wishlist specific styles */
-.wishlist-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-  height: 340px; /* Increased from 280px */
-  min-width: 240px; /* Set a minimum width for consistency */
-  display: flex;
-  flex-direction: column;
-  justify-content: between;
-  overflow: hidden;
-  padding: 20px 20px 16px 20px; /* More padding for content */
-}
+  .wishlist-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    height: 340px; /* Increased from 280px */
+    min-width: 240px; /* Set a minimum width for consistency */
+    display: flex;
+    flex-direction: column;
+    justify-content: between;
+    overflow: hidden;
+    padding: 20px 20px 16px 20px; /* More padding for content */
+  }
 
   .wishlist-card:hover {
     background: rgba(255, 255, 255, 1);
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Out of Stock Styles */
+  .wishlist-card.out-of-stock {
+    opacity: 0.6;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: not-allowed;
+  }
+
+  .wishlist-card.out-of-stock:hover {
+    transform: none;
+    opacity: 0.6;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .product-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .out-of-stock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  .out-of-stock-text {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
   }
 
   .search-input {
@@ -228,6 +240,19 @@
     box-shadow: 0 4px 12px rgba(55, 65, 81, 0.4);
   }
 
+  .btn-secondary:disabled {
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+    color: #d1d5db;
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+  }
+
+  .btn-secondary:disabled:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
   .btn-danger {
     background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     color: white;
@@ -272,6 +297,55 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 
+  /* Mobile-specific layout adjustments since sidebar is removed */
+  @media (max-width: 1023px) {
+    .desktop-sidebar {
+      display: none !important;
+    }
+    
+    .main-content {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* Show mobile header for navigation */
+    .mobile-header {
+      display: block !important;
+      text-align: center;
+      padding: 1rem 0 2rem 0;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .mobile-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .mobile-nav-link {
+      padding: 0.5rem 1rem;
+      background: rgba(55, 65, 81, 0.1);
+      border-radius: 0.5rem;
+      color: #374151;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+    }
+    
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: #374151;
+      color: white;
+      transform: translateY(-1px);
+    }
+  }
+
   /* Responsive breakpoints */
   @media (max-width: 768px) {
     .profile-container {
@@ -282,57 +356,16 @@
       width: 100px;
       height: 100px;
     }
-
-    #mobileMenuToggle {
-      left: 15px;
-      width: 50px;
-      height: 50px;
-    }
-
-    #mobileMenuToggle i {
-      font-size: 1.5rem;
-    }
-
-    .mobile-sidebar {
-      width: 280px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    #mobileMenuToggle {
-      left: 10px;
-      width: 45px;
-      height: 45px;
-    }
-
-    #mobileMenuToggle i {
-      font-size: 1.2rem;
-    }
-
-    .mobile-sidebar {
-      width: 260px;
-    }
   }
 </style>
 
 <div class="profile-container">
   <div class="container mx-auto px-4 py-6">
-    
-    <!-- Fixed Mobile Menu Toggle -->
-    <button id="mobileMenuToggle">
-      <i class="fas fa-chevron-right"></i>
-    </button>
-
-    <!-- Mobile Header -->
-    <div class="block sm:hidden text-center mb-8">
-      <h1 class="text-2xl font-bold text-gray-800 mb-2" style="font-family: 'Raleway', sans-serif;">My Wishlist</h1>
-      <p class="text-gray-600">Your favorite items saved for later</p>
-    </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
       
       <!-- Desktop Sidebar - Same as Profile Page -->
-      <div class="hidden lg:block">
+      <div class="desktop-sidebar hidden lg:block">
         <div class="glass-card p-6 rounded-2xl sticky top-6">
           <div class="text-center mb-6">
             <img src="<%= user.profileImage || '/images/default-avatar.png' %>" alt="Profile" class="profile-img mx-auto mb-4">
@@ -364,50 +397,10 @@
         </div>
       </div>
 
-      <!-- Fixed Mobile Sidebar Overlay -->
-      <div id="sidebarOverlay" class="sidebar-overlay">
-        <div id="mobileSidebar" class="mobile-sidebar">
-          <div class="flex items-center justify-between mb-6 p-6">
-            <h2 class="text-xl font-bold text-gray-800" style="font-family: 'Raleway', sans-serif;">Menu</h2>
-            <button id="closeSidebar" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <i class="fas fa-times text-gray-600 text-xl"></i>
-            </button>
-          </div>
-
-          <div class="text-center mb-6 px-6">
-            <img src="<%= user.profileImage || '/images/default-avatar.png' %>" alt="Profile" class="profile-img mx-auto mb-4">
-            <h3 class="text-lg font-bold text-gray-800 mb-1"><%= user.name %></h3>
-            <p class="text-sm text-gray-600">Member since <%= new Date(user.createdOn).getFullYear() %></p>
-          </div>
-          
-          <nav class="space-y-3 px-6">
-            <a href="/profile" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-user mr-3"></i>Profile
-            </a>
-            <a href="/order" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-shopping-bag mr-3"></i>My Orders
-            </a>
-            <a href="/address" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-map-marker-alt mr-3"></i>Addresses
-            </a>
-            <a href="/wishlist" class="menu-item active flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-heart mr-3"></i>Wishlist
-            </a>
-            <a href="/wallet" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-wallet mr-3"></i>Wallet
-            </a>
-          </nav>
-          
-          <div class="px-6 mt-8">
-            <button onclick="logout()" class="w-full bg-gray-800 text-white py-3 px-4 rounded-xl hover:bg-gray-700 transition font-medium flex items-center justify-center">
-              <i class="fas fa-sign-out-alt mr-2"></i>Logout
-            </button>
-          </div>
-        </div>
-      </div>
+      <!-- REMOVED: Fixed Mobile Sidebar Overlay and all related elements -->
 
       <!-- Main Content - Wishlist Section -->
-      <div class="lg:col-span-3 space-y-6">
+      <div class="main-content lg:col-span-3 space-y-6">
         
         <!-- Wishlist Management Card -->
         <div class="glass-card p-6 md:p-8 rounded-2xl animate-fade-in">
@@ -449,16 +442,27 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 <% wishlistItems.forEach((item, index) => {
                   let imgSrc = item.product.images && item.product.images.length > 0 ? `/uploads/product-images/${item.product.images[0]}` : '/images/default.jpg';
+                  // Check if item is out of stock - adjust this condition based on your data structure
+                  let isOutOfStock = item.variant.stock <= 0 || item.product.isBlocked || item.variant.isBlocked;
                 %>
                  <div 
-                    class="wishlist-card p-4 opacity-0 fade-slide-up cursor-pointer"
+                    class="wishlist-card p-4 opacity-0 fade-slide-up cursor-pointer <%= isOutOfStock ? 'out-of-stock' : '' %>"
                     data-wishlist-id="<%= item.product._id %>"
                     data-variant-id="<%= item.variant._id %>"
                     style="animation-delay: <%= (index * 0.1) %>s"
-                    onclick="viewProduct('<%= item.product._id %>')"
+                    onclick="<%= isOutOfStock ? '' : `viewProduct('${item.product._id}')` %>"
                   >
                     <div class="relative mb-3">
-                      <img src="<%= imgSrc %>" alt="Product Image" class="w-full h-32 object-cover rounded-lg">
+                      <div class="product-image-container">
+                        <img src="<%= imgSrc %>" alt="Product Image" class="w-full h-32 object-cover rounded-lg">
+                        
+                        <% if (isOutOfStock) { %>
+                          <div class="out-of-stock-overlay">
+                            <span class="out-of-stock-text">Currently Unavailable</span>
+                          </div>
+                        <% } %>
+                      </div>
+                      
                       <div class="absolute top-2 right-2 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
                         <i class="fas fa-heart text-red-500 text-sm"></i>
                       </div>
@@ -490,15 +494,23 @@
                           </p>
                           <% } %>
                           
+                          <% if (isOutOfStock) { %>
+                          <p class="text-xs text-red-500 flex items-center font-semibold">
+                            <i class="fas fa-times-circle mr-1"></i>
+                            Out of Stock
+                          </p>
+                          <% } %>
+                          
                           <p class="text-sm font-bold text-gray-800 mt-2">₹<%= item.variant.salePrice %></p>
                         </div>
                       </div>
                       
                       <div class="flex gap-2 mt-auto">
                         <button class="flex-1 wishlist-btn btn-secondary text-xs" 
-                                onclick="addToCart('<%= item.product._id %>', '<%= item.variant._id %>', event)">
+                                onclick="addToCart('<%= item.product._id %>', '<%= item.variant._id %>', event)"
+                                <%= isOutOfStock ? 'disabled' : '' %>>
                           <i class="fas fa-shopping-cart mr-1"></i>
-                          Add to Cart
+                          <%= isOutOfStock ? 'Unavailable' : 'Add to Cart' %>
                         </button>
                         <button class="wishlist-btn btn-danger text-xs px-3" 
                                 onclick="removeFromWishlist('<%= item.product._id %>', '<%= item.variant._id %>', event)"
@@ -524,80 +536,41 @@
 <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js"></script>
 
 <script>
-// Fixed mobile sidebar functionality (Same as Profile Page)
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const mobileSidebar = document.getElementById('mobileSidebar');
-  const closeSidebar = document.getElementById('closeSidebar');
-
-  if (!mobileMenuToggle || !sidebarOverlay || !mobileSidebar || !closeSidebar) {
-    console.warn('Some mobile sidebar elements are missing');
-    return;
-  }
-
-  function openSidebar() {
-    sidebarOverlay.classList.add('show');
-    setTimeout(() => {
-      mobileSidebar.classList.add('open');
-    }, 50);
-  }
-
-  function closeSidebarFunc() {
-    mobileSidebar.classList.remove('open');
-    setTimeout(() => {
-      sidebarOverlay.classList.remove('show');
-    }, 300);
-  }
-
-  mobileMenuToggle.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    openSidebar();
-  });
-
-  closeSidebar.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    closeSidebarFunc();
-  });
-
-  sidebarOverlay.addEventListener('click', function(e) {
-    if (e.target === sidebarOverlay) {
-      closeSidebarFunc();
-    }
-  });
-
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        if (sidebarOverlay.classList.contains('show')) {
-          document.body.style.overflow = 'hidden';
-        } else {
-          document.body.style.overflow = '';
-        }
-      }
-    });
-  });
-
-  observer.observe(sidebarOverlay, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-});
+// REMOVED: All mobile sidebar functionality
 
 // Wishlist functionality
 function searchWishlist() {
-  const input = document.getElementById('searchInput').value.toLowerCase();
+  const input = document.getElementById('searchInput');
+  if (!input) return;
+  
+  const searchTerm = input.value.toLowerCase();
   const cards = document.querySelectorAll('#wishlistContainer .wishlist-card');
+  
   cards.forEach(card => {
-    const name = card.querySelector('h3').textContent.toLowerCase();
-    card.style.display = name.includes(input) ? '' : 'none';
+    try {
+      const nameElement = card.querySelector('h3');
+      if (nameElement) {
+        const name = nameElement.textContent.toLowerCase();
+        card.style.display = name.includes(searchTerm) ? '' : 'none';
+      }
+    } catch (error) {
+      console.error('Error in search:', error);
+    }
   });
 }
 
 async function addToCart(productId, variantId, event) {
-  event.stopPropagation();
+  // Prevent event from bubbling to parent card (which would trigger viewProduct)
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation(); // This prevents the card click from firing
+  }
+
+  // Check if button is disabled
+  if (event && event.target && event.target.disabled) {
+    showToaster('This product is currently unavailable.', 'error');
+    return;
+  }
 
   try {
     const response = await fetch(`/cart/${productId}`, {
@@ -631,21 +604,31 @@ async function addToCart(productId, variantId, event) {
           </div>
         `,
         didOpen: () => {
-          const toast = Swal.getPopup();
           const animation = document.getElementById('dotlottie-toast');
-
           Swal.stopTimer();
 
-          animation.addEventListener('ready', () => {
-            Swal.resumeTimer();
-          });
+          let resumed = false;
+          const resumeTimer = () => {
+            if (!resumed) {
+              resumed = true;
+              Swal.resumeTimer();
+            }
+          };
+
+          if (animation) {
+            animation.addEventListener('ready', resumeTimer);
+            // Fallback: resume after 500ms even if 'ready' doesn't fire
+            setTimeout(resumeTimer, 500);
+          } else {
+            resumeTimer();
+          }
         },
         customClass: {
           popup: 'custom-toast'
         }
       });
     } else {
-       Swal.fire({
+      Swal.fire({
         toast: true,
         position: 'top-end',
         background: 'rgba(185, 28, 28, 0.7)',
@@ -663,39 +646,41 @@ async function addToCart(productId, variantId, event) {
               loop 
               speed="1">
             </dotlottie-wc>
-            <span style="font-size: 0.9rem; font-weight: 500;">${data.message}</span>
+            <span style="font-size: 0.9rem; font-weight: 500;">${data.message || 'Failed to add to cart'}</span>
           </div>
         `,
-        didOpen: () => {
-          const animation = document.getElementById('dotlottie-error-toast');
-        },
         customClass: {
           popup: 'custom-toast'
         }
       });
     }
   } catch (err) {
-    console.error(err);
+    console.error('Add to cart error:', err);
     showToaster('An unexpected error occurred.', 'error');
   }
 }
 
 async function removeFromWishlist(productId, variantId, event) {
-  event.stopPropagation();
-  const confirm = await Swal.fire({
-    title: 'Remove from Wishlist?',
-    text: 'Are you sure you want to remove this product?',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Yes, remove it!',
-    cancelButtonText: 'Cancel',
-    reverseButtons: true,
-    confirmButtonColor: '#ef4444',
-    cancelButtonColor: '#6b7280'
-  });
+  // Prevent event from bubbling to parent card (which would trigger viewProduct)
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation(); // This prevents the card click from firing
+  }
 
-  if (confirm.isConfirmed) {
-    try {
+  try {
+    const confirm = await Swal.fire({
+      title: 'Remove from Wishlist?',
+      text: 'Are you sure you want to remove this product?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, remove it!',
+      cancelButtonText: 'Cancel',
+      reverseButtons: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#6b7280'
+    });
+
+    if (confirm.isConfirmed) {
       const response = await fetch(`/wishlist`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
@@ -706,26 +691,68 @@ async function removeFromWishlist(productId, variantId, event) {
 
       if (response.ok && data.success) {
         showToaster('Product removed from wishlist.', 'success');
-        setTimeout(() => {
-          const card = document.querySelector(`[data-wishlist-id="${productId}"][data-variant-id="${variantId}"]`);
+
+        // Use requestAnimationFrame for smoother DOM manipulation
+        requestAnimationFrame(() => {
+          const card = document.querySelector(
+            `[data-wishlist-id="${productId}"][data-variant-id="${variantId}"]`
+          );
+
           if (card) {
+            // Add transition for smooth removal
+            card.style.transition = 'all 0.3s ease';
             card.style.transform = 'scale(0)';
             card.style.opacity = '0';
-            setTimeout(() => card.remove(), 300);
+            
+            setTimeout(() => {
+              try {
+                card.remove();
+
+                // Check if there are any wishlist items left
+                const remaining = document.querySelectorAll('[data-wishlist-id]');
+                
+                if (remaining.length === 0) {
+                  // Inject empty wishlist HTML message dynamically
+                  const wishlistGrid = document.querySelector('#wishlistContainer .grid');
+                  if (wishlistGrid) {
+                    wishlistGrid.innerHTML = `
+                      <div class="col-span-full">
+                        <div class="text-center py-16">
+                          <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-heart text-gray-400 text-3xl"></i>
+                          </div>
+                          <h3 class="text-xl font-semibold text-gray-800 mb-2">Your wishlist is empty</h3>
+                          <p class="text-gray-600 mb-6">Looks like you haven't added anything yet.</p>
+                          <a href="/shop" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition font-semibold">
+                            <i class="fas fa-shopping-cart mr-2"></i>Shop Now
+                          </a>
+                        </div>
+                      </div>
+                    `;
+                  }
+                }
+              } catch (domError) {
+                console.error('DOM manipulation error:', domError);
+                // Fallback: reload the page if DOM manipulation fails
+                window.location.reload();
+              }
+            }, 300);
           }
-        }, 1000);
+        });
       } else {
         showToaster(data.message || 'Could not remove the item.', 'error');
       }
-    } catch (err) {
-      console.error(err);
-      showToaster('An unexpected error occurred.', 'error');
     }
+  } catch (err) {
+    console.error('Remove from wishlist error:', err);
+    showToaster('An unexpected error occurred.', 'error');
   }
 }
 
 function viewProduct(productId) {
-  window.location.href = `/shopDetails?id=${productId}`;
+  if (productId) {
+    window.location.href = `/shopDetails?id=${productId}`;
+  }
 }
 
 function logout() {
@@ -734,18 +761,34 @@ function logout() {
   }
 }
 
-// Toaster Message Function (Same as Profile Page)
+// Improved Toaster Message Function
 function showToaster(message, type = 'success', duration = 3000) {
-  const toaster = document.getElementById('toaster');
-  toaster.textContent = message;
+  try {
+    const toaster = document.getElementById('toaster');
+    if (!toaster) return;
 
-  toaster.className = '';
-  toaster.classList.add('show', type);
+    toaster.textContent = message;
+    toaster.className = '';
+    toaster.classList.add('show', type);
 
-  setTimeout(() => {
-    toaster.classList.remove('show');
-  }, duration);
+    setTimeout(() => {
+      toaster.classList.remove('show');
+    }, duration);
+  } catch (error) {
+    console.error('Toaster error:', error);
+    // Fallback to alert if toaster fails
+    alert(message);
+  }
 }
+
+// Additional error handling for global errors
+window.addEventListener('error', function(e) {
+  console.error('Global error caught:', e.error);
+});
+
+window.addEventListener('unhandled rejection', function(e) {
+  console.error('Unhandled promise rejection:', e.reason);
+});
 </script>
 
 <%- include('../../views/partials/user/footer') %>

@@ -8,6 +8,7 @@ const {calculateRefundAmount} = require('../../helpers/cuponDiscoundRefund')
 
 const manageOrder = async (req, res) => {
   try {
+    const admin = await User.findById(req.session?.admin)
     const page = Number.parseInt(req.query.page) || 1
     const limit = 10
     const search = req.query.search || ""
@@ -84,6 +85,7 @@ const manageOrder = async (req, res) => {
 
     res.render("orderManagement", {
       title: "Manage Orders",
+      admin,
       orders,
       currentPage: page,
       totalPages: Math.ceil(totalOrders / limit),
@@ -248,7 +250,7 @@ const verifyReturn = async (req, res) => {
       wallet.transactions.push({
         type: 'credit',
         amount: refundAmount,
-        reference: `refund_${order._id}_${items.map(i => i._id).join('_')}`,
+        reference: `REF_${order.orderId.slice(-6).toUpperCase()}`,
         description: 'Refund for returned item(s)',
       });
 
@@ -327,6 +329,7 @@ const verifyReturn = async (req, res) => {
 
 const orderDetials = async(req,res)=>{
   try {
+    const admin = await User.findById(req.session?.admin)
     const orderDetialsId = req.params.id
     const order = await Order.findById(orderDetialsId).populate([{path: 'orderitems.product',populate: {path: 'category'}},{path:'user'}]).lean();
 
@@ -335,6 +338,7 @@ const orderDetials = async(req,res)=>{
     }
 
     res.render('order-Details',{
+      admin,
       order
     })
     

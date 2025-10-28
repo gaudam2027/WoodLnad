@@ -207,7 +207,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
@@ -329,41 +329,46 @@
             // Show loading
             document.getElementById('loading-overlay').classList.remove('hidden');
 
-            $.ajax({
-                type: "POST",
-                url: "signupOtp",
-                data: { otp: otp },
-                success: function (response) {
-                    document.getElementById('loading-overlay').classList.add('hidden');
-                    if (response.success) {
-                        Swal.fire({
-                            icon: "success",
-                            title: "OTP Verified Successfully",
-                            text: "Welcome to Woodland!",
-                            showConfirmButton: false,
-                            timer: 2000,
-                        }).then(() => {
-                            window.location.href = response.redirectUrl;
-                        });
-                    } else {
-                        Swal.fire({
-                            icon: "error",
-                            title: "Invalid OTP",
-                            text: response.message,
-                            confirmButtonColor: '#3b82f6'
-                        });
-                    }
+                fetch('/signupOtp', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
                 },
-                error: function () {
+                body: JSON.stringify({ otp })
+                })
+                .then(response => response.json())
+                .then(data => {
                     document.getElementById('loading-overlay').classList.add('hidden');
+
+                    if (data.success) {
+                    Swal.fire({
+                        icon: "success",
+                        title: "OTP Verified Successfully",
+                        text: "Welcome to Woodland!",
+                        showConfirmButton: false,
+                        timer: 2000,
+                    }).then(() => {
+                        window.location.href = data.redirectUrl;
+                    });
+                    } else {
                     Swal.fire({
                         icon: "error",
-                        title: "Verification Failed",
-                        text: "Please try again",
+                        title: "Invalid OTP",
+                        text: data.message,
                         confirmButtonColor: '#3b82f6'
                     });
-                }
-            });
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('loading-overlay').classList.add('hidden');
+                    Swal.fire({
+                    icon: "error",
+                    title: "Verification Failed",
+                    text: "Please try again",
+                    confirmButtonColor: '#3b82f6'
+                    });
+                });
+
 
             return false;
         }

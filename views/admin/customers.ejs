@@ -4,38 +4,526 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 
 <style>
-  .swal2-popup {
-    border-radius: .7rem !important;
-  }
-  .swal2-title {
-    font-size: 20px !important;
+  /* ====================
+     BASE ADMIN STYLES - Matching Coupon Management
+     ==================== */
+  
+  .bg-admin-gradient {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
   }
   
-  .customer-card {
+  .bg-card-gradient {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  }
+
+  .bg-header-gradient {
+    background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #4b5563 100%);
+  }
+
+  .bg-primary-gradient {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  }
+
+  .bg-secondary-gradient {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  }
+
+  .bg-success-gradient {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  }
+
+  .bg-danger-gradient {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  }
+
+  .bg-warning-gradient {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  }
+
+  .bg-info-gradient {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  }
+
+  /* ====================
+     ENHANCED SWAL & MODALS
+     ==================== */
+  
+  .swal2-popup {
+    border-radius: 1rem !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  .swal2-title {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #1e293b 0%, #374151 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ====================
+     MODERN CARD STYLES
+     ==================== */
+  
+  .modern-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  
+  .modern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.18);
+  }
+
+  .modern-card-header {
+    background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #4b5563 100%);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.3);
+  }
+
+  .modern-card-body {
+    padding: 1.5rem;
+  }
+
+  /* ====================
+     STATISTICS CARDS
+     ==================== */
+  
+  .stat-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #1e2d3dbd;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .stat-card:hover::before {
+    opacity: 1;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.15);
+  }
+
+  .stat-icon-wrapper {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: all 0.3s ease;
   }
+
+  .stat-card:hover .stat-icon-wrapper {
+    transform: rotate(10deg) scale(1.1);
+  }
+
+  /* ====================
+     CUSTOMER TABLE STYLES
+     ==================== */
   
-  .customer-card:hover {
+  .customer-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .customer-table thead {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  }
+
+  .customer-table thead th {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .customer-table tbody tr {
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .customer-table tbody tr:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    transform: translateX(4px);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .customer-table tbody td {
+    padding: 1.25rem 1.5rem;
+    color: #1e293b;
+    font-size: 0.875rem;
+  }
+
+  /* ====================
+     CUSTOMER AVATAR
+     ==================== */
+  
+  .customer-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .customer-table tbody tr:hover .customer-avatar {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  }
+
+  /* ====================
+     ENHANCED BADGES
+     ==================== */
+  
+  .modern-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid;
+  }
+
+  .badge-active {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #047857;
+    border-color: #86efac;
+  }
+
+  .badge-blocked {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #dc2626;
+    border-color: #fca5a5;
+  }
+
+  .badge-premium {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #d97706;
+    border-color: #fcd34d;
+  }
+
+  .badge-normal {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: #475569;
+    border-color: #cbd5e1;
+  }
+
+  .modern-badge:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
+
+  /* ====================
+     ACTION BUTTONS
+     ==================== */
   
-  .status-badge {
-    transition: all 0.2s ease;
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.813rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
   }
+
+  .btn-action::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-action:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .btn-block {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(239, 68, 68, 0.3);
+  }
+
+  .btn-block:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.4);
+  }
+
+  .btn-unblock {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-unblock:hover {
+    background: linear-gradient(135deg, #059669 0%, #065f46 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.4);
+  }
+
+  .btn-search {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(55, 65, 81, 0.3);
+  }
+
+  .btn-search:hover {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(55, 65, 81, 0.4);
+  }
+
+  .btn-clear {
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(107, 114, 128, 0.3);
+  }
+
+  .btn-clear:hover {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(107, 114, 128, 0.4);
+  }
+
+  /* ====================
+     MODERN SEARCH BAR
+     ==================== */
   
-  .status-badge:hover {
-    transform: scale(1.05);
+  .modern-search-wrapper {
+    position: relative;
   }
+
+  .modern-search-input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 3rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    color: #1e293b;
+    background: #ffffff;
+    transition: all 0.3s ease;
+  }
+
+  .modern-search-input:focus {
+    outline: none;
+    border-color: #374151;
+    box-shadow: 0 8px 20px -5px rgba(55, 65, 81, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  /* ====================
+     TOGGLE SWITCH
+     ==================== */
   
-  .action-btn {
-    transition: all 0.2s ease;
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 3rem;
+    height: 1.625rem;
   }
+
+  .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2rem;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 1.25rem;
+    width: 1.25rem;
+    left: 0.188rem;
+    bottom: 0.188rem;
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  input:checked + .toggle-slider {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  }
+
+  input:checked + .toggle-slider:before {
+    transform: translateX(1.375rem);
+  }
+
+  /* ====================
+     PAGINATION
+     ==================== */
   
-  .action-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  .pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #374151;
+    transition: all 0.3s ease;
+    cursor: pointer;
   }
+
+  .pagination-btn:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-color: #374151;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .pagination-btn.active {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #ffffff;
+    border-color: #374151;
+    box-shadow: 0 8px 20px -5px rgba(55, 65, 81, 0.3);
+  }
+
+  /* ====================
+     MOBILE CARD STYLES
+     ==================== */
+  
+  .mobile-customer-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobile-customer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.15);
+    border-color: #374151;
+  }
+
+  /* ====================
+     ANIMATIONS
+     ==================== */
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ====================
+     RESPONSIVE DESIGN
+     ==================== */
   
   @media (max-width: 768px) {
     .mobile-card {
@@ -43,6 +531,15 @@
     }
     .desktop-table {
       display: none;
+    }
+    .stat-card {
+      padding: 1.25rem;
+    }
+    .modern-card-header {
+      padding: 1rem 1.25rem;
+    }
+    .modern-card-body {
+      padding: 1.25rem;
     }
   }
   
@@ -54,230 +551,334 @@
       display: table;
     }
   }
+
+  /* ====================
+     EMPTY STATE
+     ==================== */
+  
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .empty-state-icon {
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .empty-state-icon i {
+    font-size: 2.5rem;
+    color: #9ca3af;
+  }
+
+  /* ====================
+     SCROLLBAR STYLING
+     ==================== */
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  }
 </style>
 
-<div class="pt-24 h-[calc(100vh-6rem)] overflow-y-scroll scrollbar-hide px-6 bg-gray-100 w-full">
+<div class="pt-24 min-h-screen bg-admin-gradient px-4 md:px-6 lg:px-8 pb-12 custom-scrollbar">
   <div class="max-w-7xl mx-auto">
     
-    <!-- Page Header -->
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-slate-800 mb-2">Customer Management</h1>
-      <p class="text-gray-600">Manage customer accounts, monitor activity, and handle user permissions</p>
-    </div>
-
-    <!-- Statistics Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-      <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Total Customers</p>
-            <p class="text-2xl font-bold text-slate-800"><%= allUserData.length %></p>
-          </div>
-          <div class="bg-blue-50 p-3 rounded-lg">
-            <i class="fas fa-users text-2xl text-blue-500"></i>
-          </div>
+    <!-- Enhanced Page Header -->
+    <div class="mb-10 fade-in-up">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl bg-header-gradient flex items-center justify-center shadow-lg">
+          <i class="fas fa-users-cog text-2xl text-white"></i>
         </div>
-      </div>
-      
-      <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Active Customers</p>
-            <p class="text-2xl font-bold text-slate-800" id="activeUserCount"><%= allUserData.filter(u => !u.isBlocked).length %></p>
-          </div>
-          <div class="bg-green-50 p-3 rounded-lg">
-            <i class="fas fa-user-check text-2xl text-green-500"></i>
-          </div>
-        </div>
-      </div>
-      
-      <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Blocked Customers</p>
-            <p class="text-2xl font-bold text-slate-800" id="blockedUserCount"><%= allUserData.filter(u => u.isBlocked).length %></p>
-          </div>
-          <div class="bg-red-50 p-3 rounded-lg">
-            <i class="fas fa-user-slash text-2xl text-red-500"></i>
-          </div>
-        </div>
-      </div>
-      
-      <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">New This Month</p>
-            <p class="text-2xl font-bold text-slate-800">0</p>
-          </div>
-          <div class="bg-purple-50 p-3 rounded-lg">
-            <i class="fas fa-user-plus text-2xl text-purple-500"></i>
-          </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Customer Management</h1>
+          <p class="text-gray-600 text-sm md:text-base mt-1">Manage customer accounts, monitor activity, and handle user permissions</p>
         </div>
       </div>
     </div>
 
-    <!-- Search and Actions Bar -->
-    <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
-      <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
-        <h2 class="text-lg font-semibold text-slate-700 flex items-center">
-          <i class="fas fa-search mr-3 text-blue-500"></i>
+    <!-- Enhanced Statistics Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-10 fade-in-up" style="animation-delay: 0.1s;">
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">Total Customers</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent"><%= allUserData.length %></p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-arrow-up text-green-500"></i> All registered users
+            </p>
+          </div>
+          <div class="stat-icon-wrapper bg-info-gradient">
+            <i class="fas fa-users text-2xl text-blue-600"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">Active Customers</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent" id="activeUserCount"><%= allUserData.filter(u => !u.isBlocked).length %></p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-check-circle text-green-500"></i> Currently active
+            </p>
+          </div>
+          <div class="stat-icon-wrapper bg-success-gradient">
+            <i class="fas fa-user-check text-2xl text-green-600"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">Blocked Customers</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent" id="blockedUserCount"><%= allUserData.filter(u => u.isBlocked).length %></p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-ban text-red-500"></i> Access restricted
+            </p>
+          </div>
+          <div class="stat-icon-wrapper bg-danger-gradient">
+            <i class="fas fa-user-slash text-2xl text-red-600"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">New This Month</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent">0</p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-calendar text-purple-500"></i> Recent signups
+            </p>
+          </div>
+          <div class="stat-icon-wrapper" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);">
+            <i class="fas fa-user-plus text-2xl text-purple-600"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Search and Actions Bar -->
+    <div class="modern-card mb-10 fade-in-up" style="animation-delay: 0.2s;">
+      <div class="modern-card-header">
+        <h2 class="text-lg font-bold text-white flex items-center gap-3">
+          <i class="fas fa-sliders-h"></i>
           Search & Settings
         </h2>
       </div>
-      <div class="p-6">
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+      <div class="modern-card-body">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           
-          <!-- Search Form -->
-          <form method="GET" action="/admin/users" class="flex-1 max-w-md">
-            <div class="relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <i class="fas fa-search text-gray-400"></i>
-              </div>
+          <!-- Modern Search Form -->
+          <form method="GET" action="/admin/users" class="flex-1 w-full max-w-2xl">
+            <div class="modern-search-wrapper mb-4">
+              <i class="fas fa-search search-icon"></i>
               <input
                 type="text"
                 name="search"
-                placeholder="Search customers by name, email..."
+                placeholder="Search by name, email, phone number..."
                 value="<%= searchQuery %>"
-                class="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 transition-all duration-200"
+                class="modern-search-input"
               />
             </div>
-            <div class="flex gap-2 mt-3">
-              <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition duration-200 flex items-center gap-2 font-medium">
+            <div class="flex gap-3">
+              <button type="submit" class="btn-action btn-search">
                 <i class="fas fa-search"></i>
-                Search
+                Search Customers
               </button>
               <% if (searchQuery) { %>
-                <a href="/admin/users" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition duration-200 flex items-center gap-2 font-medium">
+                <a href="/admin/users" class="btn-action btn-clear">
                   <i class="fas fa-times"></i>
-                  Clear
+                  Clear Search
                 </a>
               <% } %>
             </div>
           </form>
 
-          <!-- Audio Notification Toggle -->
-          <div class="flex items-center gap-3">
-            <label for="audioToggle" class="flex items-center cursor-pointer">
-              <span class="mr-3 text-sm text-gray-700 font-medium">Audio Notifications</span>
-              <div class="relative">
-                <input type="checkbox" id="audioToggle" class="sr-only peer" checked>
-                <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-500 transition-colors"></div>
-                <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-5 shadow-sm"></div>
-              </div>
+          <!-- Enhanced Audio Toggle -->
+           <%if (false){%>
+          <div class="flex items-center gap-4 bg-secondary-gradient px-4 py-3 rounded-xl border border-gray-200">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-volume-up text-xl text-gray-600"></i>
+              <span class="text-sm font-semibold text-gray-700">Audio Notifications</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="audioToggle" checked>
+              <span class="toggle-slider"></span>
             </label>
           </div>
+          <%}%>
         </div>
       </div>
     </div>
 
-    <!-- Customers Table/Cards -->
-    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-      <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
-        <h2 class="text-lg font-semibold text-slate-700 flex items-center">
-          <i class="fas fa-users mr-3 text-green-500"></i>
-          Customer Directory
-        </h2>
+    <!-- Enhanced Customers Table/Cards -->
+    <div class="modern-card fade-in-up" style="animation-delay: 0.3s;">
+      <div class="modern-card-header">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-white flex items-center gap-3">
+            <i class="fas fa-address-book"></i>
+            Customer Directory
+          </h2>
+          <span class="text-sm text-gray-300">
+            <i class="fas fa-database mr-1"></i>
+            <%= users.length %> record(s)
+          </span>
+        </div>
       </div>
       
-      <!-- Desktop Table -->
-      <div class="desktop-table w-full overflow-x-auto">
-        <table class="w-full min-w-full">
-          <thead class="bg-gray-50 border-b border-gray-200">
+      <!-- Enhanced Desktop Table -->
+      <div class="desktop-table w-full overflow-x-auto custom-scrollbar">
+        <table class="customer-table w-full min-w-full border-collapse">
+          <thead class="bg-gray-100">
             <tr>
-              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                <i class="fas fa-user mr-2 text-blue-500"></i>Customer
+              <th class="px-4 py-3 text-left">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-user text-blue-500"></i>
+                  Customer Info
+                </div>
               </th>
-              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                <i class="fas fa-envelope mr-2 text-purple-500"></i>Email
+              <th class="px-4 py-3 text-left">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-envelope text-purple-500"></i>
+                  Email Address
+                </div>
               </th>
-              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                <i class="fas fa-phone mr-2 text-green-500"></i>Phone
+              <th class="px-4 py-3 text-left">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-phone text-green-500"></i>
+                  Phone Number
+                </div>
               </th>
-              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                <i class="fas fa-crown mr-2 text-amber-500"></i>Customer Type
+              <th class="px-4 py-3 text-left">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-crown text-amber-500"></i>
+                  Type
+                </div>
               </th>
-              <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                <i class="fas fa-toggle-on mr-2 text-slate-500"></i>Status
+              <th class="px-4 py-3 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <i class="fas fa-signal text-gray-500"></i>
+                  Status
+                </div>
               </th>
-              <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                <i class="fas fa-cogs mr-2 text-gray-500"></i>Actions
+              <th class="px-4 py-3 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <i class="fas fa-tools text-gray-500"></i>
+                  Actions
+                </div>
               </th>
             </tr>
           </thead>
-          <tbody id="user-table-body" class="divide-y divide-gray-200 bg-white">
+
+          <tbody id="user-table-body" class="divide-y divide-gray-100">
             <% if (users.length === 0) { %>
               <tr>
-                <td colspan="6" class="text-center py-12">
+                <td colspan="6" class="py-10 text-center text-gray-500">
                   <div class="flex flex-col items-center">
-                    <i class="fas fa-users text-4xl text-gray-300 mb-4"></i>
-                    <p class="text-gray-500 text-lg font-medium">No customers found</p>
-                    <p class="text-gray-400 text-sm">Customers will appear here once they register</p>
+                    <i class="fas fa-users text-4xl text-gray-400 mb-3"></i>
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">No Customers Found</h3>
+                    <p class="text-gray-600 text-sm">
+                      <% if (searchQuery) { %>
+                        No results match your search "<%= searchQuery %>".
+                      <% } else { %>
+                        Customers will appear here once they register.
+                      <% } %>
+                    </p>
                   </div>
                 </td>
               </tr>
             <% } else { %>
               <% users.forEach(user => { %>
-                <tr class="hover:bg-gray-50 transition-colors duration-200">
-                  <td class="px-6 py-4">
-                    <div class="flex items-center">
-                      <div class="flex-shrink-0 h-10 w-10">
-                        <div class="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                          <span class="text-indigo-600 font-semibold text-sm">
-                            <%= user.name.charAt(0).toUpperCase() %>
-                          </span>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-semibold">
+                        <%= user.name.charAt(0).toUpperCase() %>
+                      </div>
+                      <div>
+                        <div class="font-bold text-slate-800"><%= user.name %></div>
+                        <div class="text-xs text-gray-500 flex items-center gap-1">
+                          <i class="fas fa-id-badge"></i>
+                          ID: #<%= user._id.toString().slice(-6) %>
                         </div>
                       </div>
-                      <div class="ml-4">
-                        <div class="text-sm font-semibold text-slate-800"><%= user.name %></div>
-                        <div class="text-sm text-gray-500">Customer ID: #<%= user._id.toString().slice(-6) %></div>
-                      </div>
                     </div>
                   </td>
-                  <td class="px-6 py-4">
-                    <div class="text-sm text-slate-800"><%= user.email %></div>
-                  </td>
-                  <td class="px-6 py-4">
-                    <div class="text-sm text-slate-800">
-                      <%= user.phone || 'Not provided' %>
+
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2">
+                      <i class="fas fa-at text-gray-400"></i>
+                      <span class="text-slate-800"><%= user.email %></span>
                     </div>
                   </td>
-                  <td class="px-6 py-4">
-                    <% 
-                      // You can add logic here to determine if customer is premium based on your criteria
-                      // For now, defaulting to 'Normal' - you can modify this based on your business logic
-                      const customerType = user.isPremium || (user.totalOrders && user.totalOrders > 10) ? 'Premium' : 'Normal';
-                    %>
+
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2">
+                      <i class="fas fa-mobile-alt text-gray-400"></i>
+                      <span class="text-slate-800">
+                        <%- user.phone ? user.phone : '<span class="text-gray-400 italic">Not provided</span>' %>
+                      </span>
+                    </div>
+                  </td>
+
+                  <td class="px-4 py-3">
+                    <% const customerType = user.isPremium || (user.totalOrders && user.totalOrders > 10) ? 'Premium' : 'Normal'; %>
                     <% if (customerType === 'Premium') { %>
-                      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                        <i class="fas fa-crown mr-1"></i>Premium
+                      <span class="inline-flex items-center gap-1 text-amber-600 bg-amber-100 px-2 py-1 rounded-full text-xs font-medium">
+                        <i class="fas fa-crown"></i> Premium
                       </span>
                     <% } else { %>
-                      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
-                        <i class="fas fa-user mr-1"></i>Normal
+                      <span class="inline-flex items-center gap-1 text-blue-600 bg-blue-100 px-2 py-1 rounded-full text-xs font-medium">
+                        <i class="fas fa-user"></i> Normal
                       </span>
                     <% } %>
                   </td>
-                  <td class="px-6 py-4 text-center">
+
+                  <td class="text-center px-4 py-3">
                     <% if (!user.isBlocked) { %>
-                      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
-                        <i class="fas fa-check-circle mr-1"></i>Active
+                      <span class="inline-flex items-center gap-1 text-green-600 bg-green-100 px-2 py-1 rounded-full text-xs font-medium">
+                        <i class="fas fa-check-circle"></i> Active
                       </span>
                     <% } else { %>
-                      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
-                        <i class="fas fa-ban mr-1"></i>Blocked
+                      <span class="inline-flex items-center gap-1 text-red-600 bg-red-100 px-2 py-1 rounded-full text-xs font-medium">
+                        <i class="fas fa-ban"></i> Blocked
                       </span>
                     <% } %>
                   </td>
-                  <td class="px-6 py-4 text-center">
+
+                  <td class="text-center px-4 py-3">
                     <% if (!user.isBlocked) { %>
                       <button onclick="toggleUserBlock('<%= user._id %>', true, this)" 
-                              class="action-btn inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-red-600 text-white hover:bg-red-700 transition-all duration-200 shadow-sm hover:shadow-md">
-                        <i class="fas fa-ban mr-1"></i>Block
+                              class="text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                        <i class="fas fa-user-lock"></i> Block
                       </button>
                     <% } else { %>
                       <button onclick="toggleUserBlock('<%= user._id %>', false, this)" 
-                              class="action-btn inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-green-600 text-white hover:bg-green-700 transition-all duration-200 shadow-sm hover:shadow-md">
-                        <i class="fas fa-check mr-1"></i>Unblock
+                              class="text-green-600 bg-green-50 hover:bg-green-100 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                        <i class="fas fa-unlock"></i> Unblock
                       </button>
                     <% } %>
                   </td>
@@ -288,74 +889,89 @@
         </table>
       </div>
 
-      <!-- Mobile Cards -->
+
+      <!-- Enhanced Mobile Cards -->
       <div class="mobile-card p-4 space-y-4">
         <% if (users.length === 0) { %>
-          <div class="text-center py-12">
-            <div class="flex flex-col items-center">
-              <i class="fas fa-users text-4xl text-gray-300 mb-4"></i>
-              <p class="text-gray-500 text-lg font-medium">No customers found</p>
-              <p class="text-gray-400 text-sm">Customers will appear here once they register</p>
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <i class="fas fa-users"></i>
             </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">No Customers Found</h3>
+            <p class="text-gray-600">
+              <% if (searchQuery) { %>
+                No results match your search "<%= searchQuery %>".
+              <% } else { %>
+                Customers will appear here once they register.
+              <% } %>
+            </p>
           </div>
         <% } else { %>
           <% users.forEach(user => { %>
-            <div class="customer-card bg-gray-50 rounded-lg p-4 border border-gray-200">
-              <div class="flex items-start space-x-4">
-                <div class="flex-shrink-0">
-                  <div class="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center">
-                    <span class="text-indigo-600 font-semibold">
-                      <%= user.name.charAt(0).toUpperCase() %>
-                    </span>
-                  </div>
+            <div class="mobile-customer-card">
+              <div class="flex items-start gap-4">
+                <div class="customer-avatar flex-shrink-0">
+                  <%= user.name.charAt(0).toUpperCase() %>
                 </div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-start justify-between">
-                    <div>
-                      <h3 class="text-sm font-semibold text-slate-800"><%= user.name %></h3>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="flex-1">
+                      <h3 class="font-bold text-slate-800 mb-1"><%= user.name %></h3>
                       <p class="text-xs text-gray-500">ID: #<%= user._id.toString().slice(-6) %></p>
                     </div>
-                    <div class="flex space-x-1">
+                    <div class="flex flex-col gap-2">
                       <% if (!user.isBlocked) { %>
-                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
-                          <i class="fas fa-check-circle mr-1"></i>Active
+                        <span class="modern-badge badge-active text-xs">
+                          <i class="fas fa-check-circle"></i>
+                          Active
                         </span>
                       <% } else { %>
-                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
-                          <i class="fas fa-ban mr-1"></i>Blocked
+                        <span class="modern-badge badge-blocked text-xs">
+                          <i class="fas fa-ban"></i>
+                          Blocked
                         </span>
                       <% } %>
                     </div>
                   </div>
                   
-                  <div class="mt-2">
-                    <p class="text-sm text-slate-800"><%= user.email %></p>
-                    <p class="text-sm text-gray-500"><%= user.phone || 'Phone not provided' %></p>
-                    <div class="mt-1">
+                  <div class="space-y-2 mb-3">
+                    <p class="text-sm text-slate-800 flex items-center gap-2">
+                      <i class="fas fa-envelope text-gray-400"></i>
+                      <%= user.email %>
+                    </p>
+                    <p class="text-sm text-gray-600 flex items-center gap-2">
+                      <i class="fas fa-phone text-gray-400"></i>
+                      <%= user.phone || 'Not provided' %>
+                    </p>
+                    <div>
                       <% 
                         const customerType = user.isPremium || (user.totalOrders && user.totalOrders > 10) ? 'Premium' : 'Normal';
                       %>
                       <% if (customerType === 'Premium') { %>
-                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                          <i class="fas fa-crown mr-1"></i>Premium
+                        <span class="modern-badge badge-premium text-xs">
+                          <i class="fas fa-crown"></i>
+                          Premium
                         </span>
                       <% } else { %>
-                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
-                          <i class="fas fa-user mr-1"></i>Normal
+                        <span class="modern-badge badge-normal text-xs">
+                          <i class="fas fa-user"></i>
+                          Normal
                         </span>
                       <% } %>
                     </div>
                   </div>
                   
-                  <div class="mt-3 flex justify-end">
+                  <div class="flex justify-end">
                     <% if (!user.isBlocked) { %>
                       <button onclick="toggleUserBlock('<%= user._id %>', true, this)" 
-                              class="text-xs bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">
+                              class="btn-action btn-block text-xs">
+                        <i class="fas fa-user-lock"></i>
                         Block
                       </button>
                     <% } else { %>
                       <button onclick="toggleUserBlock('<%= user._id %>', false, this)" 
-                              class="text-xs bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">
+                              class="btn-action btn-unblock text-xs">
+                        <i class="fas fa-unlock"></i>
                         Unblock
                       </button>
                     <% } %>
@@ -368,30 +984,27 @@
       </div>
     </div>
 
-    <!-- Pagination -->
+    <!-- Enhanced Pagination -->
     <% if (totalPages > 1) { %>
-      <div class="flex justify-center mt-8">
-        <nav class="flex items-center space-x-2">
+      <div class="flex justify-center mt-10 fade-in-up" style="animation-delay: 0.4s;">
+        <nav class="flex items-center gap-2">
           <% if (currentPage > 1) { %>
             <a href="?page=<%= currentPage - 1 %>&search=<%= searchQuery %>" 
-               class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+               class="pagination-btn">
               <i class="fas fa-chevron-left"></i>
             </a>
           <% } %>
           
           <% for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) { %>
             <a href="?page=<%= i %>&search=<%= searchQuery %>"
-               class="px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 shadow-sm
-                 <%= i === currentPage 
-                   ? 'bg-indigo-600 text-white shadow-lg' 
-                   : 'text-gray-700 bg-white border border-gray-300 hover:bg-gray-50' %>">
+               class="pagination-btn <%= i === currentPage ? 'active' : '' %>">
               <%= i %>
             </a>
           <% } %>
           
           <% if (currentPage < totalPages) { %>
             <a href="?page=<%= currentPage + 1 %>&search=<%= searchQuery %>" 
-               class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+               class="pagination-btn">
               <i class="fas fa-chevron-right"></i>
             </a>
           <% } %>
@@ -401,11 +1014,11 @@
 
   </div>
 </div>
-</div>
 
-<!-- Optional sound -->
+<!-- Audio Element -->
 <audio id="newUserSound" src="/audio/new-user.mp3" preload="auto"></audio>
 
+<!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="/socket.io/socket.io.js"></script>
@@ -414,34 +1027,33 @@
     const action = block ? "block" : "unblock";
     Swal.fire({
       title: `${action.charAt(0).toUpperCase() + action.slice(1)} Customer?`,
-      text: `Are you sure you want to ${action} this customer?`,
+      html: `Are you sure you want to <strong>${action}</strong> this customer?<br><small class="text-gray-500">This action will ${block ? 'restrict' : 'restore'} their access to the platform.</small>`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: block ? '#ef4444' : '#10b981',
       cancelButtonColor: '#6b7280',
-      confirmButtonText: `<i class="fas fa-${block ? 'ban' : 'check'} mr-2"></i>Yes, ${action}`,
+      confirmButtonText: `<i class="fas fa-${block ? 'ban' : 'check'} mr-2"></i>Yes, ${action} customer`,
       cancelButtonText: '<i class="fas fa-times mr-2"></i>Cancel',
       reverseButtons: true,
       customClass: {
-        popup: 'rounded-lg shadow-2xl',
-        title: 'text-gray-800 font-semibold',
-        content: 'text-gray-600',
-        confirmButton: 'rounded-lg px-6 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-200',
-        cancelButton: 'rounded-lg px-6 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-200'
+        popup: 'rounded-2xl shadow-2xl',
+        title: 'text-gray-800 font-bold text-xl',
+        htmlContainer: 'text-gray-600',
+        confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200',
+        cancelButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
       },
       buttonsStyling: false
     }).then((result) => {
       if (result.isConfirmed) {
-        // Show loading
         Swal.fire({
           title: `${action.charAt(0).toUpperCase() + action.slice(1)}ing Customer...`,
-          text: 'Please wait while we update the customer status.',
+          html: 'Please wait while we update the customer status.',
           icon: 'info',
           allowOutsideClick: false,
           allowEscapeKey: false,
           showConfirmButton: false,
           customClass: {
-            popup: 'rounded-lg shadow-2xl'
+            popup: 'rounded-2xl shadow-2xl'
           },
           didOpen: () => {
             Swal.showLoading();
@@ -460,22 +1072,20 @@
           if (data.success) {
             Swal.fire({
               title: 'Success!',
-              text: `Customer ${block ? 'blocked' : 'unblocked'} successfully`,
+              html: `Customer has been <strong>${block ? 'blocked' : 'unblocked'}</strong> successfully.`,
               icon: 'success',
               confirmButtonColor: '#10b981',
-              confirmButtonText: '<i class="fas fa-check mr-2"></i>OK',
+              confirmButtonText: '<i class="fas fa-check mr-2"></i>Great!',
               customClass: {
-                popup: 'rounded-lg shadow-2xl',
-                title: 'text-gray-800 font-semibold',
-                content: 'text-gray-600',
-                confirmButton: 'rounded-lg px-6 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-200'
+                popup: 'rounded-2xl shadow-2xl',
+                title: 'text-gray-800 font-bold',
+                htmlContainer: 'text-gray-600',
+                confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
               },
               buttonsStyling: false,
-              timer: 2000,
+              timer: 2500,
               timerProgressBar: true
             }).then(() => {
-
-              // Update active product count in the DOM
               const activeUserElement = document.getElementById('activeUserCount');
               const blockedUserElement = document.getElementById('blockedUserCount');
 
@@ -484,36 +1094,33 @@
                 let blocked = parseInt(blockedUserElement.textContent.trim(), 10);
 
                 if (block && active > 0) {
-                  // Blocking a user
                   activeUserElement.textContent = active - 1;
                   blockedUserElement.textContent = blocked + 1;
                 } else if (!block && blocked > 0) {
-                  // Unblocking a user
                   activeUserElement.textContent = active + 1;
                   blockedUserElement.textContent = blocked - 1;
                 }
               }
 
-              // Update button appearance
               if (block) {
-                button.innerHTML = '<i class="fas fa-check mr-1"></i>Unblock';
-                button.className = 'action-btn inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-green-600 text-white hover:bg-green-700 transition-all duration-200 shadow-sm hover:shadow-md';
+                button.innerHTML = '<i class="fas fa-unlock"></i>Unblock';
+                button.className = 'btn-action btn-unblock';
               } else {
-                button.innerHTML = '<i class="fas fa-ban mr-1"></i>Block';
-                button.className = 'action-btn inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-red-600 text-white hover:bg-red-700 transition-all duration-200 shadow-sm hover:shadow-md';
+                button.innerHTML = '<i class="fas fa-user-lock"></i>Block';
+                button.className = 'btn-action btn-block';
               }
               button.setAttribute("onclick", `toggleUserBlock('${userId}', ${!block}, this)`);
             });
           } else {
             Swal.fire({
               title: 'Error!',
-              text: 'Failed to update customer status',
+              text: data.message || 'Failed to update customer status',
               icon: 'error',
               confirmButtonColor: '#ef4444',
               confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
               customClass: {
-                popup: 'rounded-lg shadow-2xl',
-                confirmButton: 'rounded-lg px-6 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-200'
+                popup: 'rounded-2xl shadow-2xl',
+                confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
               },
               buttonsStyling: false
             });
@@ -528,8 +1135,8 @@
             confirmButtonColor: '#ef4444',
             confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
             customClass: {
-              popup: 'rounded-lg shadow-2xl',
-              confirmButton: 'rounded-lg px-6 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-200'
+              popup: 'rounded-2xl shadow-2xl',
+              confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
             },
             buttonsStyling: false
           });
@@ -538,17 +1145,28 @@
     });
   }
 
+  // Socket.io & Real-time Updates
   const socket = io();
   socket.emit('register-admin');
 
   const notyf = new Notyf({
-    duration: 4000,
+    duration: 5000,
     position: { x: 'right', y: 'top' },
+    ripple: true,
+    dismissible: true,
     types: [{
       type: 'success',
-      background: '#22c55e',
+      background: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
       icon: {
         className: 'fas fa-check-circle',
+        tagName: 'i',
+        color: 'white'
+      }
+    }, {
+      type: 'info',
+      background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+      icon: {
+        className: 'fas fa-info-circle',
         tagName: 'i',
         color: 'white'
       }
@@ -561,61 +1179,81 @@
 
   audioToggle?.addEventListener('change', () => {
     audioEnabled = audioToggle.checked;
+    notyf.success(audioEnabled ? 'Audio notifications enabled' : 'Audio notifications disabled');
   });
 
   socket.on('new-user', (user) => {
-    notyf.success(`New customer signed up: ${user.name}`);
+    notyf.success(`🎉 New customer registered: <strong>${user.name}</strong>`);
     
-    // Play sound & TTS if enabled
     if (audioEnabled) {
-      audioElement?.play();
+      audioElement?.play().catch(e => console.log('Audio play failed:', e));
       const msg = new SpeechSynthesisUtterance(`New customer ${user.name} has signed up`);
+      msg.rate = 1.1;
+      msg.pitch = 1.0;
       window.speechSynthesis.speak(msg);
     }
 
-    // Update table
     const tbody = document.getElementById('user-table-body');
     if (tbody) {
-      const noUsersRow = tbody.querySelector('td[colspan="5"]');
+      const noUsersRow = tbody.querySelector('td[colspan="6"]');
       if (noUsersRow) noUsersRow.closest('tr').remove();
 
       const row = document.createElement('tr');
-      row.className = 'hover:bg-gray-50 transition-colors duration-200';
+      row.className = 'slide-in-right';
       row.innerHTML = `
-        <td class="px-6 py-4">
-          <div class="flex items-center">
-            <div class="flex-shrink-0 h-10 w-10">
-              <div class="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                <span class="text-indigo-600 font-semibold text-sm">
-                  ${user.name.charAt(0).toUpperCase()}
-                </span>
-              </div>
+        <td>
+          <div class="flex items-center gap-4">
+            <div class="customer-avatar">
+              ${user.name.charAt(0).toUpperCase()}
             </div>
-            <div class="ml-4">
-              <div class="text-sm font-semibold text-slate-800">${user.name}</div>
-              <div class="text-sm text-gray-500">Customer ID: #${user.id.slice(-6)}</div>
+            <div>
+              <div class="font-bold text-slate-800 mb-1">${user.name}</div>
+              <div class="text-xs text-gray-500 flex items-center gap-1">
+                <i class="fas fa-id-badge"></i>
+                ID: #${user.id.slice(-6)}
+              </div>
             </div>
           </div>
         </td>
-        <td class="px-6 py-4">
-          <div class="text-sm text-slate-800">${user.email}</div>
+        <td>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-at text-gray-400"></i>
+            <span class="text-slate-800">${user.email}</span>
+          </div>
         </td>
-        <td class="px-6 py-4">
-          <div class="text-sm text-slate-800">${user.phone || 'Not provided'}</div>
+        <td>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-mobile-alt text-gray-400"></i>
+            <span class="text-slate-800">${user.phone || '<span class="text-gray-400 italic">Not provided</span>'}</span>
+          </div>
         </td>
-        <td class="px-6 py-4 text-center">
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
-            <i class="fas fa-check-circle mr-1"></i>Active
+        <td>
+          <span class="modern-badge badge-normal">
+            <i class="fas fa-user"></i>
+            Normal
           </span>
         </td>
-        <td class="px-6 py-4 text-center">
+        <td class="text-center">
+          <span class="modern-badge badge-active">
+            <i class="fas fa-check-circle"></i>
+            Active
+          </span>
+        </td>
+        <td class="text-center">
           <button onclick="toggleUserBlock('${user.id}', true, this)"
-                  class="action-btn inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-red-600 text-white hover:bg-red-700 transition-all duration-200 shadow-sm hover:shadow-md">
-            <i class="fas fa-ban mr-1"></i>Block
+                  class="btn-action btn-block">
+            <i class="fas fa-user-lock"></i>
+            Block
           </button>
         </td>
       `;
       tbody.prepend(row);
+
+      // Update statistics
+      const activeCount = document.getElementById('activeUserCount');
+      if (activeCount) {
+        activeCount.textContent = parseInt(activeCount.textContent) + 1;
+      }
     }
   });
 </script>

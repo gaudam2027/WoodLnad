@@ -21,14 +21,16 @@ const managewishlist =async(req,res)=>{
       const variantId = item.variantId;
 
       const variant = product.variants?.find(v => v._id.toString() === variantId?.toString());
-      console.log('v',variant)
-
+      const isOutOfStock = !variant || product.isBlocked || (variant.quantity ?? 0) <= 0;
+      
       return {
         product,
         variant,
-        addedOn: item.addedOn
+        addedOn: item.addedOn,
+        isOutOfStock
       };
     });
+    console.log(wishlistItems)
 
     res.render('wishlist', {user:userData,wishlistItems });
   } catch (err) {
@@ -43,7 +45,7 @@ const addToWishlist = async (req, res) => {
 
   try {
     let user = await User.findById(userId)
-    if(!user) return res.status(200).json({ success: false, message: 'Please signIn to add to wishlist' })
+    if(!user) return res.status(401).json({ success: false, message: 'Please signIn to add to wishlist' })
     let wishlist = await Wishlist.findOne({ userId });
 
     if (!wishlist) {

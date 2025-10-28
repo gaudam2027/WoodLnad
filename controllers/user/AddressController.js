@@ -39,6 +39,45 @@ const manageAddress = async (req, res) => {
   }
 };
 
+const getAddressSuggestions = async (req, res) => {
+  try {
+    const { type, value } = req.query;
+    if (!value) return res.json([]);
+
+    const query = encodeURIComponent(value);
+    // Limit results to India using bounding box
+    const url = `https://photon.komoot.io/api/?q=${query}&limit=10&lang=en&bbox=68.111,6.554,97.395,35.674`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    let results = [];
+
+    if (type === 'state') {
+      results = data.features
+        .map(f => f.properties.state)
+        .filter(Boolean)
+        .filter((v, i, a) => a.indexOf(v) === i);
+    } else if (type === 'district') {
+      results = data.features
+        .map(f => f.properties.city || f.properties.town || f.properties.village)
+        .filter(Boolean)
+        .filter((v, i, a) => a.indexOf(v) === i);
+    } else if (type === 'pincode') {
+      results = data.features
+        .map(f => f.properties.postcode)
+        .filter(Boolean)
+        .filter((v, i, a) => a.indexOf(v) === i);
+    }
+
+    return res.json(results);
+  } catch (error) {
+    console.error('Photon API error:', error);
+    return res.status(500).json({ error: 'Something went wrong' });
+  }
+};
+
+
 
 const addAddress = async (req,res)=>{
     try {
@@ -90,8 +129,6 @@ const editAddress = async (req, res) => {
       email
     } = req.body;
 
-
-
     const user = req.session.userId || req.session.user?._id;
 
     const userData = await User.findOne({ _id: user, isBlocked: false });
@@ -106,6 +143,7 @@ const editAddress = async (req, res) => {
 
     //validation
     if (!isValid) {
+      console.log('e1');
       return res.status(400).json({ success: false, errors });
     }
 
@@ -168,6 +206,7 @@ const deleteAddress = async (req,res)=>{
 
 module.exports = {
     manageAddress,
+    getAddressSuggestions,
     addAddress,
     editAddress,
     deleteAddress

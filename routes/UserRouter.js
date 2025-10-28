@@ -60,19 +60,20 @@ router.get('/profile',userAuth,profileController.loadProfilepage);
 router.post('/editProfile',profileUpload.single('profileImage'),profileController.editProfile);
 router.post('/changeEmail',profileController.changeEmail);
 router.post('/verifyEmail-OTP',profileController.verifyChangeEmail);
-router.patch('/changePassword', userAuth, profileController.changePassword);
-router.post('/resend-password-otp', userAuth, profileController.resendOtp);
-router.post('/verifyPassword-OTP', userAuth, profileController.verifyPasswordOtp);
+router.patch('/changePassword', profileController.changePassword);
+router.post('/resend-password-otp', profileController.resendOtp);
+router.post('/verifyPassword-OTP', profileController.verifyPasswordOtp);
 
 
 //address management
-router.get('/address',addressController.manageAddress);
+router.get('/address',userAuth,addressController.manageAddress);
+router.get('/api/address-suggestions',userAuth,addressController.getAddressSuggestions)
 router.post('/address',addressController.addAddress);
 router.put('/address',addressController.editAddress);
 router.delete('/address/:id',addressController.deleteAddress);
 
 //Wishlist Management
-router.get('/wishlist',wishlistController.managewishlist);
+router.get('/wishlist',userAuth,wishlistController.managewishlist);
 router.post('/wishlist',wishlistController.addToWishlist);
 router.delete('/wishlist',wishlistController.removeFromWishlist);
 
@@ -101,7 +102,6 @@ router.get('/order-failure',userAuth,orderController.loadOrderFailure);
 router.post('/retry-payment', orderController.retryPaymentVerify);
 router.get('/order',userAuth,orderController.loadOrderpage);
 router.get('/order-details/:id',userAuth, orderController.orderDetails);
-// router.post('/order/:id', orderController.cancelOrReturnOrderItem);
 router.post('/orders/action', orderController.handleOrderOrItemAction);
 
 //Invoice management
@@ -115,8 +115,5 @@ router.post('/invoice/email',invoiceController.emailInvoice)
 
 
 router.get('/logout',userController.logout)
-
-
-
 
 module.exports = router

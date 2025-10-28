@@ -30,7 +30,6 @@ const loadCheckoutPage = async (req, res) => {
     // Fetch user addresses
     const addressDoc = await Address.findOne({ userId });
 
-
     // Calculate total price from cart items
     let totalPrice = 0
     let processedCartItems = []
@@ -78,6 +77,10 @@ const loadCheckoutPage = async (req, res) => {
       })
       .filter((item) => item !== null);
     }
+
+    const outOfStockItems = processedCartItems.filter(item => item.isOutOfStock);
+
+    if (outOfStockItems.length > 0) return res.redirect('/cart');
 
     // Filter out of stock items for order summary calculations
     const inStockItems = processedCartItems.filter((item) => {
@@ -212,8 +215,12 @@ const handleWalletPayment = async (req, res) => {
       }
     });
 
-    if (!inStockItems.length) {
+    if (inStockItems.length === 0) {
       return res.json({ success: false, message: 'All items are out of stock' });
+    }
+
+    if (inStockItems.length < cartItems.length) {
+      return res.json({ success: false, message: 'Some items are out of stock. Please check your cart before proceeding.' });
     }
 
     // Calculate totals
@@ -295,8 +302,8 @@ const handleWalletPayment = async (req, res) => {
       type: 'debit',
       amount: finalAmount,
       paymentMethod: 'Wallet',
-      reference: updatedOrder._id.toString(),
-      description: `Payment for order ${updatedOrder._id.toString()}`
+      reference: updatedOrder.orderId.slice(-6).toUpperCase(),
+      description: `Payment for order ${updatedOrder.orderId.slice(-6)}`
     });
     await wallet.save();
 
@@ -382,8 +389,12 @@ const handleCOD = async (req, res) => {
       }
     });
 
-    if (!inStockItems.length) {
+    if (inStockItems.length === 0) {
       return res.json({ success: false, message: 'All items are out of stock' });
+    }
+
+    if (inStockItems.length < cartItems.length) {
+      return res.json({ success: false, message: 'Some items are out of stock. Please check your cart before proceeding.' });
     }
 
     // Calculate totals of in-stock only
@@ -528,7 +539,7 @@ const handleOnlinePaymentInit = async (req, res) => {
 
     cartItems.forEach(item => {
       const product = item.productid;
-      if (!product || !product.variants || !item.variantId) return;
+      if (!product || !product.variants || !item.variantId||product.isBlocked ) return;
 
       const variant = product.variants.find(
         v => v._id.toString() === item.variantId.toString()
@@ -539,8 +550,12 @@ const handleOnlinePaymentInit = async (req, res) => {
       }
     });
 
-    if (!inStockItems.length) {
+    if (inStockItems.length === 0) {
       return res.json({ success: false, message: 'All items are out of stock' });
+    }
+
+    if (inStockItems.length < cartItems.length) {
+      return res.json({ success: false, message: 'Some items are out of stock. Please check your cart before proceeding.' });
     }
 
     // Calculate totals

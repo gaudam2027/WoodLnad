@@ -234,7 +234,7 @@
           <button 
             id="profileBtn" 
             class="flex items-center gap-2 sm:gap-3 p-2 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all duration-200">
-            <img src="/images/profile.jpg" alt="Admin" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-gray-300 object-cover shadow-sm">
+            <img src="<%= admin && admin.profileImage ? admin.profileImage : '/images/profile.jpg' %>" alt="Admin" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-gray-300 object-cover shadow-sm">
             <span class="hidden sm:inline text-gray-700 font-medium">Admin</span>
             <i class="fas fa-chevron-down text-gray-400 text-xs hidden sm:inline"></i>
           </button>
@@ -246,10 +246,6 @@
                 <p class="text-sm text-gray-500">Signed in as</p>
                 <p class="text-sm font-medium text-gray-800 truncate">admin@woodland.com</p>
               </div>
-              <a href="/admin/settings" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
-                <i class="fas fa-cog mr-3 text-gray-400"></i>
-                Settings
-              </a>
               <a href="/admin/profile" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
                 <i class="fas fa-user mr-3 text-gray-400"></i>
                 Profile

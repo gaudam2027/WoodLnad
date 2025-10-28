@@ -6,6 +6,7 @@ const Review = require('../../model/reviewschema');
 const Wishlist = require('../../model/wishlistSchema');
 const Coupon = require('../../model/couponSchema')
 const Order = require('../../model/orderSchema')
+const updateProductRating = require('../../helpers/updateProductRating')
 const nodemailer =  require('nodemailer')
 const env = require('dotenv').config();
 const bcrypt = require("bcrypt");
@@ -210,16 +211,9 @@ const loadOtp = async (req,res)=>{
 // OTP validating
 const otp = async (req,res)=>{
     try {
-        
         const {otp} = req.body
-        console.log(otp);
-        console.log('end');
-        
-        
-        
         if(otp===req.session.userOtp){
             const user = req.session.userData
-            console.log(user)
             const passwordHash = await securePassword(user.password)
 
             let referredByUser = null;
@@ -290,7 +284,6 @@ const otp = async (req,res)=>{
 const resendOtp = async (req,res)=>{
    
     try {
-        
         const {email} = req.session.userData;
         if(!email){
             return res.status(400).json({success:false,message:"Email not found in session"})
@@ -333,7 +326,6 @@ const signin= async (req,res)=>{
     try {
         
         const {email,password} = req.body;
-        console.log('sign in reached');
         
         const findUser = await User.findOne({isAdmin:0,email:email});
         
@@ -369,15 +361,13 @@ const signin= async (req,res)=>{
 
 const loadShoppage = async (req, res) => {
   try {
-    console.log('shop');
-
     const user = req.userData || null; // populated from middleware
 
     const categories = await Category.find({ isListed: true });
     const categoryIds = categories.map(category => category._id.toString());
 
     const page = parseInt(req.query.page || 1);
-    const limit = 8;
+    const limit = 12;
     const skip = (page - 1) * limit;
 
     const query = {
@@ -431,19 +421,17 @@ const loadShoppage = async (req, res) => {
 };
 
 
-  //filter product
-
+//filter product
 const filterProduct = async (req, res) => {
   try {
       let { category, discount, price, color, sortBy, search, page = 1 } = req.query;
       page = Number(page) || 1;
       discount = Number(discount) || 0;
-      console.log('r')
 
       const user = req.session.userId || req.session.user?._id;
       const userData = await User.findOne({ _id: user, isBlocked: false });
 
-      const limit = 8;
+      const limit = 12;
       const skip = (page - 1) * limit;
 
       let filters = { isBlocked: false };
@@ -508,6 +496,16 @@ const filterProduct = async (req, res) => {
 
       const products = await query.sort(sortOption).skip(skip).limit(limit);
 
+          let allVariants = [];
+          products.forEach(product => {
+            product.variants.forEach(variant => {
+              if (!allVariants.some(v => v.color === variant.color && v.size === variant.size)) {
+                allVariants.push(variant);
+              }
+            });
+          });
+    
+
       const wishlistItems = await Wishlist.findOne({ user: user?._id }).lean();
       const wishlistProductIds = wishlistItems ? wishlistItems.products.map(p => p.toString()) : [];
 
@@ -515,6 +513,7 @@ const filterProduct = async (req, res) => {
           success: true,
           user: userData,
           products,
+          variants: allVariants,
           wishlistProductIds,
           totalPages,
           currentPage: page
@@ -529,7 +528,6 @@ const filterProduct = async (req, res) => {
 
 const shopDetails = async (req, res) => {
   try {
-    console.log('Shop details request received');
     const user = req.userData || null;
     const userId = user?._id;
 
@@ -586,9 +584,6 @@ const shopDetails = async (req, res) => {
     // get remaining stock for selected variant
     const selectedVariantRemainingStockObj = variantsWithRemainingStock.find(v => v._id.toString() === selectedVariant._id.toString());
     const selectedVariantRemainingStock = selectedVariantRemainingStockObj?.remainingStock || 0;
-
-
-    console.log('Selected variant remaining stock:', selectedVariantRemainingStock);
 
     // review pagination
     const page = parseInt(req.query.page) || 1;
@@ -657,21 +652,30 @@ const shopDetails = async (req, res) => {
   }
 };
 
-const submitReview = async(req,res)=>{
+const submitReview = async (req, res) => {
   try {
-    const { productId,rating,comment } = req.body;
-    console.log('pID',rating)
-    const review = new Review({ user: req.userData._id, product: productId, rating, comment });
+    const { productId, rating, comment } = req.body;
+    const userId = req.userData._id;
+
+    // Prevent duplicate review from same user
+    const existingReview = await Review.findOne({ user: userId, product: productId });
+    if (existingReview) {
+      return res.json({ success: false, message: 'You have already reviewed this product.' });
+    }
+
+    // Save new review
+    const review = new Review({ user: userId, product: productId, rating, comment });
     const savedReview = await review.save();
 
-    if(savedReview){
-      res.json({ success: true });
-    }
+    // Update the product’s average rating and total reviews
+    await updateProductRating(productId);
+
+    res.json({ success: true, message: 'Review submitted successfully!' });
   } catch (err) {
-    console.log('error',err)
-    res.json({ success: false });
+    console.error('Error submitting review:', err);
+    res.json({ success: false, message: 'Server error while submitting review' });
   }
-}
+};
 
 
 

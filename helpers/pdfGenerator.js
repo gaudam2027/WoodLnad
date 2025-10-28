@@ -391,28 +391,44 @@ function generateTotalsSection(order, invoiceType, item, formatCurrency) {
   } else {
     return `
       <div class="space-y-3">
+        <!-- Subtotal -->
         <div class="flex justify-between text-sm">
           <span class="text-gray-600">Subtotal:</span>
           <span class="font-medium">₹${formatCurrency(order.totalPrice || 0)}</span>
         </div>
-        ${order.discountAmount && order.discountAmount > 0 ? `
-          <div class="flex justify-between text-sm text-green-600">
-            <span>Discount:</span>
-            <span>-₹${formatCurrency(order.discountAmount)}</span>
+
+        <!-- Coupon section -->
+        ${order.couponCode ? `
+          <div class="flex justify-between text-sm text-gray-600">
+            <span>
+              <i class="fas fa-tag text-green-600 mr-1"></i>
+              Coupon (${order.couponCode}):
+            </span>
+            ${order.couponDiscount && order.couponDiscount > 0 
+              ? `<span class="text-green-600">-₹${formatCurrency(order.couponDiscount)}</span>` 
+              : `<span class="text-green-600">Applied</span>`}
           </div>
         ` : ''}
+
+        <!-- Shipping -->
         <div class="flex justify-between text-sm">
           <span class="text-gray-600">Shipping:</span>
-          <span class="font-medium ${(!order.shippingCost || order.shippingCost === 0) ? 'text-green-600' : ''}">
-            ${(!order.shippingCost || order.shippingCost === 0) ? 'Free' : `₹${formatCurrency(order.shippingCost)}`}
+          <span class="font-medium ${(!order.shippingCharge || order.shippingCharge === 0) ? 'text-green-600' : ''}">
+            ${(!order.shippingCharge || order.shippingCharge === 0) 
+              ? 'Free' 
+              : `₹${formatCurrency(order.shippingCharge)}`}
           </span>
         </div>
+
+        <!-- Optional tax (if exists) -->
         ${order.taxAmount && order.taxAmount > 0 ? `
           <div class="flex justify-between text-sm">
             <span class="text-gray-600">Tax:</span>
             <span class="font-medium">₹${formatCurrency(order.taxAmount)}</span>
           </div>
         ` : ''}
+
+        <!-- Final total -->
         <div class="border-t pt-3">
           <div class="flex justify-between text-lg font-bold">
             <span class="text-gray-800">Total Amount:</span>

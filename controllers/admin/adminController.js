@@ -56,6 +56,7 @@ const loadDashboard = async (req, res) => {
     const filter = req.query.filter || "monthly";
 
     const { revenueData, bestProducts, bestCategories } = await getDashboardData(filter);
+    const admin = await User.findById(req.session?.admin)
 
     // Other data
     const recentOrders = await Order.find({})
@@ -67,6 +68,7 @@ const loadDashboard = async (req, res) => {
     const totalUsers = await User.countDocuments();
 
     res.render("dashboard", {
+      admin,
       filter,
       revenueData,
       bestProducts,
@@ -120,6 +122,41 @@ const loadForgotPassword = async (req,res)=>{
     res.json({ success: true });
 }
 
+const loadProfilePage = async (req,res) => {
+  try {
+    const id = req.session.admin
+    const admin = await User.findById(req.session.admin)
+    res.render('adminProfile',{admin})
+  } catch (error) {
+    
+  }
+}
+
+const updateProfileImage = async (req, res) => {
+  try {
+    const adminId = req.session.admin; 
+    if (!adminId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+
+    // multer attaches file info to req.file
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No image uploaded' });
+    }
+
+    const imagePath = `/uploads/profile/${req.file.filename}`;
+
+    await User.findByIdAndUpdate(adminId, { profileImage: imagePath });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Profile image updated successfully',
+      imageUrl: imagePath
+    });
+
+  } catch (err) {
+    console.error('Error updating profile image:', err);
+    return res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
 
 const logout = async (req,res)=>{
     try {
@@ -149,5 +186,7 @@ module.exports = {
     getDashboardStats,
     downloadLedger,
     loadForgotPassword,
+    loadProfilePage,
+    updateProfileImage,
     logout
 }

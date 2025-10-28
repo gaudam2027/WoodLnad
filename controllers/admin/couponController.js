@@ -4,9 +4,10 @@ const {validateCoupon} = require("../../helpers/validators/couponValidator")
 
 const couponsPage = async(req,res)=>{
     try {
+      const admin = await User.findById(req.session?.admin)
       const coupons = await Coupon.find().sort({ createdOn: -1 });
          
-      res.render('couponManagement',{coupons})
+      res.render('couponManagement',{coupons,admin})
     } catch (error) {
       console.error('Error fetching coupons:', error);
       res.status(500).send('Server Error');

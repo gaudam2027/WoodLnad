@@ -41,45 +41,49 @@
     background-color: #3b82f6;
   }
 
-  /* Fixed Mobile Menu Button */
-  #mobileMenuToggle {
-    position: fixed;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 1001;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  }
+  /* REMOVED: Fixed Mobile Menu Button - No longer needed */
 
-  /* Show only on mobile screens */
+  /* Hide header mobile navigation elements completely on mobile */
   @media (max-width: 767px) {
-    #mobileMenuToggle {
-      display: flex !important;
+    /* Target common header slide menu selectors */
+    .header .slide-menu,
+    .header .mobile-menu-slider,
+    .header .hamburger-toggle,
+    .header .mobile-nav-slider,
+    .header .slide-container,
+    .header .mobile-slider,
+    .header-mobile-nav,
+    .header-slider,
+    .mobile-slide-menu,
+    .hamburger-menu,
+    .header-nav-mobile,
+    nav .mobile-menu,
+    nav .slide-toggle,
+    nav .hamburger,
+    .mobile-navigation,
+    .slide-nav,
+    .nav-slider {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
     }
-  }
+    
+    /* Ensure main header stays visible but slide elements are hidden */
+    .header-brand,
+    .header-logo,
+    nav .brand,
+    nav .logo {
+      display: block !important;
+      visibility: visible !important;
+    }
 
-  #mobileMenuToggle:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: rgba(0, 0, 0, 0.2);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
-    transform: translateY(-50%) scale(1.05);
-  }
-
-  #mobileMenuToggle i {
-    color: #374151;
-    font-size: 1.8rem;
-    transition: all 0.3s ease;
+    /* Remove any mobile menu toggle buttons from header */
+    .header .menu-toggle,
+    .header .nav-toggle,
+    nav .menu-btn,
+    nav .toggle-btn {
+      display: none !important;
+    }
   }
 
   /* Loading Spinner Animation */
@@ -142,44 +146,7 @@
     }
   }
 
-  /* Fixed Sidebar Overlay */
-  .sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-  }
-
-  .sidebar-overlay.show {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .mobile-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 320px;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out;
-    z-index: 1001;
-    border-radius: 0 20px 20px 0;
-    overflow-y: auto;
-  }
-
-  .mobile-sidebar.open {
-    transform: translateX(0);
-  }
+  /* REMOVED: All mobile sidebar related styles */
 
   /* Profile container and other styles */
   .profile-container {
@@ -354,6 +321,156 @@
     }
   }
 
+  /* Responsive Pagination Styles */
+  .pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+  }
+
+  .pagination-btn:hover:not(.active):not(.disabled) {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+    transform: translateY(-1px);
+  }
+
+  .pagination-btn.active {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: white;
+    border-color: #374151;
+    box-shadow: 0 2px 8px rgba(55, 65, 81, 0.3);
+  }
+
+  .pagination-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  /* Mobile-specific pagination styles */
+  @media (max-width: 640px) {
+    .pagination-container {
+      gap: 0.25rem;
+    }
+    
+    .pagination-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+    }
+    
+    .pagination-ellipsis {
+      min-width: 36px;
+      height: 36px;
+      font-size: 0.75rem;
+    }
+    
+    .pagination-btn .btn-text {
+      display: none;
+    }
+    
+    .pagination-btn .btn-icon {
+      display: block;
+    }
+  }
+
+  @media (min-width: 641px) {
+    .pagination-btn .btn-text {
+      display: block;
+    }
+    
+    .pagination-btn .btn-icon {
+      display: none;
+    }
+  }
+
+  /* Pagination button hover effects */
+  .pagination-btn:not(.disabled):not(.active):hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6;
+    color: #3b82f6;
+  }
+
+  /* Mobile-specific layout adjustments since sidebar is removed */
+  @media (max-width: 1023px) {
+    .desktop-sidebar {
+      display: none !important;
+    }
+    
+    .main-content {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* Show mobile header for navigation */
+    .mobile-header {
+      display: block !important;
+      text-align: center;
+      padding: 1rem 0 2rem 0;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .mobile-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .mobile-nav-link {
+      padding: 0.5rem 1rem;
+      background: rgba(55, 65, 81, 0.1);
+      border-radius: 0.5rem;
+      color: #374151;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+    }
+    
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: #374151;
+      color: white;
+      transform: translateY(-1px);
+    }
+  }
+
   /* Responsive breakpoints */
   @media (max-width: 768px) {
     .profile-container {
@@ -364,57 +481,17 @@
       width: 100px;
       height: 100px;
     }
-
-    #mobileMenuToggle {
-      left: 15px;
-      width: 50px;
-      height: 50px;
-    }
-
-    #mobileMenuToggle i {
-      font-size: 1.5rem;
-    }
-
-    .mobile-sidebar {
-      width: 280px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    #mobileMenuToggle {
-      left: 10px;
-      width: 45px;
-      height: 45px;
-    }
-
-    #mobileMenuToggle i {
-      font-size: 1.2rem;
-    }
-
-    .mobile-sidebar {
-      width: 260px;
-    }
   }
 </style>
 
 <div class="profile-container">
   <div class="container mx-auto px-4 py-6">
     
-    <!-- Fixed Mobile Menu Toggle -->
-    <button id="mobileMenuToggle">
-      <i class="fas fa-chevron-right"></i>
-    </button>
-
-    <!-- Mobile Header -->
-    <div class="block sm:hidden text-center mb-8">
-      <h1 class="text-2xl font-bold text-gray-800 mb-2" style="font-family: 'Raleway', sans-serif;">My Orders</h1>
-      <p class="text-gray-600">Track and manage your orders</p>
-    </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
       
       <!-- Desktop Sidebar - Same as Profile Page -->
-      <div class="hidden lg:block">
+      <div class="desktop-sidebar hidden lg:block">
         <div class="glass-card p-6 rounded-2xl sticky top-6">
           <div class="text-center mb-6">
             <img src="<%= user.profileImage || '/images/default-avatar.png' %>" alt="Profile" class="profile-img mx-auto mb-4">
@@ -446,50 +523,10 @@
         </div>
       </div>
 
-      <!-- Fixed Mobile Sidebar Overlay -->
-      <div id="sidebarOverlay" class="sidebar-overlay">
-        <div id="mobileSidebar" class="mobile-sidebar">
-          <div class="flex items-center justify-between mb-6 p-6">
-            <h2 class="text-xl font-bold text-gray-800" style="font-family: 'Raleway', sans-serif;">Menu</h2>
-            <button id="closeSidebar" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <i class="fas fa-times text-gray-600 text-xl"></i>
-            </button>
-          </div>
-
-          <div class="text-center mb-6 px-6">
-            <img src="<%= user.profileImage || '/images/default-avatar.png' %>" alt="Profile" class="profile-img mx-auto mb-4">
-            <h3 class="text-lg font-bold text-gray-800 mb-1"><%= user.name %></h3>
-            <p class="text-sm text-gray-600">Member since <%= new Date(user.createdOn).getFullYear() %></p>
-          </div>
-          
-          <nav class="space-y-3 px-6">
-            <a href="/profile" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-user mr-3"></i>Profile
-            </a>
-            <a href="/order" class="menu-item active flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-shopping-bag mr-3"></i>My Orders
-            </a>
-            <a href="/address" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-map-marker-alt mr-3"></i>Addresses
-            </a>
-            <a href="/wishlist" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-heart mr-3"></i>Wishlist
-            </a>
-            <a href="/wallet" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-wallet mr-3"></i>Wallet
-            </a>
-          </nav>
-          
-          <div class="px-6 mt-8">
-            <button onclick="logout()" class="w-full bg-gray-800 text-white py-3 px-4 rounded-xl hover:bg-gray-700 transition font-medium flex items-center justify-center">
-              <i class="fas fa-sign-out-alt mr-2"></i>Logout
-            </button>
-          </div>
-        </div>
-      </div>
+      <!-- REMOVED: Mobile Sidebar Overlay and all related elements -->
 
       <!-- Main Content - Orders Section -->
-      <div class="lg:col-span-3 space-y-6">
+      <div class="main-content lg:col-span-3 space-y-6">
         
         <!-- Orders Management Card -->
         <div class="glass-card p-6 md:p-8 rounded-2xl">
@@ -526,7 +563,7 @@
               </a>
             </div>
           <% } else { %>
-            <!-- Orders Container - Removed max-height, overflow-y-auto, scrollbar-hide -->
+            <!-- Orders Container -->
             <div class="space-y-6" id="ordersContainer">
               <% orders.forEach(order => { %>
                 <div class="order-card p-6" data-order-id="<%= order.orderId %>" data-order-date="<%= order.createdOn.toLocaleDateString() %>">
@@ -660,18 +697,77 @@
               <% }) %>
             </div>
 
-            <!-- Pagination -->
+            <!-- Enhanced Responsive Pagination -->
             <% if (totalPages > 1) { %>
-              <div class="flex justify-center space-x-2 mt-8">
-                <% for (let i = 1; i <= totalPages; i++) { %>
+              <div class="pagination-container">
+                <!-- Previous Button -->
+                <a href="<%= currentPage > 1 ? `/order?page=${currentPage - 1}` : '#' %>" 
+                   class="pagination-btn <%= currentPage <= 1 ? 'disabled' : '' %>">
+                  <i class="fas fa-chevron-left btn-icon"></i>
+                  <span class="btn-text">Previous</span>
+                </a>
+
+                <!-- First Page -->
+                <% if (currentPage > 3) { %>
+                  <a href="/order?page=1" class="pagination-btn">1</a>
+                  <% if (currentPage > 4) { %>
+                    <span class="pagination-ellipsis">...</span>
+                  <% } %>
+                <% } %>
+
+                <!-- Page Numbers -->
+                <% 
+                  let startPage = Math.max(1, currentPage - 2);
+                  let endPage = Math.min(totalPages, currentPage + 2);
+                  
+                  // Adjust for mobile (show fewer pages)
+                  if (totalPages > 7) {
+                    startPage = Math.max(1, currentPage - 1);
+                    endPage = Math.min(totalPages, currentPage + 1);
+                  }
+                  
+                  // Ensure we always show at least 3 pages if possible
+                  if (endPage - startPage < 2) {
+                    if (startPage === 1) {
+                      endPage = Math.min(totalPages, startPage + 2);
+                    } else if (endPage === totalPages) {
+                      startPage = Math.max(1, endPage - 2);
+                    }
+                  }
+                %>
+
+                <% for (let i = startPage; i <= endPage; i++) { %>
                   <a href="/order?page=<%= i %>" 
-                    class="px-4 py-2 rounded-lg transition <% if (i === currentPage) { %> bg-gray-800 text-white <% } else { %> bg-white text-gray-800 hover:bg-gray-100 border border-gray-300 <% } %>">
+                     class="pagination-btn <%= i === currentPage ? 'active' : '' %>">
                     <%= i %>
                   </a>
                 <% } %>
+
+                <!-- Last Page -->
+                <% if (currentPage < totalPages - 2) { %>
+                  <% if (currentPage < totalPages - 3) { %>
+                    <span class="pagination-ellipsis">...</span>
+                  <% } %>
+                  <a href="/order?page=<%= totalPages %>" class="pagination-btn"><%= totalPages %></a>
+                <% } %>
+
+                <!-- Next Button -->
+                <a href="<%= currentPage < totalPages ? `/order?page=${currentPage + 1}` : '#' %>" 
+                   class="pagination-btn <%= currentPage >= totalPages ? 'disabled' : '' %>">
+                  <span class="btn-text">Next</span>
+                  <i class="fas fa-chevron-right btn-icon"></i>
+                </a>
+              </div>
+
+              <!-- Mobile Page Info -->
+              <div class="block sm:hidden text-center mt-4">
+                <p class="text-sm text-gray-600">
+                  Page <%= currentPage %> of <%= totalPages %>
+                </p>
               </div>
             <% } %>
           <% } %>
+
         </div>
       </div>
     </div>
@@ -685,18 +781,23 @@
     <p class="text-gray-600 mb-6">Are you sure you want to cancel this <span id="cancelTypeText"></span>?</p>
 
     <div class="mb-4">
-      <label class="block text-sm font-medium text-gray-700 mb-2">Select Reason (Optional)</label>
-      <select id="cancelReasonSelect" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800">
+      <label class="block text-sm font-medium text-gray-700 mb-2">Select Reason (Required) <span class="text-red-500">*</span></label>
+      <select id="cancelReasonSelect" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" required>
         <option value="">-- Select Reason --</option>
         <% cancelReasons.forEach(reason => { %>
           <option value="<%= reason %>"><%= reason %></option>
         <% }) %>
       </select>
+      <p id="cancelReasonError" class="text-red-500 text-sm mt-1 hidden">Please select a reason for cancellation.</p>
     </div>
 
     <div class="mb-6">
-      <label class="block text-sm font-medium text-gray-700 mb-2">Additional Details (Optional)</label>
-      <textarea id="cancelAdditionalDetails" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="Provide additional details..."></textarea>
+      <label class="block text-sm font-medium text-gray-700 mb-2">Additional Details (Required - Min 10 characters) <span class="text-red-500">*</span></label>
+      <textarea id="cancelAdditionalDetails" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="Please provide detailed reason for cancellation (minimum 10 characters)..." required></textarea>
+      <div class="flex justify-between items-center mt-1">
+        <p id="cancelDetailsError" class="text-red-500 text-sm hidden">Please provide at least 10 characters for cancellation details.</p>
+        <p id="cancelCharCount" class="text-gray-400 text-sm">0/10 characters</p>
+      </div>
     </div>
 
     <div class="flex gap-3">
@@ -728,8 +829,12 @@
     </div>
 
     <div class="mb-6">
-      <label class="block text-sm font-medium text-gray-700 mb-2">Additional Details (Optional)</label>
-      <textarea id="returnAdditionalDetails" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="Provide additional details..."></textarea>
+      <label class="block text-sm font-medium text-gray-700 mb-2">Additional Details (Required - Min 10 characters) <span class="text-red-500">*</span></label>
+      <textarea id="returnAdditionalDetails" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="Please provide detailed reason for return (minimum 10 characters)..." required></textarea>
+      <div class="flex justify-between items-center mt-1">
+        <p id="returnDetailsError" class="text-red-500 text-sm hidden">Please provide at least 10 characters for return details.</p>
+        <p id="returnCharCount" class="text-gray-400 text-sm">0/10 characters</p>
+      </div>
     </div>
 
     <div class="flex gap-3">
@@ -748,78 +853,34 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-// Fixed mobile sidebar functionality - Working solution (Same as Profile Page)
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const mobileSidebar = document.getElementById('mobileSidebar');
-  const closeSidebar = document.getElementById('closeSidebar');
-
-  if (!mobileMenuToggle || !sidebarOverlay || !mobileSidebar || !closeSidebar) {
-    console.warn('Some mobile sidebar elements are missing');
-    return;
-  }
-
-  // Open sidebar function
-  function openSidebar() {
-    sidebarOverlay.classList.add('show');
-    setTimeout(() => {
-      mobileSidebar.classList.add('open');
-    }, 50);
-  }
-
-  // Close sidebar function
-  function closeSidebarFunc() {
-    mobileSidebar.classList.remove('open');
-    setTimeout(() => {
-      sidebarOverlay.classList.remove('show');
-    }, 300);
-  }
-
-  // Event listeners
-  mobileMenuToggle.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    openSidebar();
-  });
-
-  closeSidebar.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    closeSidebarFunc();
-  });
-
-  // Close on overlay click
-  sidebarOverlay.addEventListener('click', function(e) {
-    if (e.target === sidebarOverlay) {
-      closeSidebarFunc();
-    }
-  });
-
-  // Prevent body scroll when sidebar is open
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        if (sidebarOverlay.classList.contains('show')) {
-          document.body.style.overflow = 'hidden';
-        } else {
-          document.body.style.overflow = '';
-        }
-      }
-    });
-  });
-
-  observer.observe(sidebarOverlay, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-});
+// REMOVED: All mobile sidebar functionality
 
 // Order functionality
 let currentOrderId = null;
 let currentItemId = null;
 let currentAction = null;
 let currentType = null;
+
+// Character count functionality
+function setupCharacterCounter(textareaId, counterId) {
+  const textarea = document.getElementById(textareaId);
+  const counter = document.getElementById(counterId);
+  
+  if (textarea && counter) {
+    textarea.addEventListener('input', function() {
+      const length = this.value.length;
+      counter.textContent = `${length}/10 characters`;
+      
+      if (length >= 10) {
+        counter.classList.remove('text-red-400');
+        counter.classList.add('text-green-600');
+      } else {
+        counter.classList.remove('text-green-600');
+        counter.classList.add('text-red-400');
+      }
+    });
+  }
+}
 
 function searchOrders() {
   const searchTerm = document.getElementById('searchInput').value.toLowerCase();
@@ -842,7 +903,7 @@ function retryPayment(orderId) {
   window.location.href = `/order-failure?orderId=${orderId}`;
 }
 
-// Enhanced Download Invoice Function with Loading Animation [web:44][web:45][web:47]
+// Enhanced Download Invoice Function with Loading Animation
 async function downloadInvoice(orderId) {
   const downloadBtn = document.getElementById(`invoice-btn-${orderId}`);
   
@@ -910,18 +971,35 @@ function openActionModal(orderId, action, type, itemId = null) {
   const modalId = action === 'cancel' ? 'cancelModal' : 'returnModal';
   document.getElementById(modalId).classList.remove('hidden');
 
+  // Reset form fields
   document.getElementById(`${action}ReasonSelect`).value = '';
   document.getElementById(`${action}AdditionalDetails`).value = '';
 
-  const errorElement = document.getElementById(`${action}ReasonError`);
-  if (errorElement) errorElement.classList.add('hidden');
+  // Reset all error messages
+  const reasonError = document.getElementById(`${action}ReasonError`);
+  const detailsError = document.getElementById(`${action}DetailsError`);
+  
+  if (reasonError) reasonError.classList.add('hidden');
+  if (detailsError) detailsError.classList.add('hidden');
 
+  // Reset character counter
+  const charCounter = document.getElementById(`${action}CharCount`);
+  if (charCounter) {
+    charCounter.textContent = '0/10 characters';
+    charCounter.classList.remove('text-green-600');
+    charCounter.classList.add('text-gray-400');
+  }
+
+  // Update modal titles
   if (document.getElementById(`${action}Type`)) {
     document.getElementById(`${action}Type`).textContent = type === 'order' ? 'Order' : 'Item';
   }
   if (document.getElementById(`${action}TypeText`)) {
     document.getElementById(`${action}TypeText`).textContent = type;
   }
+
+  // Setup character counter for the opened modal
+  setupCharacterCounter(`${action}AdditionalDetails`, `${action}CharCount`);
 }
 
 function closeActionModals() {
@@ -933,19 +1011,54 @@ function closeActionModals() {
   currentType = null;
 }
 
+// Enhanced validation function
 function confirmAction() {
   const reasonSelect = document.getElementById(`${currentAction}ReasonSelect`);
   const additionalInput = document.getElementById(`${currentAction}AdditionalDetails`);
-  const errorElement = document.getElementById(`${currentAction}ReasonError`);
+  const reasonError = document.getElementById(`${currentAction}ReasonError`);
+  const detailsError = document.getElementById(`${currentAction}DetailsError`);
 
   const selectedReason = reasonSelect ? reasonSelect.value.trim() : '';
   const additionalDetails = additionalInput ? additionalInput.value.trim() : '';
 
-  if (currentAction === 'return' && !selectedReason && errorElement) {
-    errorElement.classList.remove('hidden');
+  let hasErrors = false;
+
+  // Hide all error messages initially
+  if (reasonError) reasonError.classList.add('hidden');
+  if (detailsError) detailsError.classList.add('hidden');
+
+  // Validate reason selection (required for both cancel and return)
+  if (!selectedReason) {
+    if (reasonError) {
+      reasonError.textContent = `Please select a reason for ${currentAction}.`;
+      reasonError.classList.remove('hidden');
+    }
+    hasErrors = true;
+  }
+
+  // Validate additional details (minimum 10 characters, required for both cancel and return)
+  if (!additionalDetails || additionalDetails.length < 10) {
+    if (detailsError) {
+      if (!additionalDetails) {
+        detailsError.textContent = `Please provide detailed ${currentAction} reason.`;
+      } else {
+        detailsError.textContent = `Please provide at least 10 characters (currently ${additionalDetails.length}).`;
+      }
+      detailsError.classList.remove('hidden');
+    }
+    hasErrors = true;
+  }
+
+  // If there are validation errors, stop the process
+  if (hasErrors) {
     return;
   }
-  if (errorElement) errorElement.classList.add('hidden');
+
+  // Show loading state on confirm button
+  const confirmBtn = event.target;
+  const originalText = confirmBtn.innerHTML;
+  confirmBtn.innerHTML = '<span class="loading-spinner"></span> Processing...';
+  confirmBtn.disabled = true;
 
   const requestData = {
     orderId: currentOrderId,
@@ -953,7 +1066,7 @@ function confirmAction() {
     action: currentAction,
     type: currentType,
     reasonTitle: selectedReason,
-    reason: additionalDetails || 'none'
+    reason: additionalDetails
   };
 
   fetch('/orders/action', {
@@ -967,6 +1080,7 @@ function confirmAction() {
       let msg = data.message;
       if (data.refund) msg += `\n${data.refund}`;
       showToaster(msg, 'success');
+      closeActionModals();
       setTimeout(() => location.reload(), 1500);
     } else {
       showToaster('Error: ' + data.message, 'error');
@@ -975,9 +1089,12 @@ function confirmAction() {
   .catch(err => {
     console.error('Error:', err);
     showToaster('An error occurred while processing your request.', 'error');
+  })
+  .finally(() => {
+    // Restore button state
+    confirmBtn.innerHTML = originalText;
+    confirmBtn.disabled = false;
   });
-
-  closeActionModals();
 }
 
 function logout() {
@@ -986,7 +1103,7 @@ function logout() {
   }
 }
 
-// Enhanced Toaster Message Function [web:44][web:45]
+// Enhanced Toaster Message Function
 function showToaster(message, type = 'success', duration = 3000) {
   const toaster = document.getElementById('toaster');
   toaster.innerHTML = message; // Use innerHTML to support HTML content

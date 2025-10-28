@@ -1,10 +1,12 @@
 const Category = require("../../model/categorySchema");
 const Product = require("../../model/productSchema");
 const Offer = require("../../model/offerSchema")
+const User = require('../../model/userSchema')
 
 
 const categoryInfo = async (req, res) => {
     try {
+        const admin = await User.findById(req.session?.admin)
         const page = parseInt(req.query.page) || 1;
         const limit = 4;
         const skip = (page - 1) * limit;
@@ -47,6 +49,7 @@ const categoryInfo = async (req, res) => {
         });
 
         res.render("category", {
+            admin,
             cat: categoryData,
             currentPage: page,
             totalPages: totalPages,

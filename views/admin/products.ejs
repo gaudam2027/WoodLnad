@@ -4,48 +4,540 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <style>
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  /* ====================
+     BASE ADMIN STYLES - Matching Design System
+     ==================== */
+  
+  .bg-admin-gradient {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
   }
+  
+  .bg-card-gradient {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  }
+
+  .bg-header-gradient {
+    background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #4b5563 100%);
+  }
+
+  .bg-primary-gradient {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  }
+
+  .bg-secondary-gradient {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  }
+
+  .bg-success-gradient {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  }
+
+  .bg-danger-gradient {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  }
+
+  .bg-warning-gradient {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  }
+
+  .bg-info-gradient {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  }
+
+  /* ====================
+     SWAL CUSTOMIZATION
+     ==================== */
+  
   .swal2-popup {
-    border-radius: 0.7rem !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 1rem !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
   }
+  
   .swal2-title {
-    font-size: 1.5rem !important;
-    color: #1e293b;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #1e293b 0%, #374151 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
-  .table-row:hover {
-    transform: translateY(-2px);
+
+  /* ====================
+     MODERN CARD STYLES
+     ==================== */
+  
+  .modern-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  
+  .modern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.18);
+  }
+
+  .modern-card-header {
+    background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #4b5563 100%);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.3);
+  }
+
+  .modern-card-body {
+    padding: 1.5rem;
+  }
+
+  /* ====================
+     STATISTICS CARDS
+     ==================== */
+  
+  .stat-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #1e2d3dbd;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .stat-card:hover::before {
+    opacity: 1;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.15);
+  }
+
+  .stat-icon-wrapper {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover .stat-icon-wrapper {
+    transform: rotate(10deg) scale(1.1);
+  }
+
+  /* ====================
+     PRODUCT TABLE STYLES
+     ==================== */
+  
+  .product-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .product-table thead {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  }
+
+  .product-table thead th {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .product-table tbody tr {
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .product-table tbody tr:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    transform: translateX(4px);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .product-table tbody td {
+    padding: 1.25rem 1.5rem;
+    color: #1e293b;
+    font-size: 0.875rem;
+  }
+
+  /* ====================
+     PRODUCT IMAGE
+     ==================== */
+  
+  .product-image {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+    transition: all 0.3s ease;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
-  .product-column {
-    min-width: 300px;
-    max-width: 400px;
-    white-space: nowrap;
+
+  .product-table tbody tr:hover .product-image {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    border-color: #6366f1;
+  }
+
+  .product-image-placeholder {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e5e7eb;
+  }
+
+  /* ====================
+     ENHANCED BADGES
+     ==================== */
+  
+  .modern-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid;
+  }
+
+  .badge-active {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #047857;
+    border-color: #86efac;
+  }
+
+  .badge-blocked {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #dc2626;
+    border-color: #fca5a5;
+  }
+
+  .badge-category {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: #475569;
+    border-color: #cbd5e1;
+  }
+
+  .badge-stock-low {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #dc2626;
+    border-color: #fca5a5;
+  }
+
+  .badge-stock-medium {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #d97706;
+    border-color: #fcd34d;
+  }
+
+  .badge-stock-good {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #047857;
+    border-color: #86efac;
+  }
+
+  .badge-offer-active {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #047857;
+    border-color: #86efac;
+  }
+
+  .badge-offer-inactive {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #dc2626;
+    border-color: #fca5a5;
+  }
+
+  .modern-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* ====================
+     ACTION BUTTONS
+     ==================== */
+  
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.813rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .product-column img {
-    width: 48px;
-    height: 48px;
-    object-fit: cover;
-    border-radius: 8px;
+
+  .btn-action::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
   }
-  .product-column .product-name {
-    display: inline-block;
-    max-width: 200px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+
+  .btn-action:hover::before {
+    width: 300px;
+    height: 300px;
   }
-  .offer-details-column {
-    min-width: 200px;
-    max-width: 300px;
+
+  .btn-primary {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(55, 65, 81, 0.3);
   }
-  .desktop-table {
-    display: none;
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(55, 65, 81, 0.4);
   }
+
+  .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #065f46 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.4);
+  }
+
+  .btn-edit {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(59, 130, 246, 0.3);
+  }
+
+  .btn-edit:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(59, 130, 246, 0.4);
+  }
+
+  .btn-view {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(107, 114, 128, 0.3);
+  }
+
+  .btn-view:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(107, 114, 128, 0.4);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(239, 68, 68, 0.3);
+  }
+
+  .btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.4);
+  }
+
+  .btn-export {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(107, 114, 128, 0.3);
+  }
+
+  .btn-export:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(107, 114, 128, 0.4);
+  }
+
+  /* ====================
+     MODERN SEARCH BAR
+     ==================== */
+  
+  .modern-search-wrapper {
+    position: relative;
+  }
+
+  .modern-search-input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 3rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    color: #1e293b;
+    background: #ffffff;
+    transition: all 0.3s ease;
+  }
+
+  .modern-search-input:focus {
+    outline: none;
+    border-color: #374151;
+    box-shadow: 0 8px 20px -5px rgba(55, 65, 81, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  /* ====================
+     PAGINATION
+     ==================== */
+  
+  .pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #374151;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .pagination-btn:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-color: #374151;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .pagination-btn.active {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #ffffff;
+    border-color: #374151;
+    box-shadow: 0 8px 20px -5px rgba(55, 65, 81, 0.3);
+  }
+
+  /* ====================
+     MOBILE CARD STYLES
+     ==================== */
+  
+  .mobile-product-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobile-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.15);
+    border-color: #374151;
+  }
+
+  /* ====================
+     ANIMATIONS
+     ==================== */
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ====================
+     RESPONSIVE DESIGN
+     ==================== */
+  
+  @media (max-width: 768px) {
+    .mobile-card {
+      display: block;
+    }
+    .desktop-table {
+      display: none;
+    }
+    .stat-card {
+      padding: 1.25rem;
+    }
+    .modern-card-header {
+      padding: 1rem 1.25rem;
+    }
+    .modern-card-body {
+      padding: 1.25rem;
+    }
+  }
+  
   @media (min-width: 769px) {
     .mobile-card {
       display: none;
@@ -54,112 +546,190 @@
       display: table;
     }
   }
-  @media (max-width: 768px) {
-    .mobile-card {
-      display: block;
-    }
-    .desktop-table {
-      display: none;
-    }
+
+  /* ====================
+     EMPTY STATE
+     ==================== */
+  
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
   }
-  @media (max-width: 640px) {
-    .statistics-grid {
-      grid-template-columns: 1fr;
-    }
+
+  .empty-state-icon {
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .empty-state-icon i {
+    font-size: 2.5rem;
+    color: #9ca3af;
+  }
+
+  /* ====================
+     SCROLLBAR STYLING
+     ==================== */
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  }
+
+  /* ====================
+     OFFER DETAILS STYLING
+     ==================== */
+  
+  .offer-details {
+    font-size: 0.813rem;
+    line-height: 1.6;
+  }
+
+  .offer-details .offer-label {
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .offer-details .offer-value {
+    color: #6b7280;
   }
 </style>
 
-<div class="pt-24 h-[calc(100vh-6rem)] overflow-y-scroll scrollbar-hide px-4 sm:px-6 bg-gray-100 w-full">
+<div class="pt-24 min-h-screen bg-admin-gradient px-4 md:px-6 lg:px-8 pb-12 custom-scrollbar">
   <div class="max-w-7xl mx-auto">
-    <!-- Page Header -->
-    <div class="mb-8">
-      <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Product Management</h1>
-      <p class="text-gray-600 text-sm sm:text-base">Manage your product inventory, pricing, and availability</p>
+    
+    <!-- Enhanced Page Header -->
+    <div class="mb-10 fade-in-up">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl bg-header-gradient flex items-center justify-center shadow-lg">
+          <i class="fas fa-boxes text-2xl text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Product Management</h1>
+          <p class="text-gray-600 text-sm md:text-base mt-1">Manage your product inventory, pricing, and availability</p>
+        </div>
+      </div>
     </div>
 
-    <!-- Statistics Cards -->
-    <div class="statistics-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
+    <!-- Enhanced Statistics Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-10 fade-in-up" style="animation-delay: 0.1s;">
+      <div class="stat-card">
         <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Total Products</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800"><%= allProduct.length %></p>
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">Total Products</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent"><%= allProduct.length %></p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-arrow-up text-green-500"></i> All inventory
+            </p>
           </div>
-          <div class="bg-blue-50 p-3 rounded-lg">
-            <i class="fas fa-box text-xl sm:text-2xl text-blue-500"></i>
+          <div class="stat-icon-wrapper bg-info-gradient">
+            <i class="fas fa-box text-2xl text-blue-600"></i>
           </div>
         </div>
       </div>
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
+      
+      <div class="stat-card">
         <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Active Products</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800" id="activeProductCount"><%= allProduct.filter(p => !p.isBlocked).length %></p>
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">Active Products</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent" id="activeProductCount"><%= allProduct.filter(p => !p.isBlocked).length %></p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-check-circle text-green-500"></i> Available now
+            </p>
           </div>
-          <div class="bg-green-50 p-3 rounded-lg">
-            <i class="fas fa-check-circle text-xl sm:text-2xl text-green-500"></i>
+          <div class="stat-icon-wrapper bg-success-gradient">
+            <i class="fas fa-check-circle text-2xl text-green-600"></i>
           </div>
         </div>
       </div>
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
+      
+      <div class="stat-card">
         <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">With Offers</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800">
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">With Offers</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent">
               <% 
                 const productsWithOffers = Object.keys(offersByProduct).filter(id => offersByProduct[id].length > 0).length;
               %>
               <%= productsWithOffers %>
             </p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-tags text-purple-500"></i> Active promotions
+            </p>
           </div>
-          <div class="bg-purple-50 p-3 rounded-lg">
-            <i class="fas fa-tags text-xl sm:text-2xl text-purple-500"></i>
+          <div class="stat-icon-wrapper" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);">
+            <i class="fas fa-tags text-2xl text-purple-600"></i>
           </div>
         </div>
       </div>
-      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border border-gray-200">
+      
+      <div class="stat-card">
         <div class="flex items-center justify-between">
-          <div>
-            <p class="text-gray-600 text-sm font-medium mb-1">Low Stock</p>
-            <p class="text-xl sm:text-2xl font-bold text-slate-800"><%= allProduct.filter(p => p.variants.reduce((acc, v) => acc + v.quantity, 0) < 10).length %></p>
+          <div class="flex-1">
+            <p class="text-gray-600 text-xs font-semibold mb-1 uppercase tracking-wide">Low Stock</p>
+            <p class="text-3xl font-bold  bg-clip-text text-transparent"><%= allProduct.filter(p => p.variants.reduce((acc, v) => acc + v.quantity, 0) < 10).length %></p>
+            <p class="text-xs text-gray-500 mt-1">
+              <i class="fas fa-exclamation-triangle text-amber-500"></i> Needs attention
+            </p>
           </div>
-          <div class="bg-amber-50 p-3 rounded-lg">
-            <i class="fas fa-exclamation-triangle text-xl sm:text-2xl text-amber-500"></i>
+          <div class="stat-icon-wrapper bg-warning-gradient">
+            <i class="fas fa-exclamation-triangle text-2xl text-amber-600"></i>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Search and Actions Bar -->
-    <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
-      <div class="bg-gray-50 px-4 sm:px-6 py-4 border-b border-gray-200">
-        <h2 class="text-base sm:text-lg font-semibold text-slate-700 flex items-center">
-          <i class="fas fa-search mr-2 sm:mr-3 text-blue-500"></i>Search & Actions
+    <!-- Enhanced Search and Actions Bar -->
+    <div class="modern-card mb-10 fade-in-up" style="animation-delay: 0.2s;">
+      <div class="modern-card-header">
+        <h2 class="text-lg font-bold text-white flex items-center gap-3">
+          <i class="fas fa-sliders-h"></i>
+          Search & Actions
         </h2>
       </div>
-      <div class="p-4 sm:p-6">
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-          <!-- Search Form -->
-          <form method="get" action="/admin/products" class="flex-1 max-w-md">
-            <div class="relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <i class="fas fa-search text-gray-400"></i>
-              </div>
+      <div class="modern-card-body">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+          
+          <!-- Modern Search Form -->
+          <form method="get" action="/admin/products" class="flex-1 w-full max-w-2xl">
+            <div class="modern-search-wrapper mb-4">
+              <i class="fas fa-search search-icon"></i>
               <input
                 type="text"
                 name="search"
-                placeholder="Search products by name, category..."
+                placeholder="Search by product name, category, SKU..."
                 value="<%= searchQuery %>"
-                class="w-full pl-10 pr-4 py-2 sm:py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-800"
+                class="modern-search-input"
               />
             </div>
-            <div class="flex gap-2 mt-3">
-              <button type="submit" class="bg-indigo-600 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
-                <i class="fas fa-search mr-2"></i>Search
+            <div class="flex gap-3">
+              <button type="submit" class="btn-action btn-primary">
+                <i class="fas fa-search"></i>
+                Search Products
               </button>
               <% if (searchQuery) { %>
-                <a href="/admin/products" class="bg-gray-500 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-gray-600 transition font-medium">
-                  <i class="fas fa-times mr-2"></i>Clear
+                <a href="/admin/products" class="btn-action btn-view">
+                  <i class="fas fa-times"></i>
+                  Clear Search
                 </a>
               <% } %>
             </div>
@@ -167,292 +737,379 @@
 
           <!-- Action Buttons -->
           <div class="flex gap-3">
-            <button onclick="exportProducts()" class="bg-gray-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-gray-700 transition font-medium">
-              <i class="fas fa-download mr-2"></i>Export
+            <button onclick="exportProducts()" class="btn-action btn-export">
+              <i class="fas fa-download"></i>
+              Export
             </button>
-            <a href="/admin/addProduct" class="bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-blue-500 transition font-medium">
-              <i class="fas fa-plus mr-2"></i>Add Product
+            <a href="/admin/addProduct" class="btn-action btn-success">
+              <i class="fas fa-plus"></i>
+              Add Product
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Products Table -->
-    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-      <div class="bg-gray-50 px-4 sm:px-6 py-4 border-b border-gray-200">
-        <h2 class="text-base sm:text-lg font-semibold text-slate-700 flex items-center">
-          <i class="fas fa-list mr-2 sm:mr-3 text-green-500"></i>Product Inventory
-        </h2>
+    <!-- Enhanced Products Table/Cards -->
+    <div class="modern-card fade-in-up" style="animation-delay: 0.3s;">
+      <div class="modern-card-header">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-white flex items-center gap-3">
+            <i class="fas fa-warehouse"></i>
+            Product Inventory
+          </h2>
+          <span class="text-sm text-gray-300">
+            <i class="fas fa-database mr-1"></i>
+            <%= products.length %> product(s)
+          </span>
+        </div>
       </div>
-
-      <!-- Desktop Table -->
-      <div class="desktop-table overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
+      
+      <!-- Enhanced Desktop Table -->
+      <div class="desktop-table overflow-x-auto custom-scrollbar">
+        <table class="product-table">
+          <thead>
             <tr>
-              <th class="px-4 sm:px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                Product
+              <th>
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-image text-blue-500"></i>
+                  Product
+                </div>
               </th>
-              <th class="px-4 sm:px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                Category
+              <th>
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-folder text-purple-500"></i>
+                  Category
+                </div>
               </th>
-              <th class="px-4 sm:px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                Pricing
+              <th>
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-rupee-sign text-green-500"></i>
+                  Pricing
+                </div>
               </th>
-              <th class="px-4 sm:px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                Stock
+              <th>
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-boxes text-amber-500"></i>
+                  Stock
+                </div>
               </th>
-              <th class="px-4 sm:px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                Offer Details
+              <th>
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-percent text-pink-500"></i>
+                  Offer Details
+                </div>
               </th>
-              <th class="px-4 sm:px-6 py-4 text-center text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                Status
+              <th class="text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <i class="fas fa-signal text-gray-500"></i>
+                  Status
+                </div>
               </th>
-              <th class="px-4 sm:px-6 py-4 text-center text-xs sm:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                Actions
+              <th class="text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <i class="fas fa-tools text-gray-500"></i>
+                  Actions
+                </div>
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-200 bg-white">
-            <% products.forEach((product) => { %>
-              <% const quantity = product.variants.reduce((acc, v) => acc + v.quantity, 0); %>
-              <% const productId = product._id.toString(); %>
-              <% const activeOffers = offersByProduct[productId] ? offersByProduct[productId] : []; %>
-              <% const activeOffer = activeOffers.length > 0 ? activeOffers[0] : null; %>
-              <tr class="table-row transition-all duration-200">
-                <td class="px-4 sm:px-6 py-4 product-column">
-                  <div class="flex items-center">
-                    <div class="flex-shrink-0 h-12 w-12">
+          <tbody>
+            <% if (products.length === 0) { %>
+              <tr>
+                <td colspan="7" class="py-0">
+                  <div class="empty-state">
+                    <div class="empty-state-icon">
+                      <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">No Products Found</h3>
+                    <p class="text-gray-600 mb-4">
+                      <% if (searchQuery) { %>
+                        No results match your search "<%= searchQuery %>". Try different keywords.
+                      <% } else { %>
+                        Your product inventory is empty. Start by adding your first product.
+                      <% } %>
+                    </p>
+                    <a href="/admin/addProduct" class="btn-action btn-success">
+                      <i class="fas fa-plus"></i>
+                      Add First Product
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            <% } else { %>
+              <% products.forEach((product) => { %>
+                <% const quantity = product.variants.reduce((acc, v) => acc + v.quantity, 0); %>
+                <% const productId = product._id.toString(); %>
+                <% const activeOffers = offersByProduct[productId] ? offersByProduct[productId] : []; %>
+                <% const activeOffer = activeOffers.length > 0 ? activeOffers[0] : null; %>
+                <tr class="slide-in-right">
+                  <td>
+                    <div class="flex items-center gap-4">
                       <% if (product.images && product.images.length > 0) { %>
-                        <img class="h-12 w-12 rounded-lg object-cover border-2 border-gray-200"
+                        <img class="product-image"
                              src="/uploads/product-images/<%= product.images[0] %>"
                              alt="<%= product.productName %>">
                       <% } else { %>
-                        <div class="h-12 w-12 rounded-lg bg-gray-100 flex items-center justify-center border-2 border-gray-200">
-                          <i class="fas fa-image text-gray-400"></i>
+                        <div class="product-image-placeholder">
+                          <i class="fas fa-image text-gray-400 text-xl"></i>
                         </div>
                       <% } %>
-                    </div>
-                    <div class="ml-4">
-                      <div class="text-sm font-semibold text-slate-800 product-name"><%= product.productName %></div>
-                      <div class="text-xs sm:text-sm text-gray-500"><%= product.variants.length %> variant<%= product.variants.length > 1 ? 's' : '' %></div>
-                    </div>
-                  </div>
-                </td>
-                <td class="px-4 sm:px-6 py-4">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
-                    <%= product.category.name %>
-                  </span>
-                </td>
-                <td class="px-4 sm:px-6 py-4">
-                  <div class="text-sm text-slate-800">
-                    <div class="font-semibold">Regular: ₹<%= product.variants[0].regularPrice %></div>
-                    <div>Sale: ₹<%= product.variants[0].salePrice %></div>
-                  </div>
-                </td>
-                <td class="px-4 sm:px-6 py-4">
-                  <div class="flex items-center">
-                    <span class="text-sm font-medium text-slate-800"><%= quantity %></span>
-                    <% if (quantity < 10) { %>
-                      <span class="ml-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 border border-red-200">
-                        Low
-                      </span>
-                    <% } else if (quantity < 50) { %>
-                      <span class="ml-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700 border border-amber-200">
-                        Medium
-                      </span>
-                    <% } else { %>
-                      <span class="ml-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 border border-green-200">
-                        Good
-                      </span>
-                    <% } %>
-                  </div>
-                </td>
-                <td class="px-4 sm:px-6 py-4 offer-details-column">
-                  <% if (activeOffer) { %>
-                    <div class="text-sm text-slate-800">
-                      <div><span class="font-semibold">Offer:</span> <%= activeOffer.offerName %></div>
                       <div>
-                        <span class="font-semibold">Status:</span>
-                        <span class="inline-block px-3 py-1 text-xs font-medium rounded-full 
-                          <%= activeOffer.isListed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' %>">
-                          <%= activeOffer.isListed ? 'Listed' : 'Unlisted' %>
-                        </span>
+                        <div class="font-bold text-slate-800 mb-1"><%= product.productName %></div>
+                        <div class="text-xs text-gray-500 flex items-center gap-1">
+                          <i class="fas fa-layer-group"></i>
+                          <%= product.variants.length %> variant<%= product.variants.length > 1 ? 's' : '' %>
+                        </div>
                       </div>
-                      <div>
-                        <span class="font-semibold">Date:</span>
-                        <span class="text-xs text-gray-600">
+                    </div>
+                  </td>
+                  <td>
+                    <span class="modern-badge badge-category">
+                      <i class="fas fa-tag"></i>
+                      <%= product.category.name %>
+                    </span>
+                  </td>
+                  <td>
+                    <div class="space-y-1">
+                      <div class="font-semibold text-slate-800">₹<%= product.variants[0].regularPrice.toLocaleString('en-IN') %></div>
+                      <div class="text-green-600 font-medium">₹<%= product.variants[0].salePrice.toLocaleString('en-IN') %></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-bold text-slate-800"><%= quantity %></span>
+                      <% if (quantity < 10) { %>
+                        <span class="modern-badge badge-stock-low">
+                          <i class="fas fa-exclamation-circle"></i>
+                          Low
+                        </span>
+                      <% } else if (quantity < 50) { %>
+                        <span class="modern-badge badge-stock-medium">
+                          <i class="fas fa-info-circle"></i>
+                          Medium
+                        </span>
+                      <% } else { %>
+                        <span class="modern-badge badge-stock-good">
+                          <i class="fas fa-check-circle"></i>
+                          Good
+                        </span>
+                      <% } %>
+                    </div>
+                  </td>
+                  <td>
+                    <% if (activeOffer) { %>
+                      <div class="offer-details space-y-1">
+                        <div>
+                          <span class="offer-label">Name:</span>
+                          <span class="offer-value"><%= activeOffer.offerName %></span>
+                        </div>
+                        <div>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                          <i class="fas fa-calendar-alt"></i>
                           <%= new Date(activeOffer.startDate).toLocaleDateString() %> - 
                           <%= new Date(activeOffer.endDate).toLocaleDateString() %>
-                        </span>
+                        </div>
                       </div>
+                    <% } else { %>
+                      <span class="text-gray-500 italic text-sm">No Active Offer</span>
+                    <% } %>
+                  </td>
+                  <td class="text-center">
+                    <% if (!product.isBlocked) { %>
+                      <button onclick="toggleProductBlock('<%= product._id %>', true, this)"
+                              class="modern-badge badge-active cursor-pointer">
+                        <i class="fas fa-check-circle"></i>
+                        Active
+                      </button>
+                    <% } else { %>
+                      <button onclick="toggleProductBlock('<%= product._id %>', false, this)"
+                              class="modern-badge badge-blocked cursor-pointer">
+                        <i class="fas fa-ban"></i>
+                        Blocked
+                      </button>
+                    <% } %>
+                  </td>
+                  <td class="text-center">
+                    <div class="flex justify-center gap-2">
+                      <a href="/admin/editProduct?id=<%= product._id %>"
+                         class="btn-action btn-edit">
+                        <i class="fas fa-edit"></i>
+                        Edit
+                      </a>
+                      <button onclick="viewProduct('<%= product._id %>')"
+                              class="btn-action btn-view">
+                        <i class="fas fa-eye"></i>
+                        View
+                      </button>
                     </div>
-                  <% } else { %>
-                    <span class="text-gray-500 italic">No Active Offer</span>
-                  <% } %>
-                </td>
-                <td class="px-4 sm:px-6 py-4 text-center">
-                  <% if (!product.isBlocked) { %>
-                    <button onclick="toggleProductBlock('<%= product._id %>', true, this)"
-                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 hover:bg-green-200 transition border border-green-200">
-                      Active
-                    </button>
-                  <% } else { %>
-                    <button onclick="toggleProductBlock('<%= product._id %>', false, this)"
-                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 hover:bg-red-200 transition border border-red-200">
-                      Blocked
-                    </button>
-                  <% } %>
-                </td>
-                <td class="px-4 sm:px-6 py-4 text-center">
-                  <div class="flex justify-center space-x-2">
-                    <a href="/admin/editProduct?id=<%= product._id %>"
-                       class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-blue-600 text-white hover:bg-blue-700 transition">
-                      Edit
-                    </a>
-                    <button onclick="viewProduct('<%= product._id %>')"
-                            class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-gray-600 text-white hover:bg-gray-700 transition">
-                      View
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            <% }) %>
-            <% if (products.length === 0) { %>
-              <tr>
-                <td class="px-4 sm:px-6 py-4 text-center text-gray-500" colspan="7">No products found.</td>
-              </tr>
+                  </td>
+                </tr>
+              <% }) %>
             <% } %>
           </tbody>
         </table>
       </div>
 
-      <!-- Mobile Cards -->
+      <!-- Enhanced Mobile Cards -->
       <div class="mobile-card p-4 space-y-4">
-        <% products.forEach((product) => { %>
-          <% const quantity = product.variants.reduce((acc, v) => acc + v.quantity, 0); %>
-          <% const productId = product._id.toString(); %>
-          <% const activeOffers = offersByProduct[productId] ? offersByProduct[productId] : []; %>
-          <% const activeOffer = activeOffers.length > 0 ? activeOffers[0] : null; %>
-          <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
-            <div class="flex items-start space-x-4">
-              <div class="flex-shrink-0">
+        <% if (products.length === 0) { %>
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">No Products Found</h3>
+            <p class="text-gray-600 mb-4">
+              <% if (searchQuery) { %>
+                No results match your search "<%= searchQuery %>".
+              <% } else { %>
+                Your inventory is empty. Add your first product.
+              <% } %>
+            </p>
+            <a href="/admin/addProduct" class="btn-action btn-success">
+              <i class="fas fa-plus"></i>
+              Add Product
+            </a>
+          </div>
+        <% } else { %>
+          <% products.forEach((product) => { %>
+            <% const quantity = product.variants.reduce((acc, v) => acc + v.quantity, 0); %>
+            <% const productId = product._id.toString(); %>
+            <% const activeOffers = offersByProduct[productId] ? offersByProduct[productId] : []; %>
+            <% const activeOffer = activeOffers.length > 0 ? activeOffers[0] : null; %>
+            <div class="mobile-product-card">
+              <div class="flex items-start gap-4">
                 <% if (product.images && product.images.length > 0) { %>
-                  <img class="h-16 w-16 rounded-lg object-cover border-2 border-gray-200"
+                  <img class="product-image flex-shrink-0"
                        src="/uploads/product-images/<%= product.images[0] %>"
                        alt="<%= product.productName %>">
                 <% } else { %>
-                  <div class="h-16 w-16 rounded-lg bg-gray-100 flex items-center justify-center border-2 border-gray-200">
+                  <div class="product-image-placeholder flex-shrink-0">
                     <i class="fas fa-image text-gray-400"></i>
                   </div>
                 <% } %>
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-start justify-between">
-                  <div>
-                    <h3 class="text-sm font-semibold text-slate-800 truncate"><%= product.productName %></h3>
-                    <p class="text-xs text-gray-500"><%= product.category.name %></p>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="flex-1">
+                      <h3 class="font-bold text-slate-800 mb-1"><%= product.productName %></h3>
+                      <p class="text-xs text-gray-500">
+                        <span class="modern-badge badge-category text-xs">
+                          <%= product.category.name %>
+                        </span>
+                      </p>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <% if (!product.isBlocked) { %>
+                        <span class="modern-badge badge-active text-xs">
+                          <i class="fas fa-check-circle"></i>
+                          Active
+                        </span>
+                      <% } else { %>
+                        <span class="modern-badge badge-blocked text-xs">
+                          <i class="fas fa-ban"></i>
+                          Blocked
+                        </span>
+                      <% } %>
+                    </div>
                   </div>
-                  <div>
-                    <% if (!product.isBlocked) { %>
-                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 border border-green-200">
-                        Active
-                      </span>
+                  
+                  <div class="space-y-2 mb-3">
+                    <p class="text-sm">
+                      <span class="font-semibold text-slate-800">Regular: ₹<%= product.variants[0].regularPrice.toLocaleString('en-IN') %></span>
+                      <span class="font-semibold text-green-600 ml-2">Sale: ₹<%= product.variants[0].salePrice.toLocaleString('en-IN') %></span>
+                    </p>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-semibold text-gray-700">Stock: <%= quantity %></span>
+                      <% if (quantity < 10) { %>
+                        <span class="modern-badge badge-stock-low text-xs">Low</span>
+                      <% } else if (quantity < 50) { %>
+                        <span class="modern-badge badge-stock-medium text-xs">Medium</span>
+                      <% } else { %>
+                        <span class="modern-badge badge-stock-good text-xs">Good</span>
+                      <% } %>
+                    </div>
+                    <% if (activeOffer) { %>
+                      <div class="text-sm">
+                        <p class="font-semibold text-gray-700">Offer: <%= activeOffer.offerName %></p>
+                        <span class="modern-badge <%= activeOffer.isListed ? 'badge-offer-active' : 'badge-offer-inactive' %> text-xs">
+                          <%= activeOffer.isListed ? 'Listed' : 'Unlisted' %>
+                        </span>
+                      </div>
                     <% } else { %>
-                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 border border-red-200">
-                        Blocked
-                      </span>
+                      <p class="text-sm text-gray-500 italic">No active offer</p>
                     <% } %>
                   </div>
-                </div>
-                <div class="mt-2">
-                  <p class="text-sm text-slate-800">
-                    <span class="font-semibold">Regular: ₹<%= product.variants[0].regularPrice %></span>
-                    <span class="font-semibold ml-2">Sale: ₹<%= product.variants[0].salePrice %></span>
-                  </p>
-                  <p class="text-sm text-gray-500">Stock: <%= quantity %></p>
-                  <p class="text-sm text-gray-500">
-                    <% if (activeOffer) { %>
-                      Offer: <%= activeOffer.offerName %>
-                    <% } else { %>
-                      Offer: <span class="italic text-gray-500">None</span>
-                    <% } %>
-                  </p>
-                  <p class="text-sm text-gray-500">
-                    <% if (activeOffer) { %>
-                      Offer Status: 
-                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium 
-                        <%= activeOffer.isListed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' %>">
-                        <%= activeOffer.isListed ? 'Listed' : 'Unlisted' %>
-                      </span>
-                    <% } else { %>
-                      Offer Status: <span class="italic text-gray-500">-</span>
-                    <% } %>
-                  </p>
-                  <p class="text-sm text-gray-500">
-                    <% if (activeOffer) { %>
-                      Offer Date: <%= new Date(activeOffer.startDate).toLocaleDateString() %> - <%= new Date(activeOffer.endDate).toLocaleDateString() %>
-                    <% } else { %>
-                      Offer Date: <span class="italic text-gray-500">-</span>
-                    <% } %>
-                  </p>
-                </div>
-                <div class="mt-3 flex justify-between">
-                  <div class="flex space-x-2">
+                <div class="flex flex-wrap md:flex-nowrap justify-between items-center gap-3 md:gap-4">
+                  <!-- Left group: Edit + View -->
+                  <div class="flex flex-wrap gap-2 md:gap-3">
                     <a href="/admin/editProduct?id=<%= product._id %>"
-                       class="text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">
+                      class="flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-md px-3 py-1.5 text-xs font-medium transition">
+                      <i class="fas fa-edit"></i>
                       Edit
                     </a>
+
                     <button onclick="viewProduct('<%= product._id %>')"
-                            class="text-xs bg-gray-600 text-white px-2 py-1 rounded hover:bg-gray-700">
+                            class="flex items-center gap-1.5 bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200 rounded-md px-3 py-1.5 text-xs font-medium transition">
+                      <i class="fas fa-eye"></i>
                       View
                     </button>
                   </div>
-                  <div>
+
+                  <!-- Right group: Block / Unblock -->
+                  <div class="flex-shrink-0">
                     <% if (!product.isBlocked) { %>
                       <button onclick="toggleProductBlock('<%= product._id %>', true, this)"
-                              class="text-xs bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
+                              class="flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-md px-3 py-1.5 text-xs font-medium transition">
+                        <i class="fas fa-ban"></i>
                         Block
                       </button>
                     <% } else { %>
                       <button onclick="toggleProductBlock('<%= product._id %>', false, this)"
-                              class="text-xs bg-green-600 text-white px-2 py-1 rounded hover:bg-green-700">
+                              class="flex items-center gap-1.5 bg-green-50 hover:bg-green-100 text-green-600 border border-green-200 rounded-md px-3 py-1.5 text-xs font-medium transition">
+                        <i class="fas fa-unlock"></i>
                         Unblock
                       </button>
                     <% } %>
                   </div>
                 </div>
+                </div>
               </div>
             </div>
-          </div>
-        <% }) %>
-        <% if (products.length === 0) { %>
-          <div class="p-4 text-center text-gray-500">No products found.</div>
+          <% }) %>
         <% } %>
       </div>
     </div>
 
-    <!-- Pagination -->
+    <!-- Enhanced Pagination -->
     <% if (totalPages > 1) { %>
-      <div class="flex justify-center mt-8">
-        <ul class="flex gap-3">
-          <% for (let i = 1; i <= totalPages; i++) { %>
-            <li>
-              <a href="?page=<%= i %>&search=<%= searchQuery %>"
-                class="px-4 py-2 rounded-lg text-sm font-semibold border transition
-                <%= i === currentPage 
-                  ? 'bg-indigo-600 text-white border-indigo-600' 
-                  : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50' %>">
-                <%= i %>
-              </a>
-            </li>
+      <div class="flex justify-center mt-10 fade-in-up" style="animation-delay: 0.4s;">
+        <nav class="flex items-center gap-2">
+          <% if (currentPage > 1) { %>
+            <a href="?page=<%= currentPage - 1 %>&search=<%= searchQuery %>" 
+               class="pagination-btn">
+              <i class="fas fa-chevron-left"></i>
+            </a>
           <% } %>
-        </ul>
+          
+          <% for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) { %>
+            <a href="?page=<%= i %>&search=<%= searchQuery %>"
+               class="pagination-btn <%= i === currentPage ? 'active' : '' %>">
+              <%= i %>
+            </a>
+          <% } %>
+          
+          <% if (currentPage < totalPages) { %>
+            <a href="?page=<%= currentPage + 1 %>&search=<%= searchQuery %>" 
+               class="pagination-btn">
+              <i class="fas fa-chevron-right"></i>
+            </a>
+          <% } %>
+        </nav>
       </div>
     <% } %>
+
   </div>
-</div>
 </div>
 
 <script>
@@ -460,15 +1117,39 @@ function toggleProductBlock(productId, block, button) {
   const action = block ? "block" : "unblock";
   Swal.fire({
     title: `${action.charAt(0).toUpperCase() + action.slice(1)} Product?`,
-    text: `Are you sure you want to ${action} this product?`,
+    html: `Are you sure you want to <strong>${action}</strong> this product?<br><small class="text-gray-500">This action will ${block ? 'hide' : 'show'} the product from your store.</small>`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: block ? '#ef4444' : '#10b981',
     cancelButtonColor: '#6b7280',
-    confirmButtonText: `Yes, ${action}`,
-    cancelButtonText: 'Cancel'
+    confirmButtonText: `<i class="fas fa-${block ? 'ban' : 'check'} mr-2"></i>Yes, ${action} product`,
+    cancelButtonText: '<i class="fas fa-times mr-2"></i>Cancel',
+    reverseButtons: true,
+    customClass: {
+      popup: 'rounded-2xl shadow-2xl',
+      title: 'text-gray-800 font-bold text-xl',
+      htmlContainer: 'text-gray-600',
+      confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200',
+      cancelButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+    },
+    buttonsStyling: false
   }).then((result) => {
     if (result.isConfirmed) {
+      Swal.fire({
+        title: `${action.charAt(0).toUpperCase() + action.slice(1)}ing Product...`,
+        html: 'Please wait while we update the product status.',
+        icon: 'info',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showConfirmButton: false,
+        customClass: {
+          popup: 'rounded-2xl shadow-2xl'
+        },
+        didOpen: () => {
+          Swal.showLoading();
+        }
+      });
+
       fetch('/admin/product-block', {
         method: 'POST',
         headers: {
@@ -480,10 +1161,19 @@ function toggleProductBlock(productId, block, button) {
       .then(data => {
         if (data.success) {
           Swal.fire({
-            title: `Product ${block ? 'blocked' : 'unblocked'} successfully`,
+            title: 'Success!',
+            html: `Product has been <strong>${block ? 'blocked' : 'unblocked'}</strong> successfully.`,
             icon: 'success',
             confirmButtonColor: '#10b981',
-            timer: 2000,
+            confirmButtonText: '<i class="fas fa-check mr-2"></i>Great!',
+            customClass: {
+              popup: 'rounded-2xl shadow-2xl',
+              title: 'text-gray-800 font-bold',
+              htmlContainer: 'text-gray-600',
+              confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+            },
+            buttonsStyling: false,
+            timer: 2500,
             timerProgressBar: true
           }).then(() => {
             const activeCountElement = document.getElementById('activeProductCount');
@@ -495,38 +1185,68 @@ function toggleProductBlock(productId, block, button) {
                 activeCountElement.textContent = currentCount + 1;
               }
             }
-            const row = button.closest("tr") || button.closest(".bg-gray-50");
-            const statusCell = row.querySelector(".px-4.sm\\:px-6.py-4.text-center") || row.querySelector(".flex.items-start.justify-between .inline-flex");
-            const toggleBtn = button;
 
-            if (block) {
-              statusCell.innerHTML = `<button onclick="toggleProductBlock('${productId}', false, this)" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 hover:bg-red-200 transition border border-red-200">Blocked</button>`;
-              toggleBtn.textContent = "Unblock";
-              toggleBtn.className = "text-xs bg-green-600 text-white px-2 py-1 rounded hover:bg-green-700";
-              toggleBtn.setAttribute("onclick", `toggleProductBlock('${productId}', false, this)`);
-            } else {
-              statusCell.innerHTML = `<button onclick="toggleProductBlock('${productId}', true, this)" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 hover:bg-green-200 transition border border-green-200">Active</button>`;
-              toggleBtn.textContent = "Block";
-              toggleBtn.className = "text-xs bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700";
-              toggleBtn.setAttribute("onclick", `toggleProductBlock('${productId}', true, this)`);
+            const row = button.closest("tr") || button.closest(".mobile-product-card");
+            if (row) {
+              const statusBadge = row.querySelector(".modern-badge.badge-active, .modern-badge.badge-blocked");
+              
+              if (block) {
+                if (statusBadge) {
+                  statusBadge.className = "modern-badge badge-blocked cursor-pointer";
+                  statusBadge.innerHTML = '<i class="fas fa-ban"></i>Blocked';
+                  statusBadge.setAttribute("onclick", `toggleProductBlock('${productId}', false, this)`);
+                }
+                
+                const actionBtn = row.querySelector('.btn-danger, .btn-success');
+                if (actionBtn) {
+                  actionBtn.className = "btn-action btn-success text-xs";
+                  actionBtn.innerHTML = '<i class="fas fa-unlock"></i>Unblock';
+                  actionBtn.setAttribute("onclick", `toggleProductBlock('${productId}', false, this)`);
+                }
+              } else {
+                if (statusBadge) {
+                  statusBadge.className = "modern-badge badge-active cursor-pointer";
+                  statusBadge.innerHTML = '<i class="fas fa-check-circle"></i>Active';
+                  statusBadge.setAttribute("onclick", `toggleProductBlock('${productId}', true, this)`);
+                }
+                
+                const actionBtn = row.querySelector('.btn-success, .btn-danger');
+                if (actionBtn) {
+                  actionBtn.className = "btn-action btn-danger text-xs";
+                  actionBtn.innerHTML = '<i class="fas fa-ban"></i>Block';
+                  actionBtn.setAttribute("onclick", `toggleProductBlock('${productId}', true, this)`);
+                }
+              }
             }
           });
         } else {
           Swal.fire({
-            title: 'Error',
-            text: 'Failed to update product status',
+            title: 'Error!',
+            text: data.message || 'Failed to update product status',
             icon: 'error',
-            confirmButtonColor: '#ef4444'
+            confirmButtonColor: '#ef4444',
+            confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+            customClass: {
+              popup: 'rounded-2xl shadow-2xl',
+              confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+            },
+            buttonsStyling: false
           });
         }
       })
       .catch(err => {
         console.error(err);
         Swal.fire({
-          title: 'Error',
-          text: 'Something went wrong',
+          title: 'Error!',
+          text: 'Something went wrong. Please try again.',
           icon: 'error',
-          confirmButtonColor: '#ef4444'
+          confirmButtonColor: '#ef4444',
+          confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+          customClass: {
+            popup: 'rounded-2xl shadow-2xl',
+            confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+          },
+          buttonsStyling: false
         });
       });
     }
@@ -538,7 +1258,14 @@ function viewProduct(productId) {
     title: 'Product Details',
     text: 'This feature will show detailed product information.',
     icon: 'info',
-    confirmButtonColor: '#3b82f6'
+    confirmButtonColor: '#3b82f6',
+    confirmButtonText: '<i class="fas fa-check mr-2"></i>OK',
+    customClass: {
+      popup: 'rounded-2xl shadow-2xl',
+      title: 'text-gray-800 font-bold',
+      confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+    },
+    buttonsStyling: false
   });
 }
 
@@ -550,7 +1277,15 @@ function exportProducts() {
     showCancelButton: true,
     confirmButtonColor: '#10b981',
     cancelButtonColor: '#6b7280',
-    confirmButtonText: 'Export CSV'
+    confirmButtonText: '<i class="fas fa-file-csv mr-2"></i>Export CSV',
+    cancelButtonText: '<i class="fas fa-times mr-2"></i>Cancel',
+    customClass: {
+      popup: 'rounded-2xl shadow-2xl',
+      title: 'text-gray-800 font-bold',
+      confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200',
+      cancelButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+    },
+    buttonsStyling: false
   }).then((result) => {
     if (result.isConfirmed) {
       Swal.fire({
@@ -558,6 +1293,10 @@ function exportProducts() {
         text: 'Please wait while we prepare your export file.',
         icon: 'info',
         showConfirmButton: false,
+        allowOutsideClick: false,
+        customClass: {
+          popup: 'rounded-2xl shadow-2xl'
+        },
         didOpen: () => {
           Swal.showLoading();
           setTimeout(() => {
@@ -565,7 +1304,13 @@ function exportProducts() {
               title: 'Export Complete!',
               text: 'Your products have been exported successfully.',
               icon: 'success',
-              confirmButtonColor: '#10b981'
+              confirmButtonColor: '#10b981',
+              confirmButtonText: '<i class="fas fa-check mr-2"></i>Great!',
+              customClass: {
+                popup: 'rounded-2xl shadow-2xl',
+                confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-200'
+              },
+              buttonsStyling: false
             });
           }, 2000);
         }

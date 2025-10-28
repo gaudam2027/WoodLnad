@@ -1,0 +1,596 @@
+<%- include('../partials/admin/header', { title: 'Admin Panel - Profile' }) %>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  /* ====================
+     BASE ADMIN STYLES
+     ==================== */
+  
+  .bg-admin-gradient {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  }
+
+  .bg-header-gradient {
+    background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #4b5563 100%);
+  }
+
+  /* ====================
+     SWAL CUSTOMIZATION
+     ==================== */
+  
+  .swal2-popup {
+    border-radius: 1rem !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  .swal2-title {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #1e293b 0%, #374151 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ====================
+     MODERN CARD STYLES
+     ==================== */
+  
+  .modern-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  
+  .modern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.18);
+  }
+
+  .modern-card-body {
+    padding: 2rem;
+  }
+
+  /* ====================
+     PROFILE AVATAR WITH EDIT ICON
+     ==================== */
+  
+  .profile-avatar-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+  }
+
+  .profile-avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ffffff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .profile-avatar-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4.5rem;
+    font-weight: 700;
+    border: 5px solid #ffffff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .profile-avatar-wrapper:hover .profile-avatar,
+  .profile-avatar-wrapper:hover .profile-avatar-placeholder {
+    transform: scale(1.05);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  }
+
+  .profile-edit-icon {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
+    transition: all 0.3s ease;
+    border: 4px solid #ffffff;
+  }
+
+  .profile-edit-icon:hover {
+    transform: scale(1.15) rotate(15deg);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.6);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  }
+
+  .profile-edit-icon i {
+    font-size: 1.25rem;
+  }
+
+  /* ====================
+     PROFILE INFO SECTIONS
+     ==================== */
+  
+  .info-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .info-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border: 2px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .info-card:hover {
+    border-color: #6366f1;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+    transform: translateX(4px);
+  }
+
+  .info-card:hover::before {
+    opacity: 1;
+  }
+
+  .info-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-label i {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    color: #6366f1;
+    font-size: 1rem;
+  }
+
+  .info-value {
+    color: #1e293b;
+    font-size: 1.125rem;
+    font-weight: 600;
+    word-break: break-word;
+    padding-left: 2.75rem;
+  }
+
+  /* ====================
+     STATS BADGE
+     ==================== */
+  
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-size: 0.938rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+    color: #7c3aed;
+    border: 2px solid #c084fc;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+  }
+
+  .stat-badge i {
+    font-size: 1.125rem;
+  }
+
+  /* ====================
+     ANIMATIONS
+     ==================== */
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-in-left {
+    animation: slideInLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ====================
+     RESPONSIVE DESIGN
+     ==================== */
+  
+  @media (max-width: 480px) {
+    .profile-avatar-wrapper {
+      width: 140px;
+      height: 140px;
+    }
+
+    .profile-avatar,
+    .profile-avatar-placeholder {
+      width: 140px;
+      height: 140px;
+      font-size: 3.5rem;
+      border-width: 4px;
+    }
+
+    .profile-edit-icon {
+      width: 40px;
+      height: 40px;
+      bottom: 5px;
+      right: 5px;
+      border-width: 3px;
+    }
+
+    .profile-edit-icon i {
+      font-size: 1rem;
+    }
+
+    .modern-card-body {
+      padding: 1.25rem;
+    }
+
+    .info-card {
+      padding: 1rem;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+    }
+
+    .info-value {
+      font-size: 0.938rem;
+      padding-left: 2.5rem;
+    }
+
+    .stat-badge {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.813rem;
+    }
+  }
+
+  @media (min-width: 481px) and (max-width: 768px) {
+    .profile-avatar-wrapper {
+      width: 160px;
+      height: 160px;
+    }
+
+    .profile-avatar,
+    .profile-avatar-placeholder {
+      width: 160px;
+      height: 160px;
+      font-size: 4rem;
+    }
+
+    .modern-card-body {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-header-icon {
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+    }
+
+    .page-header-icon i {
+      font-size: 1.25rem !important;
+    }
+
+    .page-title {
+      font-size: 1.75rem !important;
+    }
+
+    .page-subtitle {
+      font-size: 0.875rem !important;
+    }
+  }
+
+  /* ====================
+     CUSTOM SCROLLBAR
+     ==================== */
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  }
+
+  /* ====================
+     JOINED DATE SECTION
+     ==================== */
+  
+  .joined-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e5e7eb;
+  }
+
+  .joined-section i {
+    color: #6366f1;
+    font-size: 1rem;
+  }
+
+  .joined-section span {
+    color: #64748b;
+    font-size: 0.938rem;
+    font-weight: 500;
+  }
+</style>
+
+<div class="pt-24 min-h-screen bg-admin-gradient px-4 md:px-6 lg:px-8 pb-12 custom-scrollbar">
+  <div class="max-w-4xl mx-auto">
+    
+    <!-- Enhanced Page Header -->
+    <div class="mb-8 md:mb-10 fade-in-up">
+      <div class="flex items-center gap-3 md:gap-4 mb-2 md:mb-3">
+        <div class="page-header-icon w-12 h-12 md:w-14 md:h-14 rounded-xl bg-header-gradient flex items-center justify-center shadow-lg">
+          <i class="fas fa-user-shield text-xl md:text-2xl text-white"></i>
+        </div>
+        <div>
+          <h1 class="page-title text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800">Admin Profile</h1>
+          <p class="page-subtitle text-gray-600 text-sm md:text-base lg:text-lg mt-1">View and manage your administrative account</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Profile Card -->
+    <div class="modern-card fade-in-up" style="animation-delay: 0.1s;">
+      <div class="modern-card-body">
+        
+        <!-- Profile Avatar Section -->
+        <div class="text-center mb-8">
+          <div class="profile-avatar-wrapper mb-6">
+            <% if (admin.profileImage) { %>
+              <img src="<%= admin.profileImage %>" alt="<%= admin.name %>" class="profile-avatar" id="profileImage">
+            <% } else { %>
+              <div class="profile-avatar-placeholder" id="profilePlaceholder">
+                <%= admin.name.charAt(0).toUpperCase() %>
+              </div>
+            <% } %>
+            <div class="profile-edit-icon" onclick="document.getElementById('profileImageInput').click()">
+              <i class="fas fa-camera"></i>
+            </div>
+            <input type="file" id="profileImageInput" accept="image/*" style="display: none;" onchange="handleProfileImageUpload(event)">
+          </div>
+
+          <!-- Admin Name & Role -->
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3"><%= admin.name %></h2>
+          <div class="stat-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>System Administrator</span>
+          </div>
+
+          <!-- Joined Date -->
+          <div class="joined-section">
+            <i class="fas fa-calendar-check"></i>
+            <span>Member since <%= new Date(admin.createdOn).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></span>
+          </div>
+        </div>
+
+        <!-- Information Grid -->
+        <div class="info-grid slide-in-left" style="animation-delay: 0.2s;">
+          <div class="info-card">
+            <div class="info-label">
+              <i class="fas fa-user"></i>
+              <span>Full Name</span>
+            </div>
+            <div class="info-value"><%= admin.name %></div>
+          </div>
+          
+          <div class="info-card">
+            <div class="info-label">
+              <i class="fas fa-envelope"></i>
+              <span>Email Address</span>
+            </div>
+            <div class="info-value"><%= admin.email %></div>
+          </div>
+          
+          <div class="info-card">
+            <div class="info-label">
+              <i class="fas fa-phone"></i>
+              <span>Phone Number</span>
+            </div>
+            <div class="info-value">
+              <% if (admin.phone) { %>
+                <%= admin.phone %>
+              <% } else { %>
+                <span class="text-gray-400 font-normal">Not provided</span>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ====================
+  // PROFILE IMAGE UPLOAD
+  // ====================
+
+  function handleProfileImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Validate file type
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    if (!validTypes.includes(file.type)) {
+      Swal.fire({
+        title: 'Invalid File Type',
+        text: 'Please select a valid image file (JPG, PNG, GIF, or WebP)',
+        icon: 'error',
+        confirmButtonColor: '#ef4444',
+        confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+        customClass: {
+          popup: 'rounded-2xl shadow-2xl',
+          title: 'text-gray-800 font-bold',
+          confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg'
+        },
+        buttonsStyling: false
+      });
+      event.target.value = '';
+      return;
+    }
+
+    // Validate file size (max 5MB)
+    const maxSize = 5 * 1024 * 1024;
+    if (file.size > maxSize) {
+      Swal.fire({
+        title: 'File Too Large',
+        text: 'Image size must not exceed 5MB',
+        icon: 'error',
+        confirmButtonColor: '#ef4444',
+        confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+        customClass: {
+          popup: 'rounded-2xl shadow-2xl',
+          title: 'text-gray-800 font-bold',
+          confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg'
+        },
+        buttonsStyling: false
+      });
+      event.target.value = '';
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('profileImage', file);
+
+    Swal.fire({
+      title: 'Uploading...',
+      html: '<div class="flex flex-col items-center"><div class="animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600 mb-4"></div><p class="text-gray-600 text-lg">Updating your profile picture</p></div>',
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      showConfirmButton: false,
+      customClass: {
+        popup: 'rounded-2xl shadow-2xl',
+      }
+    });
+
+    fetch('/admin/profile/upload-image', {
+      method: 'POST',
+      body: formData
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          Swal.fire({
+            title: 'Success!',
+            html: '<p class="text-gray-600 text-lg">Your profile picture has been updated successfully!</p>',
+            icon: 'success',
+            confirmButtonColor: '#10b981',
+            confirmButtonText: '<i class="fas fa-check mr-2"></i>Great!',
+            customClass: {
+              popup: 'rounded-2xl shadow-2xl',
+              title: 'text-gray-800 font-bold text-2xl',
+              confirmButton: 'rounded-xl px-8 py-3 font-semibold shadow-lg text-base'
+            },
+            buttonsStyling: false,
+            timer: 2500,
+            timerProgressBar: true
+          }).then(() => {
+            location.reload();
+          });
+        } else {
+          throw new Error(data.message || 'Upload failed');
+        }
+      })
+      .catch(error => {
+        Swal.fire({
+          title: 'Upload Failed',
+          text: error.message || 'Failed to upload profile picture',
+          icon: 'error',
+          confirmButtonColor: '#ef4444',
+          confirmButtonText: '<i class="fas fa-times mr-2"></i>OK',
+          customClass: {
+            popup: 'rounded-2xl shadow-2xl',
+            title: 'text-gray-800 font-bold',
+            confirmButton: 'rounded-xl px-6 py-3 font-semibold shadow-lg'
+          },
+          buttonsStyling: false
+        });
+        event.target.value = '';
+      });
+  }
+</script>
+
+<%- include('../partials/admin/footer') %>

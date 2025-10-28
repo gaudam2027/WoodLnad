@@ -37,85 +37,52 @@
     background-color: #e53e3e;
   }
 
-  /* Fixed Mobile Menu Button */
-  #mobileMenuToggle {
-    position: fixed;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 1001;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  }
+  /* REMOVED: Fixed Mobile Menu Button - No longer needed */
 
-  /* Show only on mobile screens */
+  /* Hide header mobile navigation elements completely on mobile */
   @media (max-width: 767px) {
-    #mobileMenuToggle {
-      display: flex !important;
+    /* Target common header slide menu selectors */
+    .header .slide-menu,
+    .header .mobile-menu-slider,
+    .header .hamburger-toggle,
+    .header .mobile-nav-slider,
+    .header .slide-container,
+    .header .mobile-slider,
+    .header-mobile-nav,
+    .header-slider,
+    .mobile-slide-menu,
+    .hamburger-menu,
+    .header-nav-mobile,
+    nav .mobile-menu,
+    nav .slide-toggle,
+    nav .hamburger,
+    .mobile-navigation,
+    .slide-nav,
+    .nav-slider {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    
+    /* Ensure main header stays visible but slide elements are hidden */
+    .header-brand,
+    .header-logo,
+    nav .brand,
+    nav .logo {
+      display: block !important;
+      visibility: visible !important;
+    }
+
+    /* Remove any mobile menu toggle buttons from header */
+    .header .menu-toggle,
+    .header .nav-toggle,
+    nav .menu-btn,
+    nav .toggle-btn {
+      display: none !important;
     }
   }
 
-  #mobileMenuToggle:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: rgba(0, 0, 0, 0.2);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
-    transform: translateY(-50%) scale(1.05);
-  }
-
-  #mobileMenuToggle i {
-    color: #374151;
-    font-size: 1.8rem;
-    transition: all 0.3s ease;
-  }
-
-  /* Fixed Sidebar Overlay */
-  .sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-  }
-
-  .sidebar-overlay.show {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .mobile-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 320px;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out;
-    z-index: 1001;
-    border-radius: 0 20px 20px 0;
-    overflow-y: auto;
-  }
-
-  .mobile-sidebar.open {
-    transform: translateX(0);
-  }
+  /* REMOVED: All mobile sidebar related styles */
 
   /* Profile container and other styles */
   .profile-container {
@@ -367,6 +334,21 @@
     border-radius: 50%;
   }
 
+  /* Mobile-specific layout adjustments since sidebar is removed */
+  @media (max-width: 1023px) {
+    .desktop-sidebar {
+      display: none !important;
+    }
+    
+    .main-content {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    
+
+  }
+
   /* Responsive breakpoints */
   @media (max-width: 768px) {
     .profile-container {
@@ -376,20 +358,6 @@
     .profile-img {
       width: 100px;
       height: 100px;
-    }
-
-    #mobileMenuToggle {
-      left: 15px;
-      width: 50px;
-      height: 50px;
-    }
-
-    #mobileMenuToggle i {
-      font-size: 1.5rem;
-    }
-
-    .mobile-sidebar {
-      width: 280px;
     }
 
     .premium-wallet-card {
@@ -404,42 +372,16 @@
       grid-template-columns: repeat(2, 1fr);
     }
   }
-
-  @media (max-width: 480px) {
-    #mobileMenuToggle {
-      left: 10px;
-      width: 45px;
-      height: 45px;
-    }
-
-    #mobileMenuToggle i {
-      font-size: 1.2rem;
-    }
-
-    .mobile-sidebar {
-      width: 260px;
-    }
-  }
 </style>
 
 <div class="profile-container">
   <div class="container mx-auto px-4 py-6">
     
-    <!-- Fixed Mobile Menu Toggle -->
-    <button id="mobileMenuToggle">
-      <i class="fas fa-chevron-right"></i>
-    </button>
-
-    <!-- Mobile Header -->
-    <div class="block sm:hidden text-center mb-8">
-      <h1 class="text-2xl font-bold text-gray-800 mb-2" style="font-family: 'Raleway', sans-serif;">My Wallet</h1>
-      <p class="text-gray-600">Manage your digital wallet</p>
-    </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
       
-      <!-- Desktop Sidebar - UNCHANGED -->
-      <div class="hidden lg:block">
+      <!-- Desktop Sidebar -->
+      <div class="desktop-sidebar hidden lg:block">
         <div class="glass-card p-6 rounded-2xl sticky top-6">
           <div class="text-center mb-6">
             <img src="<%= user.profileImage || '/images/default-avatar.png' %>" alt="Profile" class="profile-img mx-auto mb-4">
@@ -471,50 +413,10 @@
         </div>
       </div>
 
-      <!-- Fixed Mobile Sidebar Overlay - UNCHANGED -->
-      <div id="sidebarOverlay" class="sidebar-overlay">
-        <div id="mobileSidebar" class="mobile-sidebar">
-          <div class="flex items-center justify-between mb-6 p-6">
-            <h2 class="text-xl font-bold text-gray-800" style="font-family: 'Raleway', sans-serif;">Menu</h2>
-            <button id="closeSidebar" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <i class="fas fa-times text-gray-600 text-xl"></i>
-            </button>
-          </div>
-
-          <div class="text-center mb-6 px-6">
-            <img src="<%= user.profileImage || '/images/default-avatar.png' %>" alt="Profile" class="profile-img mx-auto mb-4">
-            <h3 class="text-lg font-bold text-gray-800 mb-1"><%= user.name %></h3>
-            <p class="text-sm text-gray-600">Member since <%= new Date(user.createdOn).getFullYear() %></p>
-          </div>
-          
-          <nav class="space-y-3 px-6">
-            <a href="/profile" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-user mr-3"></i>Profile
-            </a>
-            <a href="/order" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-shopping-bag mr-3"></i>My Orders
-            </a>
-            <a href="/address" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-map-marker-alt mr-3"></i>Addresses
-            </a>
-            <a href="/wishlist" class="menu-item flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-heart mr-3"></i>Wishlist
-            </a>
-            <a href="/wallet" class="menu-item active flex items-center py-3 px-4 text-gray-700 font-medium">
-              <i class="fas fa-wallet mr-3"></i>Wallet
-            </a>
-          </nav>
-          
-          <div class="px-6 mt-8">
-            <button onclick="logout()" class="w-full bg-gray-800 text-white py-3 px-4 rounded-xl hover:bg-gray-700 transition font-medium flex items-center justify-center">
-              <i class="fas fa-sign-out-alt mr-2"></i>Logout
-            </button>
-          </div>
-        </div>
-      </div>
+      <!-- REMOVED: Fixed Mobile Sidebar Overlay and all related elements -->
 
       <!-- ENHANCED RIGHT SIDE CONTENT -->
-      <div class="lg:col-span-3 space-y-8">
+      <div class="main-content lg:col-span-3 space-y-8">
         
         <!-- Premium Wallet Card -->
         <div class="premium-wallet-card">
@@ -768,12 +670,12 @@
             </div>
           <% } %>
         </div>
+
       </div>
     </div>
   </div>
 </div>
 
-<!-- All Modals remain the same as in your original code -->
 <!-- Transaction History Modal -->
 <div id="transactionHistoryModal" class="fixed inset-0 modal-overlay flex items-center justify-center z-50 hidden p-4">
   <div class="modal-content w-full max-w-2xl relative max-h-[85vh] overflow-hidden">
@@ -1000,7 +902,6 @@
 </div>
 
 <!-- Compact Add Money Modal -->
-<!-- Smaller Add Money Modal -->
 <div id="addMoneyModal" class="fixed inset-0 modal-overlay flex items-center justify-center z-50 hidden p-4">
   <div class="modal-content w-full max-w-xs relative max-h-[85vh] overflow-y-auto">
     <div class="sticky top-0 bg-white bg-opacity-95 backdrop-blur-lg border-b p-4 rounded-t-2xl">
@@ -1095,75 +996,13 @@
   </div>
 </div>
 
-
 <div id="toaster"></div>
 
 <!-- Razorpay -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
-// All your existing JavaScript remains exactly the same
-// Fixed mobile sidebar functionality (Same as Profile Page)
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const mobileSidebar = document.getElementById('mobileSidebar');
-  const closeSidebar = document.getElementById('closeSidebar');
-
-  if (!mobileMenuToggle || !sidebarOverlay || !mobileSidebar || !closeSidebar) {
-    console.warn('Some mobile sidebar elements are missing');
-    return;
-  }
-
-  function openSidebar() {
-    sidebarOverlay.classList.add('show');
-    setTimeout(() => {
-      mobileSidebar.classList.add('open');
-    }, 50);
-  }
-
-  function closeSidebarFunc() {
-    mobileSidebar.classList.remove('open');
-    setTimeout(() => {
-      sidebarOverlay.classList.remove('show');
-    }, 300);
-  }
-
-  mobileMenuToggle.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    openSidebar();
-  });
-
-  closeSidebar.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    closeSidebarFunc();
-  });
-
-  sidebarOverlay.addEventListener('click', function(e) {
-    if (e.target === sidebarOverlay) {
-      closeSidebarFunc();
-    }
-  });
-
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        if (sidebarOverlay.classList.contains('show')) {
-          document.body.style.overflow = 'hidden';
-        } else {
-          document.body.style.overflow = '';
-        }
-      }
-    });
-  });
-
-  observer.observe(sidebarOverlay, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-});
+// REMOVED: All mobile sidebar functionality
 
 // Wallet functionality
 function openTransactionHistoryModal() {

@@ -1,5 +1,200 @@
 <link rel="stylesheet" href="/css/home.css">
 <%- include('../../views/partials/user/header') %>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+/* Product name truncation styles */
+.product-name-truncate {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#searchBtn{
+    padding:0.6rem !important; 
+}
+/* Additional truncation for multi-line support if needed */
+.product-name-multiline-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+/* Enhanced Filter Sidebar Styles */
+.filter-sidebar {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.filter-section {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.filter-section:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.filter-title {
+  color: #374151;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.filter-option {
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.filter-option:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.filter-option input[type="radio"],
+.filter-option input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #3b82f6;
+}
+
+/* Enhanced Color Filter */
+.color-filter-container {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #fafafa;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.color-filter-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.color-filter-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.color-filter-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.color-filter-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.color-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  margin: 0.25rem 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.color-option:hover {
+  background: #f8fafc;
+  border-color: #3b82f6;
+  transform: translateX(4px);
+}
+
+.clear-filters-btn {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.3);
+  width: 100%;
+}
+
+.clear-filters-btn:hover {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(107, 114, 128, 0.4);
+}
+
+/* You Save Badge - Bottom Right of Image */
+.savings-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4);
+  z-index: 15;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile Filter Button */
+.mobile-filter-btn {
+  background: #979a9c8a;
+  color: #272f3a;
+  font-weight: 600;
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  width: 100%;
+}
+
+.mobile-filter-btn:hover {
+  background: #222c39a6;
+  color: #cfd0d1ed;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(33, 33, 33, 0.4);
+}
+
+/* Fix pagination positioning */
+.products-section {
+  display: flex;
+  flex-direction: column;
+  min-height: 600px; /* Minimum height to ensure stable pagination */
+}
+
+.products-section .products-grid-container {
+  flex: 1; /* Takes available space */
+}
+
+.products-section #paginationContainer {
+  margin-top: auto; /* Pushes pagination to bottom */
+  padding: 2rem 0 1rem 0; /* Consistent spacing */
+}
+</style>
 
 <div class="container mx-auto px-4 py-8">
     <div class="flex flex-col lg:flex-row gap-8">
@@ -9,15 +204,15 @@
              class="fixed inset-0 bg-black bg-opacity-50 z-40 opacity-0 invisible transition-all duration-300 ease-in-out lg:hidden"
              onclick="closeFilterSidebar()"></div>
         
-        <!-- Sidebar: Filters -->
+        <!-- Enhanced Sidebar: Filters -->
         <aside id="filterSidebar"
                class="fixed top-0 -left-80 w-80 h-full bg-white z-50 transition-all duration-300 ease-in-out overflow-y-auto lg:static lg:left-auto lg:w-1/4 lg:h-auto lg:bg-transparent lg:z-auto lg:transition-none lg:overflow-y-visible">
-            <div class="p-6 lg:p-0">
+            <div class="filter-sidebar p-6 lg:p-4">
                 <!-- Mobile Filter Header -->
                 <div class="flex justify-between items-center mb-6 lg:hidden">
-                    <h3 class="text-lg font-semibold">Filters</h3>
-                    <button onclick="closeFilterSidebar()" class="text-gray-500 hover:text-gray-700 p-1">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <h3 class="text-xl font-bold text-gray-800">Filters</h3>
+                    <button onclick="closeFilterSidebar()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
@@ -26,104 +221,94 @@
                 <!-- Filter Form -->
                 <form id="filterForm" class="space-y-6">
                     <!-- Product Type -->
-                    <div>
-                        <h5 class="text-lg font-semibold mb-2">Product Type</h5>
+                    <div class="filter-section p-4">
+                        <h5 class="filter-title">Product Type</h5>
                         <div class="space-y-2">
                             <% for (let i = 0; i < category.length; i++) { %>
-                                <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                    <input type="radio" name="category" value="<%= category[i].name %>" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                    <%= category[i].name %>
+                                <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                    <input type="radio" name="category" value="<%= category[i].name %>" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="text-gray-700 font-medium"><%= category[i].name %></span>
                                 </label>
                             <% } %>
                         </div>
                     </div>
                     
                     <!-- Price -->
-                    <div>
-                        <h5 class="text-lg font-semibold mb-2">Price</h5>
+                    <div class="filter-section p-4">
+                        <h5 class="filter-title">Price Range</h5>
                         <div class="space-y-2">
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="priceRange" value="0-30000" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                Under ₹30,000
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="priceRange" value="0-30000" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">Under ₹30,000</span>
                             </label>
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="priceRange" value="0-50000" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                Under ₹50,000
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="priceRange" value="0-50000" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">Under ₹50,000</span>
                             </label>
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="priceRange" value="0-70000" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                Under ₹70,000
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="priceRange" value="0-70000" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">Under ₹70,000</span>
                             </label>
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="priceRange" value="above-70000" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                Above ₹70,000
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="priceRange" value="above-70000" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">Above ₹70,000</span>
                             </label>
                         </div>
                     </div>
                     
                     <!-- Discount -->
-                    <div>
-                        <h5 class="text-lg font-semibold mb-2">Discount</h5>
+                    <div class="filter-section p-4">
+                        <h5 class="filter-title">Discount</h5>
                         <div class="space-y-2">
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="discount" value="10" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                10% or more
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="discount" value="10" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">10% or more</span>
                             </label>
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="discount" value="20" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                20% or more
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="discount" value="20" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">20% or more</span>
                             </label>
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="discount" value="30" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                30% or more
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="discount" value="30" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">30% or more</span>
                             </label>
-                            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                <input type="radio" name="discount" value="50" class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                                Above 50%
+                            <label class="filter-option flex items-center gap-3 cursor-pointer">
+                                <input type="radio" name="discount" value="50" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-gray-700 font-medium">Above 50%</span>
                             </label>
                         </div>
                     </div>
                     
-                    <!-- Variants -->
-                    <div>
-                        <h5 class="text-lg font-semibold mb-2">Variants</h5>
-                        <div class="space-y-2">
-                            <!-- Color -->
-                            <div>
-                                <p class="text-sm font-medium text-gray-700 mb-1">Color</p>
-                                <div class="space-y-2">
-                                    <% for(let i=0; i<variants.length; i++) { %>
-                                        <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer hover:text-gray-900">
-                                            <input type="checkbox" name="color" value="<%= variants[i].color %>" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                            <%= variants[i].color %>
-                                        </label>
-                                    <% } %>
-                                </div>
-                            </div>
+                    <!-- Enhanced Color Filter - UPDATED -->
+                    <div class="filter-section p-4">
+                        <h5 class="filter-title">Colors</h5>
+                        <div class="color-filter-container">
+                            <% for(let i=0; i<variants.length; i++) { %>
+                                <label class="color-option cursor-pointer">
+                                    <input type="checkbox" name="color" value="<%= variants[i].color %>" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="font-medium text-gray-700"><%= variants[i].color %></span>
+                                </label>
+                            <% } %>
                         </div>
                     </div>
                     
                     <!-- Clear filter -->
-                    <div class="flex justify-between space-x-2 mb-4">
-                        <button type="button" id="clearFiltersBtn"
-                             class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-semibold py-2 px-4 rounded w-full transition-colors duration-200">
-                            Clear Filters
+                    <div class="pt-4">
+                        <button type="button" id="clearFiltersBtn" class="clear-filters-btn">
+                            <i class="fas fa-broom mr-2"></i>Clear All Filters
                         </button>
                     </div>
                 </form>
             </div>
         </aside>
 
-        <!-- Main Content: Products -->
-        <section class="lg:w-3/4 w-full">
+        <!-- Main Content: Products - UPDATED -->
+        <section class="lg:w-3/4 w-full products-section">
             
             <!-- Mobile Filter Button -->
             <div class="lg:hidden mb-4">
-                <button onclick="openFilterSidebar()" class="w-full flex items-center justify-center gap-2 bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-50 transition-colors duration-200 shadow-sm">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
-                    </svg>
-                    Filters
+                <button onclick="openFilterSidebar()" class="mobile-filter-btn">
+                    <i class="fas fa-filter mr-2"></i>Filters & Sort
                 </button>
             </div>
 
@@ -178,88 +363,115 @@
                 </form>
             </div>
 
-            <!-- Product Grid -->
-            <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                <% for(let i = 0; i < products.length; i++) { %>
-                <div class="w-full bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 overflow-hidden">
-                    <div class="relative group overflow-hidden">
-                        <!-- Offer Badge -->
-                        <% if(products[i].variants[0].offerPercentage > 0) { %>
-                        <div class="absolute top-2 left-2 z-10">
-                            <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg">
-                                <%= products[i].variants[0].offerPercentage %>% OFF
-                            </span>
-                        </div>
-                        <% } %>
-                        <a href="/shopDetails?id=<%= products[i]._id %>" class="block">
-                            <img src="/uploads/product-images/<%= products[i].images[0] %>" alt="<%= products[i].productName %>"
-                                class="w-full h-36 sm:h-40 object-cover group-hover:scale-110 transition-transform duration-300">
-                        </a>
-                    </div>
-                    <div class="p-3 sm:p-4 flex flex-col h-[150px] sm:h-[160px]">
-                        <h3 class="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2 mb-2 leading-tight h-[40px] sm:h-[48px] overflow-hidden">
-                            <%= products[i].productName %>
-                        </h3>
-                        <div class="mt-auto">
+            <!-- Product Grid Container - UPDATED -->
+            <div class="products-grid-container">
+                <!-- Product Grid -->
+                <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <% for(let i = 0; i < products.length; i++) { %>
+                    <div class="w-full bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 overflow-hidden">
+                        <div class="relative group overflow-hidden">
+                            <!-- Offer Badge -->
                             <% if(products[i].variants[0].offerPercentage > 0) { %>
-                                <!-- With Offer -->
-                                <div class="flex items-center gap-2 mb-1">
-                                    <p class="text-lg font-bold text-red-600">
-                                        ₹<%= products[i].variants[0].finalPrice.toLocaleString('en-IN') %>
-                                    </p>
-                                    <p class="text-sm text-gray-500 line-through">
-                                        ₹<%= products[i].variants[0].regularPrice.toLocaleString('en-IN') %>
-                                    </p>
-                                </div>
-                                <p class="text-xs text-green-600 font-semibold">
-                                    You save ₹<%= (products[i].variants[0].regularPrice - products[i].variants[0].finalPrice).toLocaleString('en-IN') %>
-                                </p>
-                            <% } else { %>
-                                <!-- Without Offer -->
-                                <p class="text-lg font-bold text-gray-900">
-                                    ₹<%= products[i].variants[0].salePrice.toLocaleString('en-IN') %>
-                                </p>
+                            <div class="absolute top-2 left-2 z-10">
+                                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg">
+                                    <%= products[i].variants[0].offerPercentage %>% OFF
+                                </span>
+                            </div>
+                            <!-- You Save Badge - Bottom Right -->
+                            <div class="savings-badge">
+                                Save ₹<%= (products[i].variants[0].regularPrice - products[i].variants[0].finalPrice).toLocaleString('en-IN') %>
+                            </div>
                             <% } %>
+                            <a href="/shopDetails?id=<%= products[i]._id %>" class="block">
+                                <img src="/uploads/product-images/<%= products[i].images[0] %>" alt="<%= products[i].productName %>"
+                                    class="w-full h-36 sm:h-40 object-cover group-hover:scale-110 transition-transform duration-300">
+                            </a>
                         </div>
-                        <div class="flex items-center gap-2 mt-2">
-                            <!-- Add to Cart -->
-                            <button
-                                data-product-id="<%= products[i]._id %>"
-                                data-variant-id="<%= products[i].variants[0]._id %>"
-                                class="add-to-cart-btn flex-1 bg-gray-800 text-white text-xs px-3 py-2 rounded hover:bg-gray-600 transition-colors duration-200 text-center font-medium">
-                                Add to Cart
-                            </button>
-                            <!-- Wishlist Icon -->
-                            <button
-                                type="button"
-                                data-product-id="<%= products[i]._id %>"
-                                data-variant-id="<%= products[i].variants[0]._id %>"
-                                class="wishlist-btn text-red-500 hover:text-red-600 transition-colors duration-200 p-2 rounded-full hover:bg-red-50"
-                                data-in-wishlist="<%= wishlistProductIds.includes(products[i]._id.toString()) %>">
-                                <% if (wishlistProductIds.includes(products[i]._id.toString())) { %>
-                                <!-- Filled Heart -->
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                                    class="w-4 h-4">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 8.25c0-2.485-2.014-4.5-4.5-4.5a4.478 4.478 0 00-3.643 1.908A4.478 4.478 0 009.214 3.75C6.73 3.75 4.714 5.765 4.714 8.25c0 5.25 7.286 9.75 7.286 9.75s7.286-4.5 7.286-9.75z"/>
-                                </svg>
-                                <% } else { %>
-                                <!-- Outline Heart -->
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor" class="w-4 h-4">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 8.25c0-2.485-2.014-4.5-4.5-4.5a4.478 4.478 0 00-3.643 1.908A4.478 4.478 0 009.214 3.75C6.73 3.75 4.714 5.765 4.714 8.25c0 5.25 7.286 9.75 7.286 9.75s7.286-4.5 7.286-9.75z"/>
-                                </svg>
+                        <div class="p-3 sm:p-4 flex flex-col h-[150px] sm:h-[160px]">
+                            <!-- Product Name with Truncation -->
+                            <h3 class="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2 mb-2 leading-tight h-[40px] sm:h-[48px] overflow-hidden product-name-truncate" title="<%= products[i].productName %>">
+                                <%= products[i].productName.length > 20 ? products[i].productName.substring(0, 20) + '...' : products[i].productName %>
+                            </h3>
+
+                             
+                            <%const avg = products[i].averageRating || 0;
+                                const total = products[i].totalReviews || 0;
+                                const fullStars = Math.floor(avg);
+                                const hasHalfStar = avg % 1 >= 0.25 && avg % 1 <= 0.75;
+                                const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);%>
+                            <div class="flex items-center text-yellow-400 text-sm mb-1">
+                                <% for(let s = 0; s < fullStars; s++) { %>
+                                    <i class="fas fa-star"></i>
                                 <% } %>
-                            </button>
+                                <% if(hasHalfStar) { %>
+                                    <i class="fas fa-star-half-alt"></i>
+                                <% } %>
+                                <% for(let s = 0; s < emptyStars; s++) { %>
+                                    <i class="far fa-star"></i>
+                                <% } %>
+                                <span class="text-gray-600 text-xs ml-2">
+                                    (<%= total %> reviews)
+                                </span>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <% if(products[i].variants[0].offerPercentage > 0) { %>
+                                    <!-- With Offer -->
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <p class="text-lg font-bold text-red-600">
+                                            ₹<%= products[i].variants[0].finalPrice.toLocaleString('en-IN') %>
+                                        </p>
+                                        <p class="text-sm text-gray-500 line-through">
+                                            ₹<%= products[i].variants[0].regularPrice.toLocaleString('en-IN') %>
+                                        </p>
+                                    </div>
+                                <% } else { %>
+                                    <!-- Without Offer -->
+                                    <p class="text-lg font-bold text-gray-900">
+                                        ₹<%= products[i].variants[0].salePrice.toLocaleString('en-IN') %>
+                                    </p>
+                                <% } %>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <!-- Add to Cart -->
+                                <button
+                                    data-product-id="<%= products[i]._id %>"
+                                    data-variant-id="<%= products[i].variants[0]._id %>"
+                                    class="add-to-cart-btn flex-1 bg-gray-800 text-white text-xs px-3 py-2 rounded hover:bg-gray-600 transition-colors duration-200 text-center font-medium">
+                                    Add to Cart
+                                </button>
+                                <!-- Wishlist Icon -->
+                                <button
+                                    type="button"
+                                    data-product-id="<%= products[i]._id %>"
+                                    data-variant-id="<%= products[i].variants[0]._id %>"
+                                    class="wishlist-btn text-red-500 hover:text-red-600 transition-colors duration-200 p-2 rounded-full hover:bg-red-50"
+                                    data-in-wishlist="<%= wishlistProductIds.includes(products[i]._id.toString()) %>">
+                                    <% if (wishlistProductIds.includes(products[i]._id.toString())) { %>
+                                    <!-- Filled Heart -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
+                                        class="w-4 h-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M21 8.25c0-2.485-2.014-4.5-4.5-4.5a4.478 4.478 0 00-3.643 1.908A4.478 4.478 0 009.214 3.75C6.73 3.75 4.714 5.765 4.714 8.25c0 5.25 7.286 9.75 7.286 9.75s7.286-4.5 7.286-9.75z"/>
+                                    </svg>
+                                    <% } else { %>
+                                    <!-- Outline Heart -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" class="w-4 h-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M21 8.25c0-2.485-2.014-4.5-4.5-4.5a4.478 4.478 0 00-3.643 1.908A4.478 4.478 0 009.214 3.75C6.73 3.75 4.714 5.765 4.714 8.25c0 5.25 7.286 9.75 7.286 9.75s7.286-4.5 7.286-9.75z"/>
+                                    </svg>
+                                    <% } %>
+                                </button>
+                            </div>
                         </div>
                     </div>
+                    <% } %>
                 </div>
-                <% } %>
             </div>
 
-            <!-- Pagination -->
-            <div id="paginationContainer" class="flex justify-center mt-8">
+            <!-- Pagination - UPDATED -->
+            <div id="paginationContainer" class="flex justify-center">
                 <% if (totalPages > 1) { %>
                     <ul class="flex gap-2 flex-wrap justify-center">
                         <% for (let i = 1; i <= totalPages; i++) { %>
@@ -413,8 +625,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
                 
                 const result = await response.json();
-                
-                if (response.ok) {
+                if (response.ok && result.success) {
                     const newState = !isInWishlist;
                     button.setAttribute('data-in-wishlist', newState);
                     
@@ -434,7 +645,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     } else {
                         window.wishlistProductIds = window.wishlistProductIds.filter(id => id !== productId);
                     }
-                } else {
+                } else if(!result.success){
+                     showNotification(result.message,'error')
+                }
+                else {
                     showNotification(result.message || 'Failed to update wishlist', 'error');
                 }
             } catch (err) {
@@ -607,6 +821,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             let priceHTML = "";
             let badgeHTML = "";
+            let savingsBadgeHTML = "";
 
             if (hasOffer) {
                 badgeHTML = `
@@ -619,6 +834,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 const basePrice = variant.salePrice || variant.regularPrice;
                 const savings = basePrice - variant.finalPrice;
+                
+                savingsBadgeHTML = `
+                    <div class="savings-badge">
+                        Save ₹${savings.toLocaleString("en-IN")}
+                    </div>
+                `;
+                
                 priceHTML = `
                     <div class="flex items-center gap-2 mb-1">
                         <p class="text-lg font-bold text-red-600">
@@ -628,9 +850,6 @@ document.addEventListener("DOMContentLoaded", function () {
                             ₹${basePrice.toLocaleString("en-IN")}
                         </p>
                     </div>
-                    <p class="text-xs text-green-600 font-semibold">
-                        You save ₹${savings.toLocaleString("en-IN")}
-                    </p>
                 `;
             } else {
                 const displayPrice = variant.salePrice || variant.regularPrice;
@@ -641,19 +860,51 @@ document.addEventListener("DOMContentLoaded", function () {
                 `;
             }
 
+            // Truncate product name to 20 characters
+            const truncatedName = product.productName.length > 20 
+                ? product.productName.substring(0, 20) + '...' 
+                : product.productName;
+
             const productHTML = `
                 <div class="w-full bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 overflow-hidden">
                     <div class="relative group overflow-hidden">
                         ${badgeHTML}
+                        ${savingsBadgeHTML}
                         <a href="/shopDetails?id=${product._id}" class="block">
                             <img src="/uploads/product-images/${product.images[0]}" alt="${product.productName}"
                                 class="w-full h-36 sm:h-40 object-cover group-hover:scale-110 transition-transform duration-300">
                         </a>
                     </div>
                     <div class="p-3 sm:p-4 flex flex-col h-[150px] sm:h-[160px]">
-                        <h3 class="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2 mb-2 leading-tight h-[40px] sm:h-[48px] overflow-hidden">
-                            ${product.productName}
+                        <h3 class="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2 mb-2 leading-tight h-[40px] sm:h-[48px] overflow-hidden product-name-truncate" title="${product.productName}">
+                            ${truncatedName}
                         </h3>
+                        <!-- Rating Section -->
+                        ${(() => {
+                            const avg = product.averageRating || 0;
+                            const total = product.totalReviews || 0;
+                            const fullStars = Math.floor(avg);
+                            const hasHalfStar = avg % 1 >= 0.25 && avg % 1 <= 0.75;
+                            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+                            let starsHTML = "";
+                            for (let i = 0; i < fullStars; i++) {
+                                starsHTML += `<i class="fas fa-star text-yellow-400 text-xs sm:text-sm"></i>`;
+                            }
+                            if (hasHalfStar) {
+                                starsHTML += `<i class="fas fa-star-half-alt text-yellow-400 text-xs sm:text-sm"></i>`;
+                            }
+                            for (let i = 0; i < emptyStars; i++) {
+                                starsHTML += `<i class="far fa-star text-yellow-400 text-xs sm:text-sm"></i>`;
+                            }
+
+                            return `
+                                <div class="flex items-center mb-2">
+                                    <div class="flex">${starsHTML}</div>
+                                    <span class="text-gray-600 text-xs ml-1 sm:ml-2">(${total} reviews)</span>
+                                </div>
+                            `;
+                        })()}
                         <div class="mt-auto">
                             ${priceHTML}
                         </div>

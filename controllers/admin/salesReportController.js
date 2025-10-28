@@ -1,4 +1,5 @@
 const Order = require('../../model/orderSchema');
+const User = require('../../model/userSchema')
 const moment = require('moment');
 const ExcelJS = require('exceljs');
 const PDFDocument = require('pdfkit');
@@ -9,7 +10,8 @@ const {generateSalesReportExcel} = require('../../helpers/Sales-Report Format/Ex
 // Load Sales Report Page
 const loadSalesReport = async (req, res) => {
   try {
-    res.render('salesReporter');
+    const admin = await User.findById(req.session?.admin)
+    res.render('salesReporter',{admin});
   } catch (error) {
     console.error('Sales Report load error:', error);
     res.status(500).send('Server Error');

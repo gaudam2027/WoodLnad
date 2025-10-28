@@ -1,6 +1,7 @@
 const Product = require('../../model/productSchema');
 const Category = require('../../model/categorySchema');
 const Offer = require('../../model/offerSchema')
+const User = require('../../model/userSchema')
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
@@ -10,6 +11,7 @@ const {applyBestOffersToAllProducts} = require('../../helpers/offer-helpers/offe
 
 const productsPage = async (req, res) => {
     try {
+        const admin = await User.findById(req.session?.admin)
         let search = req.query.search || "";
         let page = parseInt(req.query.page) || 1;
         let limit = 4;
@@ -63,6 +65,7 @@ const productsPage = async (req, res) => {
 
         if (category) {
             res.render("products", {
+                admin,
                 allProduct,
                 products,
                 cat: category,
@@ -85,9 +88,9 @@ const productsPage = async (req, res) => {
 
 const productAddPage = async(req,res)=>{
     try {
-
+        const admin = await User.findById(req.session?.admin)
         const category = await Category.find({isListed:true});
-        res.render('product-add',{cat:category})
+        res.render('product-add',{cat:category,admin})
         
     } catch (error) {
 
@@ -169,14 +172,13 @@ const addProducts = async(req,res)=>{
 
 const productEditPage = async(req,res)=>{
     try {
-
+        const admin = await User.findById(req.session?.admin)
         const id = req.query.id
         const product = await Product.findOne({_id:id});
         const category = await Category.find({});
         console.log(product)
         let existingImageCount = product.images.length
-        res.render('product-edit',{product:product,cat:category})
-        console.log(category)
+        res.render('product-edit',{product:product,cat:category,admin})
         
     } catch (error) {
 

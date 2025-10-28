@@ -13,21 +13,21 @@
       <div class="container mx-auto px-4 sm:px-6">
         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 sm:mb-4">Find the Perfect Sofa</h1>
         <p class="text-white text-sm sm:text-base mb-4 sm:mb-8">Comfort and elegance combined</p>
-        <button class="bg-white text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-md font-medium hover:bg-gray-100 opacity-60 text-sm sm:text-base">Shop Now</button>
+        <button class="bg-white text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-md font-medium hover:bg-gray-100 text-sm sm:text-base" onclick="goToShop()">Shop Now</button>
       </div>
     </div>
     <div class="swiper-slide flex items-center bg-cover bg-center" style="background-image: url('/images/banner2.jpg');">
       <div class="container mx-auto px-4 sm:px-6">
         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 sm:mb-4">Stylish Seatings</h1>
         <p class="text-white text-sm sm:text-base mb-4 sm:mb-8">Modern designs for your space</p>
-        <button class="bg-white text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-md font-medium hover:bg-gray-100 text-sm sm:text-base">Explore</button>
+        <button class="bg-white text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-md font-medium hover:bg-gray-100 text-sm sm:text-base" onclick="goToShop()">Explore</button>
       </div>
     </div>
     <div class="swiper-slide flex items-center bg-cover bg-center" style="background-image: url('/images/banner3.jpg');">
       <div class="container mx-auto px-4 sm:px-6">
         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 sm:mb-4">Attractive Arrival</h1>
         <p class="text-white text-sm sm:text-base mb-4 sm:mb-8">Perfect for every occasion</p>
-        <button class="bg-white text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-md font-medium hover:bg-gray-100 text-sm sm:text-base">Browse</button>
+        <button class="bg-white text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-md font-medium hover:bg-gray-100 text-sm sm:text-base" onclick="goToShop()">Browse</button>
       </div>
     </div>
   </div>
@@ -49,27 +49,61 @@
               <img src="/uploads/product-images/<%= latestProducts[i].images[0] %>" alt="<%= latestProducts[i].productName %>" 
                    class="w-full h-32 sm:h-48 lg:h-60 object-cover transform transition-transform duration-500 group-hover:scale-110">
             </a>
+            
+            <!-- Offer Badge - Top Left -->
             <% if(latestProducts[i].variants[0].offerPercentage > 0) { %>
               <div class="absolute top-1 sm:top-2 left-1 sm:left-2 z-10">
                 <span class="bg-red-500 text-white text-xs font-bold px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full shadow-lg">
                   <%= latestProducts[i].variants[0].offerPercentage %>% OFF
                 </span>
               </div>
+              
+              <!-- You Save Badge - Bottom Right -->
+              <div class="absolute bottom-2 right-2 z-10">
+                <span class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg">
+                  Save ₹<%= (latestProducts[i].variants[0].regularPrice - latestProducts[i].variants[0].finalPrice).toLocaleString('en-IN') %>
+                </span>
+              </div>
             <% } %>
           </div>
           
-          <!-- Product Content -->
+          <!-- Product Content - Left Aligned -->
           <div class="p-2 sm:p-4">
-            <!-- Product Name -->
-            <h3 class="text-sm sm:text-lg font-semibold text-gray-800 mb-2 line-clamp-2 h-8 sm:h-12 overflow-hidden text-center leading-tight">
-              <%= latestProducts[i].productName %>
-            </h3>
+            <!-- Product Name - Left Aligned with Truncation -->
+            <div class="mb-2 sm:mb-3 text-left">
+              <h3 class="text-sm sm:text-lg font-semibold text-gray-800 line-clamp-2 leading-tight" title="<%= latestProducts[i].productName %>">
+                <%= latestProducts[i].productName.length > 20 ? latestProducts[i].productName.substring(0, 20) + '...' : latestProducts[i].productName %>
+              </h3>
+            </div>
+
+            <!-- Rating Section - Left Aligned -->
+            <% 
+              const avg = latestProducts[i].averageRating || 0;
+              const total = latestProducts[i].totalReviews || 0;
+              const fullStars = Math.floor(avg);
+              const hasHalfStar = avg % 1 >= 0.25 && avg % 1 <= 0.75;
+              const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            %>
+            <div class="flex items-center mb-2 sm:mb-3 text-left">
+              <div class="flex">
+                <% for(let s = 0; s < fullStars; s++) { %>
+                  <i class="fas fa-star text-yellow-400 text-xs sm:text-sm"></i>
+                <% } %>
+                <% if (hasHalfStar) { %>
+                  <i class="fas fa-star-half-alt text-yellow-400 text-xs sm:text-sm"></i>
+                <% } %>
+                <% for(let s = 0; s < emptyStars; s++) { %>
+                  <i class="far fa-star text-yellow-400 text-xs sm:text-sm"></i>
+                <% } %>
+              </div>
+              <span class="text-gray-500 text-xs ml-1 sm:ml-2">(<%= total %> reviews)</span>
+            </div>
             
-            <!-- Price Section -->
-            <div class="mb-2 sm:mb-3">
+            <!-- Price Section - Left Aligned -->
+            <div class="mb-2 sm:mb-3 text-left">
               <% if(latestProducts[i].variants[0].offerPercentage > 0) { %>
                 <!-- With Offer -->
-                <div class="flex items-center justify-center gap-1 sm:gap-2 mb-1">
+                <div class="flex items-center gap-1 sm:gap-2 mb-1">
                   <p class="text-sm sm:text-lg font-bold text-red-600">
                     ₹<%= latestProducts[i].variants[0].finalPrice.toLocaleString('en-IN') %>
                   </p>
@@ -77,12 +111,9 @@
                     ₹<%= latestProducts[i].variants[0].regularPrice.toLocaleString('en-IN') %>
                   </p>
                 </div>
-                <p class="text-xs text-green-600 font-semibold text-center">
-                  Save ₹<%= (latestProducts[i].variants[0].regularPrice - latestProducts[i].variants[0].finalPrice).toLocaleString('en-IN') %>
-                </p>
               <% } else { %>
                 <!-- Without Offer -->
-                <p class="text-sm sm:text-lg font-bold text-gray-900 text-center">
+                <p class="text-sm sm:text-lg font-bold text-gray-900">
                   ₹<%= latestProducts[i].variants[0].regularPrice.toLocaleString('en-IN') %>
                 </p>
               <% } %>
@@ -152,14 +183,55 @@
     <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
       <% for(let i = 0; i < mostSoldProducts.length; i++) { %>
         <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all hover:scale-105 duration-300">
-          <a href="/shopDetails?id=<%= mostSoldProducts[i]._id %>">
-            <img src="/uploads/product-images/<%= mostSoldProducts[i].images[0] %>" alt="<%= mostSoldProducts[i].productName %>" class="w-full h-32 sm:h-48 object-cover">
-          </a>
+          <div class="relative overflow-hidden group">
+            <a href="/shopDetails?id=<%= mostSoldProducts[i]._id %>">
+              <img src="/uploads/product-images/<%= mostSoldProducts[i].images[0] %>" alt="<%= mostSoldProducts[i].productName %>" 
+                   class="w-full h-32 sm:h-48 object-cover transform transition-transform duration-500 group-hover:scale-110">
+            </a>
+            
+            <!-- You Save Badge - Bottom Right (for products with offers) -->
+            <% if(mostSoldProducts[i].variants[0].offerPercentage > 0) { %>
+              <div class="absolute bottom-2 right-2 z-10">
+                <span class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg">
+                  Save ₹<%= (mostSoldProducts[i].variants[0].regularPrice - mostSoldProducts[i].variants[0].finalPrice).toLocaleString('en-IN') %>
+                </span>
+              </div>
+            <% } %>
+          </div>
+          
           <div class="p-2 sm:p-4">
-            <h3 class="text-sm sm:text-lg font-medium line-clamp-2 h-8 sm:h-12 overflow-hidden mb-2">
-              <%= mostSoldProducts[i].productName %>
-            </h3>
-            <div class="mt-auto">
+            <!-- Product Name - Left Aligned with Truncation -->
+            <div class="mb-2 sm:mb-3 text-left">
+              <h3 class="text-sm sm:text-lg font-semibold text-gray-800 line-clamp-2 leading-tight" title="<%= mostSoldProducts[i].productName %>">
+                <%= mostSoldProducts[i].productName.length > 20 ? mostSoldProducts[i].productName.substring(0, 20) + '...' : mostSoldProducts[i].productName %>
+              </h3>
+            </div>
+
+            <!-- Rating Section - Left Aligned -->
+            <% 
+              const avg = mostSoldProducts[i].averageRating || 0;
+              const total = mostSoldProducts[i].totalReviews || 0;
+              const fullStars = Math.floor(avg);
+              const hasHalfStar = avg % 1 >= 0.25 && avg % 1 <= 0.75;
+              const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            %>
+            <div class="flex items-center mb-2 sm:mb-3 text-left">
+              <div class="flex">
+                <% for(let s = 0; s < fullStars; s++) { %>
+                  <i class="fas fa-star text-yellow-400 text-xs sm:text-sm"></i>
+                <% } %>
+                <% if (hasHalfStar) { %>
+                  <i class="fas fa-star-half-alt text-yellow-400 text-xs sm:text-sm"></i>
+                <% } %>
+                <% for(let s = 0; s < emptyStars; s++) { %>
+                  <i class="far fa-star text-yellow-400 text-xs sm:text-sm"></i>
+                <% } %>
+              </div>
+              <span class="text-gray-500 text-xs ml-1 sm:ml-2">(<%= total %> reviews)</span>
+            </div>
+
+            <!-- Price Section - Left Aligned -->
+            <div class="mb-2 sm:mb-3 text-left">
               <% if(mostSoldProducts[i].variants[0].offerPercentage > 0) { %>
                 <!-- With Offer -->
                 <div class="flex items-center gap-1 sm:gap-2 mb-1">
@@ -170,9 +242,6 @@
                     ₹<%= mostSoldProducts[i].variants[0].regularPrice.toLocaleString('en-IN') %>
                   </p>
                 </div>
-                <p class="text-xs text-green-600 font-semibold">
-                  Save ₹<%= (mostSoldProducts[i].variants[0].regularPrice - mostSoldProducts[i].variants[0].finalPrice).toLocaleString('en-IN') %>
-                </p>
               <% } else { %>
                 <!-- Without Offer -->
                 <p class="text-sm sm:text-lg font-bold text-gray-900">
@@ -180,7 +249,8 @@
                 </p>
               <% } %>
             </div>
-              <!-- Actions -->
+            
+            <!-- Actions -->
             <div class="flex justify-between items-center mt-2 sm:mt-3">
               <!-- Add to Cart Button -->
               <button onclick="addToCart('<%= mostSoldProducts[i]._id %>', '<%= mostSoldProducts[i].variants[0]._id %>')"
@@ -219,7 +289,7 @@
 <div class="py-12 sm:py-16 bg-white">
   <div class="container mx-auto px-4 sm:px-6">
     <h2 class="text-2xl sm:text-3xl font-bold mb-8 sm:mb-12 text-center">What People Are Saying About Us</h2>
-    <div class="flex flex-col md:flex-row items-center justify-center">
+    <div class="flex md:flex-row items-center justify-center">
       <div class="md:w-1/2 flex items-center mb-6 sm:mb-8 md:mb-0">
         <img src="/images/review_prof.png" alt="Customer" class="w-12 h-12 sm:w-16 sm:h-16 rounded-full mr-3 sm:mr-4">
         <div>
@@ -238,8 +308,8 @@
 <div class="promo-banner py-8 sm:py-12">
   <div class="container mx-auto px-4 sm:px-6 text-center">
     <h2 class="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Get 10% off your first order</h2>
-    <p class="mb-6 sm:mb-8 text-sm sm:text-base">Sign up for our newsletter and receive a discount code</p>
-    <div class="max-w-md mx-auto flex">
+    <p class="mb-6 sm:mb-8 email-p text-sm sm:text-base">Sign up for our newsletter and receive a discount code</p>
+    <div class="max-w-md Email-div mx-auto flex">
       <input type="email" placeholder="Your email address" class="flex-1 px-3 sm:px-4 py-2 sm:py-3 rounded-l-md focus:outline-none text-sm sm:text-base">
       <button class="bg-white text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-r-md font-medium hover:bg-gray-100 text-sm sm:text-base">Subscribe</button>
     </div>
@@ -331,6 +401,15 @@
   }
 }
 
+@media (max-width: 426px) {
+  .swiper {
+    height: 38%;
+  }
+  .swiper-button-next, .swiper-button-prev{
+    display: none;
+  }
+}
+
 @keyframes pulse {
   0%, 100% {
     transform: scale(1);
@@ -342,6 +421,11 @@
 </style>
 
 <script>
+//For banner explore
+function goToShop(){
+  window.location.href = '/shop';
+}
+
 // Toast Notification System
 function showToast(message, type = 'success') {
   const toastContainer = document.getElementById('toast-container');
@@ -450,7 +534,7 @@ const swiper = new Swiper('.swiper', {
     nextEl: '.swiper-button-next',
     prevEl: '.swiper-button-prev',
   },
-});
+}); 
 
 window.addEventListener('pageshow', function (event) {
   if (event.persisted) {

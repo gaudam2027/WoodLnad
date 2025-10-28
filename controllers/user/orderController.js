@@ -78,7 +78,7 @@ const retryPaymentVerify = async (req, res) => {
       const product = await Product.findById(item.product);
       const variant = product.variants.find(v => v._id.toString() === item.variantId.toString());
       if (!variant || variant.quantity < item.quantity) {
-        return res.json({ success: false, message: `Item out of stock: ${product.name}` });
+        return res.status(400).json({ success: false, message: `Item out of stock: ${product.name}` });
       }
       inStockItems.push({ product, variant, quantity: item.quantity });
     }
@@ -130,7 +130,7 @@ const retryPaymentVerify = async (req, res) => {
     }
     await order.save();
 
-    res.json({ success: true, orderId: order._id, redirect: "/order/success" });
+    res.status(200).json({ success: true, orderId: order._id, redirect: "/order/success" });
 
   } catch (err) {
     console.error("Retry Payment Verify Error:", err);
@@ -395,13 +395,12 @@ const handleOrderOrItemAction = async (req, res) => {
       if (!wallet) {
         wallet = new Wallet({ user: order.user, balance: 0, transactions: [] });
       }
-
       wallet.balance += refundAmount;
       wallet.transactions.push({
         type: 'credit',
         amount: refundAmount,
         description: `Order/Item Cancel Refund`,
-        reference: order._id.toString(),
+        reference: order.orderId.slice(-6).toUpperCase(),
       });
 
       await wallet.save();

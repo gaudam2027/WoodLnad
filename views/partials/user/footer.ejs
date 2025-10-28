@@ -1,57 +1,423 @@
 <link rel="stylesheet" href="/css/footer.css">
-<footer class="footer py-12">
-    <div class="container mx-auto px-6">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-        <div>
-          <h3 class="text-lg font-semibold mb-4">Shop</h3>
-          <ul class="space-y-2">
-            <li><a href="#" class="text-gray-300 hover:text-white">New Arrivals</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Best Sellers</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Sale</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Collections</a></li>
-          </ul>
+<style>
+  /* Simplified compact footer without dropdowns */
+  .footer {
+    color: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+  }
+  
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+  }
+  
+  .footer-column {
+    position: relative;
+  }
+  
+  .footer-header {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .footer-header:hover {
+    color: #60a5fa;
+  }
+  
+  .footer-content {
+    opacity: 1;
+    max-height: none;
+    transform: none;
+  }
+  
+  /* Mobile simplified layout - all in one line */
+  @media (max-width: 480px) {
+    .footer {
+      padding: 1rem 0 0.5rem 0;
+      min-height: 200px;
+    }
+    
+    .footer-main-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
+    }
+    
+    .footer-column {
+      text-align: center;
+      padding: 0 0.125rem;
+    }
+    
+    .footer-header h3 {
+      margin-bottom: 0.375rem;
+      font-size: 0.85rem !important;
+      font-weight: 600;
+      color: white;
+      line-height: 1;
+    }
+    
+    .footer-content ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    
+    .footer-content li {
+      margin-bottom: 0.25rem;
+    }
+    
+    .footer-content li:last-child {
+      margin-bottom: 0;
+    }
+    
+    .footer-content a {
+      display: block;
+      color: #d1d5db;
+      font-size: 0.55rem;
+      line-height: 1.1;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      padding: 0.125rem 0;
+    }
+    
+    .footer-content a:hover {
+      color: #60a5fa;
+    }
+    
+    /* Ultra-compact mobile bottom section */
+    .footer-bottom {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .footer-bottom p {
+      font-size: 0.6rem;
+      text-align: center;
+      margin-bottom: 0.25rem;
+    }
+    
+    .footer-bottom .footer-links {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .footer-bottom .footer-links a {
+      font-size: 0.55rem;
+      color: #9ca3af;
+      transition: color 0.2s ease;
+    }
+    
+    .footer-bottom .footer-links a:hover {
+      color: #60a5fa;
+    }
+    
+    .footer-bottom .footer-brand {
+      display: none; /* Hide on mobile to save space */
+    }
+  }
+  
+  /* Tablet layout */
+  @media (min-width: 481px) and (max-width: 768px) {
+    .footer {
+      padding: 1.25rem 0 0.75rem 0;
+      min-height: 200px;
+    }
+    
+    .footer-main-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    
+    .footer-header h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: white;
+    }
+    
+    .footer-content a {
+      color: #d1d5db;
+      transition: all 0.2s ease;
+      font-size: 0.7rem;
+      line-height: 1.3;
+      padding: 0.1rem 0;
+      display: inline-block;
+    }
+    
+    .footer-content a:hover {
+      color: #60a5fa;
+      transform: translateX(2px);
+    }
+    
+    .footer-content ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    
+    .footer-content li {
+      margin-bottom: 0.3rem;
+    }
+    
+    .footer-bottom {
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .footer-bottom p {
+      font-size: 0.7rem;
+      margin: 0;
+    }
+    
+    .footer-bottom .footer-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .footer-bottom .footer-links a {
+      font-size: 0.7rem;
+    }
+    
+    .footer-bottom .footer-brand {
+      font-size: 0.65rem;
+    }
+  }
+  
+  /* Desktop layout */
+  @media (min-width: 769px) {
+    .footer {
+      padding: 1.5rem 0 1rem 0;
+      min-height: 200px;
+    }
+    
+    .footer-main-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    
+    .footer-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: white;
+      position: relative;
+    }
+    
+    .footer-header h3::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #60a5fa, #3b82f6);
+      transition: width 0.3s ease;
+    }
+    
+    .footer-header:hover h3::after {
+      width: 100%;
+    }
+    
+    .footer-content a {
+      color: #d1d5db;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      padding: 0.125rem 0;
+      display: inline-block;
+      position: relative;
+    }
+    
+    .footer-content a:hover {
+      color: #60a5fa;
+      transform: translateX(3px);
+    }
+    
+    .footer-content a::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 0;
+      background: #60a5fa;
+      transition: height 0.2s ease;
+    }
+    
+    .footer-content a:hover::before {
+      height: 100%;
+    }
+    
+    .footer-content ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    
+    .footer-content li {
+      margin-bottom: 0.4rem;
+    }
+    
+    .footer-bottom {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .footer-bottom p {
+      font-size: 0.8rem;
+      margin: 0;
+    }
+    
+    .footer-bottom .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    
+    .footer-bottom .footer-links a {
+      font-size: 0.8rem;
+    }
+    
+    .footer-bottom .footer-brand {
+      font-size: 0.7rem;
+    }
+  }
+  
+  /* Ensure text doesn't wrap on very small screens */
+  @media (max-width: 320px) {
+    .footer-main-grid {
+      gap: 0.125rem;
+    }
+    
+    .footer-column {
+      padding: 0 0.0625rem;
+    }
+    
+    .footer-header h3 {
+      font-size: 0.6rem;
+    }
+    
+    .footer-content a {
+      font-size: 0.5rem;
+    }
+    
+    .footer-bottom p {
+      font-size: 0.55rem;
+    }
+    
+    .footer-bottom .footer-links a {
+      font-size: 0.5rem;
+    }
+  }
+</style>
+
+<footer class="footer">
+  <div class="container mx-auto px-2 md:px-6">
+    <div class="footer-main-grid">
+      
+      <!-- Shop Section -->
+      <div class="footer-column">
+        <div class="footer-header">
+          <h3>Shop</h3>
         </div>
-        <div>
-          <h3 class="text-lg font-semibold mb-4">Help</h3>
-          <ul class="space-y-2">
-            <li><a href="#" class="text-gray-300 hover:text-white">FAQ</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Shipping</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Returns</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Contact Us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold mb-4">About</h3>
-          <ul class="space-y-2">
-            <li><a href="#" class="text-gray-300 hover:text-white">Our Story</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Sustainability</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Careers</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Press</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold mb-4">Connect</h3>
-          <ul class="space-y-2">
-            <li><a href="#" class="text-gray-300 hover:text-white">Instagram</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Facebook</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Twitter</a></li>
-            <li><a href="#" class="text-gray-300 hover:text-white">Pinterest</a></li>
+        <div class="footer-content">
+          <ul>
+            <li><a href="/products?category=new-arrivals">New Arrivals</a></li>
+            <li><a href="/products?sort=bestsellers">Best Sellers</a></li>
+            <li><a href="/products?sale=true">Sale</a></li>
+            <li><a href="/collections">Collections</a></li>
           </ul>
         </div>
       </div>
-      <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-        <p class="text-gray-400">© 2025 Comfort. All rights reserved.</p>
-        <div class="flex space-x-4 mt-4 md:mt-0">
-          <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
-          <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+      
+      <!-- Help Section -->
+      <div class="footer-column">
+        <div class="footer-header">
+          <h3>Help</h3>
+        </div>
+        <div class="footer-content">
+          <ul>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/shipping-info">Shipping</a></li>
+            <li><a href="/returns-policy">Returns</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- About Section -->
+      <div class="footer-column">
+        <div class="footer-header">
+          <h3>About</h3>
+        </div>
+        <div class="footer-content">
+          <ul>
+            <li><a href="/about">Our Story</a></li>
+            <li><a href="/sustainability">Sustainability</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/press">Press</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Connect Section -->
+      <div class="footer-column">
+        <div class="footer-header">
+          <h3>Connect</h3>
+        </div>
+        <div class="footer-content">
+          <ul>
+            <li><a href="https://instagram.com/woodland" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://facebook.com/woodland" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://twitter.com/woodland" target="_blank" rel="noopener">Twitter</a></li>
+            <li><a href="https://pinterest.com/woodland" target="_blank" rel="noopener">Pinterest</a></li>
+          </ul>
         </div>
       </div>
     </div>
-  </footer>
+    
+    <!-- Compact Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="flex flex-col md:flex-row items-center gap-1 md:gap-3">
+          <p class="text-gray-400">© 2025 Woodland. All rights reserved.</p>
+          <div class="footer-brand hidden md:flex items-center gap-1 text-gray-500">
+            <span>Made with</span>
+            <svg class="w-3 h-3 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+            </svg>
+            <span>in India</span>
+          </div>
+        </div>
+        <div class="footer-links mt-2 md:mt-0">
+          <a href="/privacy-policy" class="text-gray-400 hover:text-white transition-colors duration-200">Privacy</a>
+          <a href="/terms-of-service" class="text-gray-400 hover:text-white transition-colors duration-200">Terms</a>
+          <a href="/cookie-policy" class="text-gray-400 hover:text-white transition-colors duration-200">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
 
-  <% if (user && user._id) { %>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="/socket.io/socket.io.js"></script>
+<% if (user && user._id) { %>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/socket.io/socket.io.js"></script>
 
 <script>
  const socket = io();
