@@ -43,7 +43,6 @@
     background: #9ca3af;
   }
   
-  /* Simplified horizontal coupon scrolling styles */
   .coupon-horizontal-scroll {
     overflow-x: auto;
     overflow-y: hidden;
@@ -66,7 +65,6 @@
     background: #9ca3af;
   }
   
-  /* Simplified coupon card design - smaller, normal colors, compact */
   .coupon-card {
     min-width: 200px;
     background: white;
@@ -81,7 +79,6 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
   
-  /* Lighter background for selected coupon */
   .coupon-card.selected {
     background: #f0f9ff;
     border-color: #3b82f6;
@@ -92,6 +89,338 @@
     max-width: 24rem;
   }
 }
+
+ /* Modern Gradient Toast Notification System */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 300px;
+  max-width: 400px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  transform: translateX(400px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+.toast.hiding {
+  animation: slideOut 0.4s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.toast.success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.toast.warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.toast.info {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: white;
+}
+
+.toast-content {
+  flex: 1;
+  color: white;
+}
+
+.toast-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 14px;
+  color: white;
+}
+
+.toast-message {
+  font-size: 13px;
+  opacity: 0.9;
+  color: white;
+}
+
+.toast-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast-close:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.4);
+  animation: progress linear;
+}
+
+@keyframes progress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+@media (max-width: 480px) {
+  .toast-container {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+  
+  .toast {
+    min-width: 0;
+    max-width: none;
+    transform: translateY(-100px);
+  }
+  
+  .toast.show {
+    transform: translateY(0);
+  }
+  
+  @keyframes slideOut {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-100px);
+      opacity: 0;
+    }
+  }
+}
+
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .confirm-dialog {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .confirm-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .confirm-icon.success {
+    background: #d1fae5;
+    color: #10b981;
+  }
+
+  .confirm-icon.warning {
+    background: #fef3c7;
+    color: #f59e0b;
+  }
+
+  .confirm-icon.error {
+    background: #fee2e2;
+    color: #ef4444;
+  }
+
+  .confirm-icon.info {
+    background: #dbeafe;
+    color: #3b82f6;
+  }
+
+  .confirm-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .confirm-message {
+    font-size: 14px;
+    color: #6b7280;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .confirm-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .confirm-btn:active {
+    transform: scale(0.98);
+  }
+
+  .confirm-btn.primary {
+    background: #374151;
+    color: white;
+  }
+
+  .confirm-btn.primary:hover {
+    background: #1f2937;
+  }
+
+  .confirm-btn.secondary {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+  }
+
+  .confirm-btn.secondary:hover {
+    background: #e5e7eb;
+  }
+
+  .confirm-btn.danger {
+    background: #ef4444;
+    color: white;
+  }
+
+  .confirm-btn.danger:hover {
+    background: #dc2626;
+  }
+
+  .confirm-btn.success {
+    background: #10b981;
+    color: white;
+  }
+
+  .confirm-btn.success:hover {
+    background: #059669;
+  }
+
+  @media (max-width: 480px) {
+    .confirm-dialog {
+      padding: 24px;
+      margin: 0 10px;
+    }
+    
+    .confirm-actions {
+      flex-direction: column;
+    }
+    
+    .confirm-btn {
+      width: 100%;
+    }
+  }
 </style>
 
 <div class="min-h-screen bg-gray-50 py-8">
@@ -491,12 +820,219 @@
     </div>
   </div>
 </div>
+<!-- I'm not including the full HTML here to save space, but keep everything as is -->
 
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
+class ToastManager {
+  constructor() {
+    this.container = null;
+    this.toasts = [];
+    this.init();
+  }
+
+  init() {
+    if (!this.container) {
+      this.container = document.createElement('div');
+      this.container.className = 'toast-container';
+      document.body.appendChild(this.container);
+    }
+  }
+
+  show(options) {
+    const {
+      type = 'info',
+      title,
+      message,
+      duration = 5000,
+      closable = true
+    } = options;
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+
+    const icons = {
+      success: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>`,
+      error: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>`,
+      warning: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+      </svg>`,
+      info: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>`
+    };
+
+    toast.innerHTML = `
+      <div class="toast-icon">${icons[type]}</div>
+      <div class="toast-content">
+        ${title ? `<div class="toast-title">${this.escapeHtml(title)}</div>` : ''}
+        <div class="toast-message">${this.escapeHtml(message)}</div>
+      </div>
+      ${closable ? `
+        <button class="toast-close" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      ` : ''}
+      ${duration > 0 ? `<div class="toast-progress" style="animation-duration: ${duration}ms"></div>` : ''}
+    `;
+
+    if (closable) {
+      const closeBtn = toast.querySelector('.toast-close');
+      closeBtn.addEventListener('click', () => this.remove(toast));
+    }
+
+    this.container.appendChild(toast);
+    this.toasts.push(toast);
+
+    // Trigger animation with .show class
+    setTimeout(() => {
+      toast.classList.add('show');
+    }, 10);
+
+    if (duration > 0) {
+      setTimeout(() => this.remove(toast), duration);
+    }
+
+    return toast;
+  }
+
+  remove(toast) {
+    if (!toast.classList.contains('hiding')) {
+      toast.classList.add('hiding');
+      setTimeout(() => {
+        if (toast.parentNode) {
+          toast.parentNode.removeChild(toast);
+          this.toasts = this.toasts.filter(t => t !== toast);
+        }
+      }, 300);
+    }
+  }
+
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  success(message, title = 'Success') {
+    return this.show({ type: 'success', title, message });
+  }
+
+  error(message, title = 'Error') {
+    return this.show({ type: 'error', title, message });
+  }
+
+  warning(message, title = 'Warning') {
+    return this.show({ type: 'warning', title, message });
+  }
+
+  info(message, title = 'Info') {
+    return this.show({ type: 'info', title, message });
+  }
+
+  clearAll() {
+    this.toasts.forEach(toast => this.remove(toast));
+  }
+}
+
+class ConfirmDialog {
+  static show(options) {
+    return new Promise((resolve) => {
+      const {
+        type = 'warning',
+        title = 'Are you sure?',
+        message = '',
+        confirmText = 'Confirm',
+        cancelText = 'Cancel',
+        confirmStyle = 'primary',
+        showCancelButton = true,
+        icon = true
+      } = options;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'confirm-overlay';
+
+      const icons = {
+        success: `<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>`,
+        warning: `<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>`,
+        error: `<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+        </svg>`,
+        info: `<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+        </svg>`
+      };
+
+      overlay.innerHTML = `
+        <div class="confirm-dialog">
+          ${icon ? `<div class="confirm-icon ${type}">${icons[type] || icons.warning}</div>` : ''}
+          <div class="confirm-title">${this.escapeHtml(title)}</div>
+          <div class="confirm-message">${this.escapeHtml(message)}</div>
+          <div class="confirm-actions">
+            ${showCancelButton ? `<button class="confirm-btn secondary" data-action="cancel">${this.escapeHtml(cancelText)}</button>` : ''}
+            <button class="confirm-btn ${confirmStyle}" data-action="confirm">${this.escapeHtml(confirmText)}</button>
+          </div>
+        </div>
+      `;
+
+      const handleClick = (e) => {
+        const action = e.target.closest('[data-action]')?.dataset.action;
+        if (action) {
+          overlay.style.animation = 'fadeOut 0.2s ease-in';
+          setTimeout(() => {
+            if (document.body.contains(overlay)) {
+              document.body.removeChild(overlay);
+            }
+          }, 200);
+          resolve(action === 'confirm');
+        }
+      };
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          handleClick({ target: { dataset: { action: 'cancel' } } });
+        }
+      });
+
+      overlay.querySelectorAll('.confirm-btn').forEach(btn => {
+        btn.addEventListener('click', handleClick);
+      });
+
+      const handleKeydown = (e) => {
+        if (e.key === 'Escape' && showCancelButton) {
+          handleClick({ target: { dataset: { action: 'cancel' } } });
+          document.removeEventListener('keydown', handleKeydown);
+        } else if (e.key === 'Enter') {
+          handleClick({ target: { dataset: { action: 'confirm' } } });
+          document.removeEventListener('keydown', handleKeydown);
+        }
+      };
+      document.addEventListener('keydown', handleKeydown);
+
+      document.body.appendChild(overlay);
+    });
+  }
+
+  static escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+}
+
+const toast = new ToastManager();
+
   let isEditMode = false;
   let editingAddressIndex = null;
   let selectedCouponId = null;
@@ -512,19 +1048,15 @@
     
     if (selectedCoupon) {
       if (selectedCoupon.discountType === 'percentage') {
-        // Calculate percentage discount
         discountAmount = Math.round((originalSubtotal * selectedCoupon.discount) / 100);
         
-        // Apply maximum discount limit if exists
         if (selectedCoupon.maximumDiscountAmount && discountAmount > selectedCoupon.maximumDiscountAmount) {
           discountAmount = selectedCoupon.maximumDiscountAmount;
         }
       } else {
-        // Fixed amount discount
         discountAmount = selectedCoupon.offerPrice;
       }
       
-      // Ensure discount doesn't exceed subtotal
       if (discountAmount > originalSubtotal) {
         discountAmount = originalSubtotal;
       }
@@ -532,7 +1064,6 @@
     
     const finalTotal = originalSubtotal + deliveryCharge - discountAmount;
     
-    // Update the display
     document.getElementById('discountAmount').textContent = `- ₹${discountAmount.toLocaleString('en-IN')}`;
     document.getElementById('finalTotal').textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
   }
@@ -607,50 +1138,39 @@
   }
 
   function selectCoupon(couponId, couponName, element) {
-    // Check if this coupon is already selected (deselection)
     if (element.classList.contains('selected')) {
-      // Deselect the coupon
       element.classList.remove('selected');
       element.querySelector('.selected-indicator').classList.add('hidden');
       
-      // Clear selected coupon data
       selectedCouponId = null;
       selectedCouponName = null;
       
-      // Clear hidden inputs
       document.getElementById('selectedCouponId').value = '';
       document.getElementById('selectedCouponName').value = '';
       
       updatePricingSummary(null);
       
-      // Show deselection message
-      showToast('Coupon removed', 'info');
+      toast.info('Coupon removed');
       return;
     }
     
-    // Remove selected class from all coupons
     document.querySelectorAll('.coupon-card').forEach(card => {
       card.classList.remove('selected');
       card.querySelector('.selected-indicator').classList.add('hidden');
     });
     
-    // Add selected class to clicked coupon
     element.classList.add('selected');
     element.querySelector('.selected-indicator').classList.remove('hidden');
     
-    // Store selected coupon data
     selectedCouponId = couponId;
     selectedCouponName = couponName;
     
-    // Update hidden inputs
     document.getElementById('selectedCouponId').value = couponId;
     document.getElementById('selectedCouponName').value = couponName;
     
     const selectedCouponData = couponsData.find(coupon => coupon._id === couponId);
     if (selectedCouponData) {
-      // Check minimum purchase requirement
       if (selectedCouponData.minimumPurchaseAmount && originalSubtotal < selectedCouponData.minimumPurchaseAmount) {
-        // Deselect if minimum not met
         element.classList.remove('selected');
         element.querySelector('.selected-indicator').classList.add('hidden');
         selectedCouponId = null;
@@ -658,223 +1178,249 @@
         document.getElementById('selectedCouponId').value = '';
         document.getElementById('selectedCouponName').value = '';
         
-        showToast(`Minimum purchase of ₹${selectedCouponData.minimumPurchaseAmount.toLocaleString('en-IN')} required for this coupon`, 'error');
+        toast.error(`Minimum purchase of ₹${selectedCouponData.minimumPurchaseAmount.toLocaleString('en-IN')} required`, 'Cannot Apply Coupon');
         return;
       }
       
       updatePricingSummary(selectedCouponData);
     }
     
-    // Show success message
-    showToast(`Coupon "${couponName}" applied!`, 'success');
+    toast.success(`Coupon "${couponName}" applied!`, 'Coupon Applied');
   }
 
-  function showToast(message, type = 'success') {
-    const bgColor = type === 'success' ? 'bg-green-500' : type === 'info' ? 'bg-blue-500' : type === 'error' ? 'bg-red-500' : 'bg-gray-500';
-    const icon = type === 'success' ? 
-      `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-      </svg>` : 
-      `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-      </svg>`;
-    
-    const toast = document.createElement('div');
-    toast.className = `fixed top-4 right-4 ${bgColor} text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all duration-300`;
-    toast.innerHTML = `
-      <div class="flex items-center gap-2">
-        ${icon}
-        <span>${message}</span>
-      </div>
-    `;
-    document.body.appendChild(toast);
-    
-    // Remove toast after 3 seconds
-    setTimeout(() => {
-      toast.style.opacity = '0';
-      setTimeout(() => {
-        if (document.body.contains(toast)) {
-          document.body.removeChild(toast);
-        }
-      }, 300);
-    }, 3000);
+document.getElementById('placeOrderBtn').addEventListener('click', async () => {
+  if (addresses.length === 0) {
+    toast.warning('Please add a shipping address to continue.', 'No Address Found');
+    return;
   }
 
-  // Place Order
-  document.getElementById('placeOrderBtn').addEventListener('click', () => {
-    if (addresses.length === 0) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'No Address Found',
-        text: 'Please add a shipping address to continue.',
-        confirmButtonColor: '#374151'
+  const selectedAddressIndex = document.getElementById('selectedAddressInput').value;
+  const selectedAddressId = addresses[selectedAddressIndex]?._id;
+  if (!selectedAddressId) {
+    toast.error('Please select a valid address.', 'Invalid Address');
+    return;
+  }
+
+  const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+  const onlineMethods = ['UPI', 'Card'];
+
+  if (!paymentMethod) {
+    toast.warning('Please select a payment method.', 'Payment Method Required');
+    return;
+  }
+
+  try {
+    if (paymentMethod === 'COD' || paymentMethod === 'Wallet') {
+      let payload = {
+        addressId: selectedAddressId,
+        couponId: selectedCouponId || null,
+        paymentMethod,
+        partialPayment: false
+      };
+
+      const res = await fetch('/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
-      return;
-    }
+      const data = await res.json();
 
-    const selectedAddressIndex = document.getElementById('selectedAddressInput').value;
-    const selectedAddressId = addresses[selectedAddressIndex]?._id;
-    if (!selectedAddressId) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Invalid Address',
-        text: 'Please select a valid address.',
-        confirmButtonColor: '#374151'
-      });
-      return;
-    }
-
-    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
-    const online = ['UPI', 'Card'];
-    if (!paymentMethod) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Payment Method Required',
-        text: 'Please select a payment method.',
-        confirmButtonColor: '#374151'
-      });
-      return;
-    }
-
-    const payload = {
-      addressId: selectedAddressId,
-      paymentMethod,
-      couponId: selectedCouponId || null // Send selected coupon ID to backend
-    };
-
-    fetch('/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-    .then(res => res.json())
-    .then(data => {
-      console.log(data)
-      if (!data.success) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Checkout Failed',
-          text: data.message,
-          confirmButtonColor: '#374151'
-        });
-        return;
-      }
-
-      if (paymentMethod === 'COD'||paymentMethod === 'Wallet') {
-        // COD order placed successfully
-        Swal.fire({
-          icon: 'success',
-          title: 'Order Placed!',
-          text: 'Your order has been successfully placed.',
-          confirmButtonColor: '#374151'
-        }).then(() => {
+      if (data.success) {
+        toast.success('Your order has been successfully placed!', 'Order Placed');
+        setTimeout(() => {
           window.location.href = `/order-success?orderId=${data.orderId}`;
+        }, 1500);
+        return;
+      } else if (data.balance) {
+        const confirmed = await ConfirmDialog.show({
+          type: 'warning',
+          title: 'Insufficient Wallet Balance',
+          message: `Your wallet balance is ₹${data.walletBalance}. Continue with partial online payment of ₹${data.balance}?`,
+          confirmText: 'Pay ₹' + data.balance,
+          cancelText: 'Cancel',
+          confirmStyle: 'primary'
         });
-      } else if (online.includes(paymentMethod)) {
-        // Razorpay flow
-        const options = {
-          key: data.razorpayKey,
-          amount: data.amount,
-          currency: data.currency,
-          name: 'WoodLand',
-          image: '/images/logo.png',
-          description: 'Order Payment',
-          order_id: data.orderId,
-          handler: function (response) {
-            // After payment success, verify
-            fetch('/verify-payment', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                ...response,
-                paymentMethod,
-                addressId: selectedAddressId,
-                finalAmount: data.finalAmount,
-                couponId: selectedCouponId || null // Include coupon ID in verification
-              })
-            })
-            .then(res => res.json())
-            .then(verifyData => {
-              if (verifyData.success) {
-                window.location.href = `/order-success?orderId=${verifyData.orderId}`;
-              } else {
-                Swal.fire({
-                  icon: 'error',
-                  title: 'Verification Failed',
-                  text: verifyData.message || 'Payment could not be verified.',
-                  confirmButtonColor: '#374151'
-                });
-              }
-            });
-          },
-          prefill: {
-            name: "<%= user.name %>",
-            email: "<%= user.email %>",
-            contact: "<%= user.phone %>"
-          },
-          theme: {
-            color: "#1F2937"
-          },
-          external: {
-            wallets: ['paytm', 'phonepe']
-          }
-        };
 
-        const rzp = new Razorpay(options);
-
-        rzp.on('payment.failed', function (response) {
-          console.error("Payment failed:", response.error);
-
-          // Call backend to create failed order
-          fetch('/verify-payment', {
+        if (confirmed) {
+          payload.partialPayment = true;
+          const resPartial = await fetch('/checkout', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              razorpay_order_id: options.order_id,  // still send the order_id
-              razorpay_payment_id: null,            // no payment id
-              razorpay_signature: null,             // no signature
-              paymentMethod,
-              addressId: selectedAddressId,
-              finalAmount: data.finalAmount,
-              couponId: selectedCouponId || null
-            })
-          })
-          .then(res => res.json())
-          .then(verifyData => {
-            // Backend should create order with `paymentStatus: "failed"`
-            window.location.href = `/order-failure?orderId=${verifyData.orderId}`;
-          })
-          .catch(err => {
-            Swal.fire({
-              icon: 'error',
-              title: 'Payment Failed',
-              text: 'Your payment was not successful. Please try again.',
-              confirmButtonColor: '#374151'
-            });
+            body: JSON.stringify(payload)
           });
-        });
-        rzp.open();
+          const partialData = await resPartial.json();
+
+          if (partialData.partial) {
+            const options = {
+              key: partialData.razorpayKey,
+              amount: partialData.balance * 100,
+              currency: partialData.currency,
+              order_id: partialData.razorpayOrderId,
+              name: 'WoodLand',
+              description: 'Partial Wallet + Razorpay Payment',
+              handler: function (response) {
+                fetch('/verify-partial-payment', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    ...response,
+                    orderId: partialData.orderId,
+                    paymentMethod: 'Wallet+UPI',
+                    addressId: selectedAddressId,
+                    finalAmount: partialData.finalAmount,
+                    onlinePaid: partialData.balance,
+                    walletUsed: partialData.walletBalance
+                  })
+                })
+                .then(res => res.json())
+                .then(verifyData => {
+                  if (verifyData.success) {
+                    toast.success('Payment verified successfully!', 'Order Confirmed');
+                    setTimeout(() => {
+                      window.location.href = `/order-success?orderId=${verifyData.orderId}`;
+                    }, 1500);
+                  } else {
+                    toast.error('Payment verification failed.', 'Payment Failed');
+                    setTimeout(() => {
+                      window.location.href = `/order-failure?orderId=${verifyData.orderId}`;
+                    }, 1500);
+                  }
+                });
+              },
+              theme: { color: '#1F2937' }
+            };
+            const rzp = new Razorpay(options);
+
+            rzp.on('payment.failed', function(response) {
+              fetch('/verify-partial-payment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: response.error?.metadata?.order_id || partialData.razorpayOrderId,
+                  razorpay_payment_id: null,
+                  razorpay_signature: null,
+                  orderId: partialData.orderId,
+                  paymentMethod: 'Wallet+UPI',
+                  addressId: selectedAddressId,
+                  finalAmount: partialData.finalAmount
+                })
+              })
+              .then(res => res.json())
+              .then(verifyData => {
+                window.location.href = `/order-failure?orderId=${verifyData.orderId}`;
+              })
+              .catch(() => {
+                toast.error('Something went wrong while recording failure. Please try again.', 'Payment Failed');
+              });
+            });
+
+            rzp.open();
+          }
+        }
+        return;
+      } else {
+        toast.error(data.message || 'Please try again.', 'Payment Failed');
+        return;
       }
+    }
+
+if (onlineMethods.includes(paymentMethod)) {
+  const res = await fetch('/checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      addressId: selectedAddressId,
+      couponId: selectedCouponId || null,
+      paymentMethod
     })
-    .catch(err => {
-      console.error("Order error:", err);
-      Swal.fire({
-        icon: 'error',
-        title: 'Something went wrong',
-        text: 'Please try again later.',
-        confirmButtonColor: '#374151'
+  });
+  const data = await res.json();
+
+  if (!data.success) {
+    toast.error(data.message || 'Unable to initiate payment.', 'Checkout Failed');
+    return;
+  }
+
+  const options = {
+    key: data.razorpayKey,
+    amount: data.amount,
+    currency: data.currency,
+    name: 'WoodLand',
+    image: '/images/logo.png',
+    description: 'Order Payment',
+    order_id: data.orderId,
+    handler: function (response) {
+      fetch('/verify-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...response,
+          paymentMethod,
+          addressId: selectedAddressId,
+          couponId: selectedCouponId || null,
+          finalAmount: data.finalAmount
+        })
+      })
+      .then(res => res.json())
+      .then(verifyData => {
+        if (verifyData.success) {
+          toast.success('Payment verified successfully!', 'Order Confirmed');
+          setTimeout(() => {
+            window.location.href = `/order-success?orderId=${verifyData.orderId}`;
+          }, 1500);
+        } else {
+          toast.error('Payment verification failed.', 'Payment Failed');
+          setTimeout(() => {
+            window.location.href = `/order-failure?orderId=${verifyData.orderId}`;
+          }, 1500);
+        }
       });
+    },
+    prefill: {
+      name: "<%= user.name %>",
+      email: "<%= user.email %>",
+      contact: "<%= user.phone %>"
+    },
+    theme: { color: "#1F2937" }
+  };
+
+  const rzp = new Razorpay(options);
+
+  rzp.on('payment.failed', function (response) {
+    fetch('/verify-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        razorpay_order_id: response.error.metadata.order_id,
+        razorpay_payment_id: null,
+        razorpay_signature: null,
+        paymentMethod,
+        addressId: selectedAddressId,
+        couponId: selectedCouponId || null,
+        finalAmount: data.finalAmount
+      })
+    })
+    .then(res => res.json())
+    .then(verifyData => {
+      window.location.href = `/order-failure?orderId=${verifyData.orderId}`;
     });
   });
 
-  // Address Form Submission Handling
+  rzp.open();
+}
+
+  } catch (err) {
+    console.error('Order error:', err);
+    toast.error('Please try again later.', 'Something Went Wrong');
+  }
+});
+
   document.getElementById('addressForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
-    // Clear previous errors
     document.querySelectorAll('.error-message').forEach(el => el.remove());
     document.querySelectorAll('input, textarea').forEach(el => el.classList.remove('border-red-500'));
 
@@ -882,7 +1428,6 @@
       let response;
 
       if (isEditMode) {
-        // PUT request for editing address
         response = await fetch('/address', {
           method: 'PUT',
           headers: {
@@ -894,7 +1439,6 @@
           })
         });
       } else {
-        // POST request for new address
         response = await fetch('/address', {
           method: 'POST',
           headers: {
@@ -907,18 +1451,16 @@
       const result = await response.json();
 
       if (response.ok && result.success) {
-        Swal.fire({
-          icon: 'success',
-          title: isEditMode ? 'Address Updated!' : 'Address Added!',
-          text: isEditMode ? 'Your address has been updated successfully.' : 'Your new address has been added successfully.',
-          confirmButtonColor: '#374151'
-        }).then(() => {
+        toast.success(
+          isEditMode ? 'Your address has been updated successfully.' : 'Your new address has been added successfully.',
+          isEditMode ? 'Address Updated' : 'Address Added'
+        );
+        setTimeout(() => {
           location.reload();
-        });
+        }, 1500);
         form.reset();
         closeModal();
       } else {
-        // Show validation errors
         if (result.errors) {
           Object.entries(result.errors).forEach(([field, message]) => {
             const input = document.getElementById(field);
@@ -944,26 +1486,15 @@
             firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         } else {
-          Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: result.message || 'Something went wrong. Try again.',
-            confirmButtonColor: '#374151'
-          });
+          toast.error(result.message || 'Something went wrong. Try again.', 'Error');
         }
       }
     } catch (err) {
       console.error('Address operation error:', err);
-      Swal.fire({
-        icon: 'error',
-        title: 'Something went wrong!',
-        text: 'Please try again later.',
-        confirmButtonColor: '#374151'
-      });
+      toast.error('Please try again later.', 'Something Went Wrong');
     }
   });
 
-  // Initialize
   document.addEventListener('DOMContentLoaded', () => {
     attachEditListeners();
   });
@@ -977,7 +1508,6 @@
 
         editingAddressIndex = index;
         
-        // Populate form with existing data
         document.getElementById('editingAddressId').value = addr._id;
         document.getElementById('title').value = addr.title;
         document.getElementById('city').value = addr.city;
@@ -989,7 +1519,6 @@
         document.getElementById('altPhone').value = addr.altPhone || '';
         document.getElementById('email').value = addr.email;
 
-        // Set address type radio button
         const addressTypeInputs = document.querySelectorAll('input[name="addressType"]');
         addressTypeInputs.forEach(input => {
           input.checked = input.value === addr.addressType;

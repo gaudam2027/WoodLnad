@@ -103,9 +103,9 @@
                 <span class="text-gray-600">Invoice Number:</span>
                 <span class="font-medium">
                   <% if (invoiceType === 'item' && item) { %>
-                    INV-<%= order.orderId %>-<%= item._id.toString().slice(-6).toUpperCase() %>
+                    INV-<%= order.orderId.slice(-6) %>-<%= item._id.toString().slice(-6).toUpperCase() %>
                   <% } else { %>
-                    INV-<%= order.orderId %>
+                    INV-<%= order.orderId.slice(-6) %>
                   <% } %>
                 </span>
               </div>
@@ -115,7 +115,7 @@
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-600">Order ID:</span>
-                <span class="font-medium">#<%= order.orderId %></span>
+                <span class="font-medium">#<%= order.orderId.slice(-6) %></span>
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-600">Order Date:</span>

@@ -594,7 +594,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 if (response.ok) {
                     showNotification('Product added to cart!', 'success');
-                } else {
+                } else if(!result.user){
+                    showNotification(result.message || 'Failed to add product to cart', 'error');
+                    setTimeout(()=>{
+                        window.location.href = '/signin';
+                    },2000)
+                }  else {
                     showNotification(result.message || 'Failed to add to cart', 'error');
                 }
             } catch (err) {

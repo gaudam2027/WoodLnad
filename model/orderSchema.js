@@ -162,13 +162,25 @@ const orderSchema = new mongoose.Schema({
           paymentMethod: {
             type: String,
             required: true,
-            enum: ['COD', 'UPI', 'Card', 'Wallet']
+            enum: ['COD', 'UPI', 'Card', 'Wallet','Wallet+UPI']
           },
           paymentStatus: {
             type: String,
-            enum: ['pending', 'paid', 'failed', 'refunded'],
+            enum: ['pending', 'paid', 'failed', 'refunded','partial','partial-failed'],
             default: 'pending'
           },
+
+          paidPartial: {
+            walletPaid: {
+              type: Number,
+              default: 0 // Amount paid via wallet
+            },
+            onlinePaid: {
+              type: Number,
+              default: 0 // Amount paid via online (Razorpay) after partial wallet
+            }
+          },
+
           invoiceDate: {
             type: Date
           },

@@ -124,6 +124,7 @@ const loadCheckoutPage = async (req, res) => {
     });
     
     
+    
 
 
     // Calculate charges based on in-stock items only
@@ -154,7 +155,7 @@ const checkoutHandler = async (req, res) => {
   try {
     const { paymentMethod } = req.body;
     const allowedMethods = ['COD', 'Wallet', 'UPI', 'Card'];
-
+    
     if (!allowedMethods.includes(paymentMethod)) {
       return res.status(400).json({ success: false, message: 'Invalid payment method' });
     }
@@ -177,7 +178,7 @@ const checkoutHandler = async (req, res) => {
 const handleWalletPayment = async (req, res) => {
   try {
     const userId = req.session.userId || req.session.user?._id;
-    const { addressId, couponId } = req.body;
+    const { addressId, couponId, partialPayment = false } = req.body;
 
     // Fetch user, cart, and address
     const userData = await User.findOne({ _id: userId, isBlocked: false });
@@ -198,7 +199,7 @@ const handleWalletPayment = async (req, res) => {
       return res.json({ success: false, message: 'Cart is empty' });
     }
 
-    // Filter only in-stock items with variants
+    // Filter in-stock items
     const inStockItems = [];
     cartItems.forEach(item => {
       const product = item.productid;
@@ -220,7 +221,7 @@ const handleWalletPayment = async (req, res) => {
     }
 
     if (inStockItems.length < cartItems.length) {
-      return res.json({ success: false, message: 'Some items are out of stock. Please check your cart before proceeding.' });
+      return res.json({ success: false, message: 'Some items are out of stock. Please check your cart.' });
     }
 
     // Calculate totals
@@ -263,81 +264,133 @@ const handleWalletPayment = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Wallet not found' });
     }
 
-    // Check wallet balance
-    if (wallet.balance < finalAmount) {
-      return res.json({ success: false, message: 'Insufficient wallet balance' });
+    if(wallet.balance === 0) return res.json({success:false,message:'Wallet balance is 0. Use another payment method.'})
+
+    // Case 1: Wallet balance sufficient → full wallet payment
+    if (wallet.balance >= finalAmount) {
+      // Deduct full amount
+      wallet.balance -= finalAmount;
+      wallet.transactions.push({
+        type: 'debit',
+        amount: finalAmount,
+        paymentMethod: 'Wallet',
+        reference: Date.now().toString().slice(-6).toUpperCase(),
+        description: `Payment for order`
+      });
+      await wallet.save();
+
+      // Create order
+      const order = new Order({
+        user: userId,
+        orderitems: inStockItems.map(item => ({
+          product: item.productid._id,
+          variantId: item.variantId,
+          quantity: item.quantity,
+          price: item.finalPrice,
+          status: 'Processing'
+        })),
+        totalPrice,
+        couponDiscount,
+        finalAmount,
+        shippingCharge: deliveryCharge,
+        shippingAddress: { ...selectedAddress },
+        paymentMethod: 'Wallet',
+        paymentStatus: 'paid',
+        orderStatus: 'Processing',
+        couponApplied,
+        couponCode
+      });
+      const savedOrder = await order.save();
+
+      return res.json({ success: true, orderId: savedOrder._id });
     }
 
-    // Create order first
-    const order = new Order({
-      user: userId,
-      orderitems: inStockItems.map(item => ({
-        product: item.productid._id,
-        variantId: item.variantId,
-        quantity: item.quantity,
-        price: item.finalPrice,
-        status: 'Processing'
-      })),
-      totalPrice,
-      couponDiscount,
-      finalAmount,
-      shippingCharge: deliveryCharge,
-      shippingAddress: { ...selectedAddress },
-      paymentMethod: 'Wallet',
-      paymentStatus: 'paid',
-      orderStatus: 'Processing',
-      couponApplied,
-      couponCode
-    });
+    // Case 2: Wallet balance insufficient → partial payment
+    if (wallet.balance < finalAmount && partialPayment) {
+      const remainingAmount = finalAmount - wallet.balance;
 
-    const updatedOrder = await order.save();
+      // Deduct wallet balance first
+      const walletUsed = wallet.balance;
+      wallet.balance = 0;
+      wallet.transactions.push({
+        type: 'debit',
+        amount: walletUsed,
+        paymentMethod: 'Wallet',
+        reference: Date.now().toString().slice(-6).toUpperCase(),
+        description: `Partial payment for order`
+      });
+      await wallet.save();
 
-    if (!updatedOrder) {
-      return res.json({ success: false, message: 'Failed to place order from wallet' });
+      // Create order with partial paid via wallet
+      const order = new Order({
+        user: userId,
+        orderitems: inStockItems.map(item => ({
+          product: item.productid._id,
+          variantId: item.variantId,
+          quantity: item.quantity,
+          price: item.finalPrice,
+          status: 'Processing'
+        })),
+        totalPrice,
+        couponDiscount,
+        finalAmount,
+        shippingCharge: deliveryCharge,
+        shippingAddress: { ...selectedAddress },
+        paymentMethod: 'Wallet+UPI',
+        paymentStatus: 'partial',
+        paidPartial: {
+          walletPaid: walletUsed,
+          onlinePaid: 0
+        },
+        orderStatus: 'Pending',
+        couponApplied,
+        couponCode
+      });
+      const savedOrder = await order.save();
+      console.log(savedOrder.paidPartial)
+      //Create Rayzorpay Order for remaining amount
+      const options = {
+        amount: remainingAmount * 100, // in paise
+        currency: 'INR',
+        receipt: `partial_${savedOrder._id}`,
+        notes: {
+          orderId: savedOrder._id.toString(),
+          userId: userId.toString(),
+          type: 'Partial Wallet Payment'
+        }
+      };
+
+      const razorpayOrder = await razorpay.orders.create(options);
+
+      return res.json({
+        success: true,
+        partial: true,
+        orderId: savedOrder._id,
+        walletBalance: walletUsed,      
+        balance: remainingAmount,           
+        finalAmount,
+        currency: 'INR',
+        razorpayKey: process.env.RAZORPAY_KEY_ID,
+        razorpayOrderId: razorpayOrder.id
+      });
     }
 
-    // Deduct wallet balance & add transaction
-    wallet.balance -= finalAmount;
-    wallet.transactions.push({
-      type: 'debit',
-      amount: finalAmount,
-      paymentMethod: 'Wallet',
-      reference: updatedOrder.orderId.slice(-6).toUpperCase(),
-      description: `Payment for order ${updatedOrder.orderId.slice(-6)}`
-    });
-    await wallet.save();
-
-    const io = getIO();
-
-    // Update stock
-    for (const item of inStockItems) {
-      const product = await Product.findById(item.productid._id);
-      const variant = product.variants.find(v => v._id.toString() === item.variantId.toString());
-      if (variant && variant.quantity >= item.quantity) {
-        variant.quantity -= item.quantity;
-        await product.save();
-        io.emit('stock-update', {
-          productId: product._id.toString(),
-          variantId: variant._id,
-          remainingStock: variant.quantity
-        });
-      }
+    // Case 3: Wallet balance insufficient → first attempt, ask for partial
+    if (wallet.balance < finalAmount && !partialPayment) {
+      return res.json({
+        success: false,
+        balance: finalAmount - wallet.balance,
+        walletBalance: wallet.balance,
+        message: `Insufficient wallet balance. You can pay ₹${finalAmount - wallet.balance} via Razorpay.`
+      });
     }
 
-    // Remove ordered items from cart
-    cart.items = cart.items.filter(cartItem =>
-      !inStockItems.some(orderedItem =>
-        orderedItem.productid._id.equals(cartItem.productid._id) &&
-        orderedItem.variantId.toString() === cartItem.variantId.toString()
-      )
-    );
-    await cart.save();
-    return res.json({ success: true, orderId: updatedOrder._id });
   } catch (error) {
     console.error("Wallet payment error:", error);
     res.status(500).json({ success: false, message: 'Something went wrong during wallet payment' });
   }
 };
+
 
 
 
@@ -357,6 +410,10 @@ const handleCOD = async (req, res) => {
     const selectedAddress = addressDoc.address.find(addr => addr._id.equals(addressId));
     if (!selectedAddress) {
       return res.json({ success: false, message: 'Invalid address ID' });
+    }
+
+    if (!selectedAddress.altPhone) {
+      selectedAddress.altPhone = selectedAddress.phone || '';
     }
 
     const cartItems = cart.items;
@@ -632,7 +689,6 @@ const verifyPayment = async (req, res) => {
       couponId,
       finalAmount
     } = req.body;
-
     const userId = req.session.userId || req.session.user?._id;
 
     const userData = await User.findOne({ _id: userId, isBlocked: false });
@@ -770,10 +826,97 @@ const verifyPayment = async (req, res) => {
   }
 };
 
+const verifyPartialPayment = async (req, res) => {
+  try {
+    const {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+      orderId,
+      paymentMethod,
+      walletUsed,
+      onlinePaid,
+      addressId,
+      finalAmount,
+      couponId,
+    } = req.body;
+    console.log('reached')
+
+    const userId = req.session.userId || req.session.user?._id;
+
+    // Fetch the existing order (created during partial payment wallet step)
+    const order = await Order.findOne({ _id: orderId, user: userId });
+    const cart = await Cart.findOne({ userId }).populate("items.productid");
+
+    if (!order || !cart) {
+      console.log('Order or cart not found')
+      return res.json({ success: false, message: "Order or cart not found" });
+    }
+    
+    // Verify Razorpay signature
+    const generatedSignature = crypto
+    .createHmac("sha256", process.env.RAZORPAY_SECRET)
+    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+    .digest("hex");
+    console.log('g',generatedSignature)
+    
+    if (generatedSignature !== razorpay_signature) {
+      // Mark order as failed
+      order.paymentStatus = "partial-failed";
+      order.orderStatus = "Pending";
+      await order.save();
+      console.log(order,'order')
+      return res.json({ success: false, message: "Payment verification failed" ,orderId:order._id});
+    }
+
+    // Payment success → update order
+    order.paymentStatus = "paid";
+    order.paymentMethod = 'Wallet+UPI';
+    order.orderStatus = "Processing";
+    order.paidPartial = {
+      walletPaid: walletUsed || 0,
+      onlinePaid: onlinePaid || finalAmount - walletUsed
+    };
+    await order.save();
+
+    // Deduct stock
+    const io = getIO();
+    for (const item of order.orderitems) {
+      const product = await Product.findById(item.product);
+      const variant = product.variants.find(v => v._id.toString() === item.variantId.toString());
+      if (variant && variant.quantity >= item.quantity) {
+        variant.quantity -= item.quantity;
+        await product.save();
+
+        io.emit("stock-update", {
+          productId: product._id.toString(),
+          variantId: variant._id,
+          remainingStock: variant.quantity,
+        });
+      }
+    }
+
+    // Remove items from cart
+    cart.items = cart.items.filter(cartItem =>
+      !order.orderitems.some(orderItem =>
+        String(orderItem.product) === String(cartItem.productid._id || cartItem.productid) &&
+        String(orderItem.variantId) === String(cartItem.variantId)
+      )
+    );
+    await cart.save();
+
+    res.json({ success: true, orderId: order._id });
+  } catch (err) {
+    console.error("Partial payment verification error:", err);
+    res.status(500).json({ success: false, message: "Server error during partial payment verification" });
+  }
+};
+
 
 
 module.exports = {
     loadCheckoutPage,
     checkoutHandler,
-    verifyPayment
+    verifyPayment,
+    verifyPartialPayment
 }

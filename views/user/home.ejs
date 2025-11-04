@@ -470,7 +470,13 @@ async function addToCart(productId, variantId) {
     
     if (result.success) {
       showToast(result.message || 'Product added to cart successfully!', 'success');
-    } else {
+    } else if(!result.user){
+      showToast(result.message || 'Failed to add product to cart', 'error');
+      setTimeout(()=>{
+        window.location.href = '/signin';
+      },2000)
+    } 
+    else {
       showToast(result.message || 'Failed to add product to cart', 'error');
     }
   } catch (error) {

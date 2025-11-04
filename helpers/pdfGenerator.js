@@ -25,6 +25,7 @@ const generateInvoicePDF = async (order, user, invoiceType = 'full', item = null
   try {
     browser = await puppeteer.launch({
       headless: true,
+      // executablePath: '/usr/bin/google-chrome',
       args: [
         '--no-sandbox',
         '--disable-setuid-sandbox',
@@ -134,8 +135,8 @@ function generateInvoiceHTML(order, user, invoiceType, item) {
 
   // Generate invoice number
   const invoiceNumber = (invoiceType === 'item' && item) 
-    ? `INV-${order.orderId}-${item._id.toString().slice(-6).toUpperCase()}`
-    : `INV-${order.orderId}`;
+    ? `INV-${order.orderId.slice(-6)}-${item._id.toString().slice(-6).toUpperCase()}`
+    : `INV-${order.orderId.slice(-6)}`;
 
   return `
 <!DOCTYPE html>
@@ -203,7 +204,7 @@ function generateInvoiceHTML(order, user, invoiceType, item) {
                 </div>
                 <div class="flex justify-between">
                   <span class="text-gray-600">Order ID:</span>
-                  <span class="font-medium">#${order.orderId}</span>
+                  <span class="font-medium">#${order.orderId.slice(-6)}</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-gray-600">Order Date:</span>

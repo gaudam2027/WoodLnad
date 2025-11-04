@@ -15,7 +15,7 @@ const getFullInvoice = async (req,res)=>{
       const order = await Order.findById(orderId).populate('orderitems.product');
 
       if (!order) return res.status(404).send('Order not found');
-
+      order.orderId = order.orderId.slice(-6) // only the last 6 digit need to show
       res.render('invoice', { user:userData, order ,invoiceType: 'full'});
     } catch (error) {
       console.error('Error loading full invoice:', error);

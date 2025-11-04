@@ -18,43 +18,57 @@ const loadOrderSuccess = async(req, res) => {
   res.render('orderSuccess', {orderId ,user:userData});
 }
 
-const loadOrderFailure = async(req, res) => {
+const loadOrderFailure = async (req, res) => {
   try {
-    const user = req.session.userId || req.session.user?._id
-    const userData = await User.findOne({_id:user,isBlocked:false});
+    const user = req.session.userId || req.session.user?._id;
+    const userData = await User.findOne({ _id: user, isBlocked: false });
 
-    if (!userData) {
-      return res.redirect('/login');
-    }
+    if (!userData) return res.redirect('/login');
+
     const { orderId } = req.query;
     const order = await Order.findById(orderId);
-    if (!order) {
-      return res.redirect('/order');
-    }
+    if (!order) return res.redirect('/order');
 
-      const shortOrderId = order._id.toString().slice(-6);
-      // Generate a new Razorpay order for retry
-      const options = {
-        amount: order.finalAmount * 100, // paise
-        currency: "INR",
-        receipt: `retry_${shortOrderId}_${Date.now()}`.slice(0, 40)
-      };
+    const shortOrderId = order._id.toString().slice(-6);
 
-      const razorpayOrder = await razorpay.orders.create(options);
-    res.render('orderFailure', { order ,user:userData,finalAmount: order.finalAmount,razorpayOrderId: razorpayOrder.id,razorpayKey: process.env.RAZORPAY_KEY_ID});
+    // Calculate the due amount (excluding wallet payments)
+    const walletPaid = order.paidPartial?.walletPaid || 0;
+    const dueAmount = order.finalAmount - walletPaid;
+
+    // Generate a new Razorpay order using dueAmount
+    const options = {
+      amount: Math.round(dueAmount * 100), // in paise
+      currency: "INR",
+      receipt: `retry_${shortOrderId}_${Date.now()}`.slice(0, 40),
+      notes: { originalOrderId: order._id.toString() }
+    };
+
+    const razorpayOrder = await razorpay.orders.create(options);
+
+    // Send the new order and due amount to EJS
+    res.render('orderFailure', {
+      user: userData,
+      order,
+      razorpayKey: process.env.RAZORPAY_KEY_ID,
+      razorpayOrderId: razorpayOrder.id,
+      dueAmount,
+    });
   } catch (error) {
-    console.error('Failed to load failure page',error)
+    console.error('Failed to load failure page', error);
+    res.redirect('/order');
   }
-}
+};
+
 
 const retryPaymentVerify = async (req, res) => {
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, orderId } = req.body;
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, orderId, finalAmount } = req.body;
     const userId = req.session.userId || req.session.user?._id;
 
     const order = await Order.findOne({ _id: orderId, user: userId });
     if (!order) return res.json({ success: false, message: "Order not found" });
 
+    // Already fully paid
     if (order.paymentStatus === 'paid') {
       return res.json({ success: true, orderId: order._id });
     }
@@ -69,10 +83,7 @@ const retryPaymentVerify = async (req, res) => {
       return res.json({ success: false, message: "Invalid payment signature" });
     }
 
-    // Fetch cart for removing purchased items
-    const cart = await Cart.findOne({ userId }).populate("items.productid");
-
-    // Check stock and calculate final price
+    // Check stock
     const inStockItems = [];
     for (const item of order.orderitems) {
       const product = await Product.findById(item.product);
@@ -83,7 +94,7 @@ const retryPaymentVerify = async (req, res) => {
       inStockItems.push({ product, variant, quantity: item.quantity });
     }
 
-    // Decreasing stock
+    // Decrease stock
     for (const item of inStockItems) {
       item.variant.quantity -= item.quantity;
       await item.product.save();
@@ -94,21 +105,8 @@ const retryPaymentVerify = async (req, res) => {
       });
     }
 
-    // Handle coupon usage if applied
-    if (order.couponApplied && order.couponCode) {
-      const coupon = await Coupon.findOne({ name: order.couponCode });
-      if (coupon) {
-        const userUsage = coupon.usedBy.find(u => u.user.toString() === userId.toString());
-        if (userUsage) {
-          userUsage.count += 1;
-        } else {
-          coupon.usedBy.push({ user: userId, count: 1 });
-        }
-        await coupon.save();
-      }
-    }
-
-    // Remove purchased items from cart
+    // Remove purchased items from cart (if any)
+    const cart = await Cart.findOne({ userId }).populate("items.productid");
     if (cart) {
       cart.items = cart.items.filter(cartItem => 
         !order.orderitems.some(oItem =>
@@ -119,24 +117,36 @@ const retryPaymentVerify = async (req, res) => {
       await cart.save();
     }
 
-    // Update order as paid
-    order.paymentStatus = 'paid';
-    order.paymentMethod = 'Card';
+    // Update paidPartial
+    order.paidPartial = order.paidPartial || {};
+    order.paidPartial.onlinePaid = finalAmount;
+    
+    // Update payment status & method
+    if (order.paidPartial.walletPaid) {
+      order.paymentMethod = 'Wallet+UPI';
+    } else {
+      order.paymentMethod = 'UPI';
+    }
+    
+    // Update Razorpay info & order status
     order.razorpayOrderId = razorpay_order_id;
     order.razorpayPaymentId = razorpay_payment_id;
+    order.paymentStatus = 'paid';
     order.orderStatus = 'Processing';
-    for(item in order.orderitems){
-      item.status = 'Processing'
-    }
+
+    // Update item status
+    order.orderitems.forEach(item => item.status = 'Processing');
+
     await order.save();
 
-    res.status(200).json({ success: true, orderId: order._id, redirect: "/order/success" });
+    res.status(200).json({ success: true, orderId: order._id, redirect: "/order-success" });
 
   } catch (err) {
     console.error("Retry Payment Verify Error:", err);
     res.json({ success: false, message: "Server error during payment verification" });
   }
 };
+
 
 
 
@@ -167,7 +177,7 @@ const loadOrderpage = async (req, res) => {
     // Prepare order data with associated items
     const ordersWithItems = orders.map(order => ({
       _id: order._id,
-      orderId: order.orderId,
+      orderId: order.orderId.slice(-6),
       createdOn: order.createdOn,
       orderStatus: order.orderStatus,
       paymentMethod: order.paymentMethod,
@@ -272,7 +282,7 @@ const orderDetails = async (req, res) => {
       'Size/fit issue',
       'Other'
     ];
-
+    order.orderId = order.orderId.slice(-6)
     res.render('orderDetails', {
       order,
       user: userData,

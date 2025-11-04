@@ -93,6 +93,7 @@ router.delete('/cart/:id',userAuth,cartController.deleteCartItem);
 router.get('/checkout',userAuth,checkoutController.loadCheckoutPage)
 router.post('/checkout',checkoutController.checkoutHandler)
 router.post('/verify-payment',checkoutController.verifyPayment)
+router.post('/verify-partial-payment',checkoutController.verifyPartialPayment)
 
 
 

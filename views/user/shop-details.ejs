@@ -1044,6 +1044,9 @@ document.addEventListener('DOMContentLoaded', function() {
               popup: 'custom-toast'
             }
           });
+          setTimeout(()=>{
+            window.location.href = '/signin';
+          },2000)
         } else {
           showQuantityMessage(result.message, 'error');
         }
